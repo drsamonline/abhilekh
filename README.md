@@ -23,12 +23,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | NABH 6th Edition pack | 50 templates, working |
 | SHCO 3rd Edition pack | 29 templates, working |
 | AYUSH 1st Edition pack | 41 templates, working |
-| Entry Level packs (NABH, AYUSH) | **not built** |
+| NABH Entry Level 2nd Edition | 19 templates, working |
+| AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 122 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 146 templates, 157 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 138 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 182 templates, 193 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

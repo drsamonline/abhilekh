@@ -44,6 +44,8 @@ var PACK = require(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.pac
 var SHCO = require(path.join(ROOT, "docs", "play", "packs", "shco-3rd.pack.js"));
 var NABH = require(path.join(ROOT, "docs", "play", "packs", "nabh-6.pack.js"));
 var AYUSH = require(path.join(ROOT, "docs", "play", "packs", "ayush-1.pack.js"));
+var ENTRY = require(path.join(ROOT, "docs", "play", "packs", "nabh-entry-2.pack.js"));
+var AENTRY = require(path.join(ROOT, "docs", "play", "packs", "ayush-entry-1.pack.js"));
 
 var passed = 0;
 var failed = [];
@@ -144,6 +146,32 @@ async function main() {
   eq("every template id is unique across all four packs", new Set(allIds2).size, allIds2.length);
   var total = PACK.templates.length + SHCO.templates.length + NABH.templates.length + AYUSH.templates.length;
   ok("the four packs total 140 or more templates", total >= 140, "got " + total);
+
+  section("pack :: NABH Entry Level 2nd Edition");
+  eq("the Entry Level pack is valid", A.validatePack(ENTRY).length, 0);
+  ok("the Entry Level pack names its edition", /2nd Edition/.test(ENTRY.standard));
+  ok("the Entry Level pack states the 2026 date", /1 January 2026/.test(ENTRY.effective));
+  ok("the Entry Level pack says it is allopathic only", /allopathic only/i.test(ENTRY.note));
+  ok("the Entry Level pack explains the Core / Commitment / Excellence ladder", /Core first, then Commitment, then Excellence/.test(ENTRY.note));
+  ok("the Entry Level pack has 15 or more templates", ENTRY.templates.length >= 15, "got " + ENTRY.templates.length);
+
+  section("pack :: AYUSH Entry Level 1st Edition");
+  eq("the AYUSH Entry pack is valid", A.validatePack(AENTRY).length, 0);
+  ok("the AYUSH Entry pack names its edition", /1st Edition/.test(AENTRY.standard));
+  ok("the AYUSH Entry pack uses its own eight chapters",
+    ["AAC","COP","PRE","IC","CQI","ROM","FMS","CPI"].every(c => AENTRY.templates.some(t => t.chapter === c)));
+  ok("the AYUSH Entry pack has no PSQ chapter, because it uses CQI", !AENTRY.templates.some(t => t.chapter === "PSQ"));
+  ok("the AYUSH Entry pack carries community participation", AENTRY.templates.some(t => t.chapter === "CPI"));
+  ok("the AYUSH Entry pack warns that a 2nd Edition is in draft", /draft 2nd Edition/.test(AENTRY.note));
+
+  section("packs :: all six standards");
+  var SIX = [PACK, SHCO, NABH, AYUSH, ENTRY, AENTRY];
+  var allIds3 = SIX.reduce((acc, p) => acc.concat(p.templates.map(t => t.id)), []);
+  eq("every template id is unique across all six packs", new Set(allIds3).size, allIds3.length);
+  var grand = SIX.reduce((n, p) => n + p.templates.length, 0);
+  ok("the six packs total 180 or more templates", grand >= 180, "got " + grand);
+  ok("six distinct standards ship", new Set(SIX.map(p => p.id)).size === 6);
+  ok("no pack is empty", SIX.every(p => p.templates.length >= 15));
 
   /* ---------------------------------------------------------------- repeaters */
   section("repeaters");

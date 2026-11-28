@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.5.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.6.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -49,7 +49,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D37 | Content | Core-only filter and Core-first ordering in the library | browser run |
 | D38 | Content | 146 templates across four standards | layout suite |
 | D39 | Content | NABH AYUSH 1st Edition pack, 41 templates, effective 1 Aug 2026 | pack lint |
-| D40 | Content | All six standards now covered except NABH Entry Level and AYUSH Entry Level | `docs/STANDARDS.md` |
+| D40 | Content | NABH Entry Level 2nd Edition pack, 19 templates, effective 1 Jan 2026 | pack lint |
+| D41 | Content | NABH AYUSH Entry Level 1st Edition pack, 17 templates, eight chapters including CPI | pack lint |
+| D42 | Content | **all six standards in the register are now built** — 182 templates | layout suite |
 
 ---
 
@@ -57,8 +59,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L04 | NABH AYUSH Entry Level pack | not started; 2nd Edition in draft | M | — |
-| L05 | NABH Entry Level 2nd Edition pack | not started | M | — |
 | L06 | Remaining ~64 Homoeopathy templates | 26 of ~90 built | L | — |
 | L07 | Hindi and bilingual output | needs Devanagari font bundling and a translation pass | L | L08 |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
@@ -263,8 +263,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 40 |
-| Left | 22 |
+| Done | 42 |
+| Left | 20 |
 | Enhancements | 103 — 7 shipped, 96 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
@@ -274,8 +274,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Order | Item | Why first |
 |---|---|---|
-| 1 | L04 + L05 the two Entry Level packs | the last two standards in the register |
-| 2 | L06 the remaining Homoeopathy templates | 26 of ~90 built |
-| 3 | E01 four-way element categories | gap analysis cannot weight without them |
+| 1 | L06 the remaining Homoeopathy templates | 26 of ~90 built; the thinnest pack |
+| 2 | E01 four-way element categories | gap analysis cannot weight without them |
+| 3 | L10 gap analysis dashboard | every pack now has element codes to count against |
 | 4 | E11 repertorisation engine | the case record has the table and no engine |
 | 5 | E47 full workflow states | draft and final are not the six states the brief asks for |

@@ -7,9 +7,9 @@ Checked against NABH and NCH in November 2026. Re-check before each build phase;
 | NCH MES | Minimum Essential Standards for Homoeopathic Colleges and Attached Hospitals, Regulations 2024, plus annual relaxation orders | 11 Mar 2024 | annual assessment and rating | homoeopathic colleges and their attached hospitals | **built** |
 | NABH hospital accreditation | 6th Edition | 1 Jan 2025 | 4 years, surveillance in year 2 | more than 50 sanctioned beds, allopathic | **built — 50 templates** |
 | NABH SHCO | 3rd Edition | Aug 2022 | 4 years | 50 sanctioned beds or fewer | **built — 29 templates** |
-| NABH Entry Level | 2nd Edition | 1 Jan 2026 (portal 16 Feb 2026) | 2 years | allopathic, up to 50 beds and above; above 300 beds excluded | not built |
+| NABH Entry Level | 2nd Edition | 1 Jan 2026 (portal 16 Feb 2026) | 2 years | allopathic, up to 50 beds and above; above 300 beds excluded | **built — 19 templates** |
 | NABH AYUSH | Accreditation Standards for AYUSH Hospitals, 1st Edition | 1 Aug 2026 | 4 years | all AYUSH disciplines, homoeopathy included | **built — 41 templates** |
-| NABH AYUSH Entry Level | 1st Edition | May 2019 (2nd Edition in draft) | 2 years | AYUSH hospitals, 5 beds or more | not built |
+| NABH AYUSH Entry Level | 1st Edition | May 2019 (2nd Edition in draft) | 2 years | AYUSH hospitals, 5 beds or more | **built — 17 templates** |
 
 ## What changed, and what it means here
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+The two Entry Level packs. All six standards in the register are now built.
+
+- **NABH Entry Level 2nd Edition pack** — 19 templates, effective 1 January 2026, allopathic only, with the Core → Commitment → Excellence ladder stated in the pack note.
+- **NABH AYUSH Entry Level 1st Edition pack** — 17 templates across its own eight chapters: AAC, COP, PRE, IC, CQI, ROM, FMS and **CPI**, which no other standard has.
+- **182 templates** across six standards, 193 A4 pages inspected.
+- The AYUSH Entry Level pack warns that a draft 2nd Edition was issued for consultation on 17 July 2026.
+
+### Fixed
+
+- Nothing. Both suites green.
+
 ## 0.5.0 — 2026-11-29
 
 The AYUSH pack, and four standards in one build.
