@@ -20,12 +20,14 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | NCH MES pack (Homoeopathy) | 26 templates, working |
 | Master settings, editor, print | working |
 | Audit hash chain, backup and restore | working |
-| NABH 6th Edition, SHCO, AYUSH packs | **not built** |
+| NABH 6th Edition pack | 50 templates, working |
+| SHCO 3rd Edition pack | 29 templates, working |
+| AYUSH 1st Edition pack | **not built** |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 77 assertions, mutation-tested three ways, run on every push by `.github/workflows/ci.yml`.
+Tests: `node tests/self-tests.js` — 111 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 105 templates, 116 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

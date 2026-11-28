@@ -1143,11 +1143,14 @@ async function renderLibrary(main) {
 
   const filters = h('div', { class: 'filters' });
   const search = h('input', { type: 'text', placeholder: 'Search documents…', style: 'flex:1;min-width:180px' });
+  const coreOnly = h('input', { type: 'checkbox', id: 'coreonly' });
+  const coreWrap = h('label', { class: 'btn sm', style: 'display:flex;gap:7px;align-items:center;cursor:pointer' }, coreOnly, 'Core only');
   const catSel = h('select');
   catSel.appendChild(h('option', { value: '' }, 'All categories'));
   [...new Set(pack.templates.map(t => t.category))].forEach(c => catSel.appendChild(h('option', { value: c }, c)));
   filters.appendChild(search);
   filters.appendChild(catSel);
+  filters.appendChild(coreWrap);
   main.appendChild(filters);
 
   const grid = h('div', { class: 'grid' });
@@ -1160,20 +1163,23 @@ async function renderLibrary(main) {
     catSel.innerHTML = '';
     catSel.appendChild(h('option', { value: '' }, 'All categories'));
     [...new Set(pack.templates.map(t => t.category))].sort().forEach(c => catSel.appendChild(h('option', { value: c }, c)));
-    const list = pack.templates.filter(t =>
-      (!catSel.value || t.category === catSel.value) &&
-      (!q || (t.title + ' ' + t.summary + ' ' + t.code).toLowerCase().includes(q)));
+    const list = pack.templates
+      .filter(t => (!catSel.value || t.category === catSel.value))
+      .filter(t => (!coreOnly.checked || t.core))
+      .filter(t => (!q || (t.title + ' ' + t.summary + ' ' + t.code + ' ' + (t.elements || []).join(' ')).toLowerCase().includes(q)))
+      .sort((x, y) => (y.core ? 1 : 0) - (x.core ? 1 : 0));
     if (!list.length) { grid.appendChild(h('div', { class: 'empty' }, h('p', {}, 'Nothing matches that search.'))); return; }
     list.forEach(t => {
       const card = h('div', { class: 'tpl' });
       card.appendChild(h('div', { class: 'row between' }, [
         h('h4', {}, t.title),
+        t.core ? h('span', { class: 'pill warn' }, 'Core') : null,
         made.has(pack.id + '/' + t.id) ? h('span', { class: 'pill final' }, 'Created') : null
       ]));
       card.appendChild(h('p', {}, t.summary || ''));
       card.appendChild(h('div', { class: 'meta' },
         h('span', { class: 'pill' }, t.category),
-        h('span', { class: 'small' }, t.chapter),
+        h('span', { class: 'small' }, t.chapter + (t.elements && t.elements.length ? ' · ' + t.elements.join(', ') : '')),
         h('div', { class: 'spacer' }),
         h('button', { class: 'btn sm primary', onclick: () => createFromTemplate(t, pack.id) }, 'Use')));
       grid.appendChild(card);
@@ -1181,6 +1187,7 @@ async function renderLibrary(main) {
   };
   search.addEventListener('input', draw);
   catSel.addEventListener('change', draw);
+  coreOnly.addEventListener('change', draw);
   packSel.addEventListener('change', () => { pack = packs.find(p => p.id === packSel.value) || packs[0]; catSel.value = ''; draw(); });
   draw();
 }
@@ -1581,6 +1588,8 @@ function validatePack(pack) {
     ['id', 'code', 'title', 'category', 'chapter'].forEach(k => { if (!t[k]) errors.push(`${at}: missing ${k}.`); });
     if (t.id && seen.has(t.id)) errors.push(`${at}: duplicate id "${t.id}".`);
     if (t.id) seen.add(t.id);
+    if (t.elements !== undefined && !Array.isArray(t.elements)) errors.push(`${at}: elements is not a list.`);
+    if (t.core !== undefined && typeof t.core !== 'boolean') errors.push(`${at}: core is not true or false.`);
     if (!Array.isArray(t.blocks) || !t.blocks.length) { errors.push(`${at}: no blocks.`); return; }
     t.blocks.forEach((b, j) => {
       if (!BLOCK_TYPES.includes(b.type)) errors.push(`${at}: block ${j} has unknown type "${b.type}".`);

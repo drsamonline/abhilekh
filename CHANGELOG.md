@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 — 2026-11-29
+
+The NABH 6th Edition pack, and element codes on every document.
+
+- **NABH 6th Edition pack** — 50 templates across all ten chapters (AAC, COP, MOM, PRE, IPC, PSQ, ROM, FMS, HRM, IMS), 37 of them marked Core.
+- **Element codes** — each template carries the objective element codes it serves, shown in the library.
+- **Core flag** — Core elements are marked, sorted first and filterable, because 105 of the 639 elements are assessed every time.
+- **Pack schema v2** — `elements` and `core` are validated; a bad type fails the pack lint in CI.
+- **105 templates** across three standards, 116 A4 pages inspected by the layout suite.
+
+### Fixed
+
+- Nothing. The suite and the layout pass were green on the first run.
+
 ## 0.3.0 — 2026-11-29
 
 Second standard, repeaters, a whole-set export and browser layout tests.

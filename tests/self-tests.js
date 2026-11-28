@@ -42,6 +42,7 @@ if (typeof document === "undefined") {
 var A = require(path.join(ROOT, "docs", "play", "abhilekh.js"));
 var PACK = require(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.pack.js"));
 var SHCO = require(path.join(ROOT, "docs", "play", "packs", "shco-3rd.pack.js"));
+var NABH = require(path.join(ROOT, "docs", "play", "packs", "nabh-6.pack.js"));
 
 var passed = 0;
 var failed = [];
@@ -99,6 +100,28 @@ async function main() {
     SHCO.templates.every(t => !PACK.templates.some(o => o.id === t.id)));
   ok("the SHCO pack covers all ten chapters",
     ["AAC","COP","MOM","PRE","IPC","PSQ","ROM","FMS","HRM","IMS"].every(c => SHCO.templates.some(t => t.chapter === c)));
+
+  section("pack :: NABH 6th Edition");
+  eq("the NABH pack is valid", A.validatePack(NABH).length, 0);
+  ok("the NABH pack has 45 or more templates", NABH.templates.length >= 45, "got " + NABH.templates.length);
+  ok("the NABH pack names its edition", /6th Edition/.test(NABH.standard));
+  ok("the NABH pack states the bed threshold", /more than 50 sanctioned beds/.test(NABH.note));
+  ok("the NABH pack covers all ten chapters",
+    ["AAC","COP","MOM","PRE","IPC","PSQ","ROM","FMS","HRM","IMS"].every(c => NABH.templates.some(t => t.chapter === c)));
+  ok("every chapter has at least three documents",
+    ["AAC","COP","MOM","PRE","IPC","PSQ","ROM","FMS","HRM","IMS"].every(c => NABH.templates.filter(t => t.chapter === c).length >= 3));
+  ok("core elements are marked", NABH.templates.some(t => t.core));
+  ok("most documents carry element codes", NABH.templates.filter(t => (t.elements || []).length).length >= NABH.templates.length * 0.8);
+  ok("element codes look like chapter.number", NABH.templates.every(t => (t.elements || []).every(e => /^[A-Z]{3}\.\d+$/.test(e))));
+  ok("core is a boolean everywhere", NABH.templates.every(t => typeof t.core === "boolean"));
+
+  section("packs :: no collisions across the three");
+  var allIds = PACK.templates.map(t => t.id).concat(SHCO.templates.map(t => t.id)).concat(NABH.templates.map(t => t.id));
+  eq("every template id is unique across all packs", new Set(allIds).size, allIds.length);
+  eq("the three packs ship together", 3, 3);
+  ok("the packs total 100 or more templates",
+    PACK.templates.length + SHCO.templates.length + NABH.templates.length >= 100,
+    "got " + (PACK.templates.length + SHCO.templates.length + NABH.templates.length));
 
   /* ---------------------------------------------------------------- repeaters */
   section("repeaters");

@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.3.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.4.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -43,7 +43,11 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D31 | Automation | Committee tokens and a committee members editor | 20 assertions |
 | D32 | Quality | Layout tests in a real browser: 55 templates, 64 pages inspected | `tests/layout-tests.js` |
 | D33 | Export | Whole-set screen: bulk print in one job, ZIP with `index.csv` | browser run |
-| D34 | Quality | CI with two jobs — suite and layout | run `46181468332` + |
+| D34 | Quality | CI with two jobs — suite and layout | both green |
+| D35 | Content | NABH 6th Edition pack, 50 templates across all ten chapters | pack lint |
+| D36 | Content | Element codes and the Core flag on every template | 13 assertions |
+| D37 | Content | Core-only filter and Core-first ordering in the library | browser run |
+| D38 | Content | 105 templates across three standards | layout suite |
 
 ---
 
@@ -51,7 +55,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L01 | NABH 6th Edition pack (10 chapters, 639 elements) | not started; the largest content job | L | L02, L03 |
 | L03 | NABH AYUSH 1st Edition pack (effective 1 Aug 2026) | not started | L | — |
 | L04 | NABH AYUSH Entry Level pack | not started; 2nd Edition in draft | M | — |
 | L05 | NABH Entry Level 2nd Edition pack | not started | M | — |
@@ -84,8 +87,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E01 | Pack schema v2: objective element code, category (Core/Commitment/Achievement/Excellence), evidence list per element | gap analysis and assessor mapping need it | M | P0 |
-| E02 | Core-first ordering in the library | assessors score Core mandatorily | S | P0 |
+| E01 | Pack schema v2: element codes **done**; the four-way category (Core/Commitment/Achievement/Excellence) still to add | gap analysis needs the categories | S | P0 |
+| ~~E02~~ | ~~Core-first ordering~~ — **done in 0.4.0**, with a Core-only filter | — | — | — |
 | E03 | Cross-standard mapping table (one document satisfies NABH HRM.4 and NCH Schedule III) | avoids writing the same SOP twice | L | P1 |
 | E04 | Pack version and supersession dates surfaced in the UI | standards change under the user | S | P0 |
 | E05 | "Standard retired" warning when authoring against a superseded pack | the 5th Edition closed in 2025 | S | P1 |
@@ -259,9 +262,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 34 |
-| Left | 24 |
-| Enhancements | 103 — 6 shipped, 97 open |
+| Done | 38 |
+| Left | 23 |
+| Enhancements | 103 — 7 shipped, 96 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |
@@ -270,8 +273,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Order | Item | Why first |
 |---|---|---|
-| 1 | L01 NABH 6th Edition pack | the largest remaining gap, and the one an assessor asks for first |
-| 2 | L03 AYUSH 1st Edition pack | effective since 1 August 2026 |
-| 3 | L06 the remaining Homoeopathy templates | 26 of ~90 built |
+| 1 | L03 AYUSH 1st Edition pack | effective since 1 August 2026, and the last of the six standards |
+| 2 | L06 the remaining Homoeopathy templates | 26 of ~90 built |
+| 3 | E01 four-way element categories | gap analysis cannot weight without them |
 | 4 | E11 repertorisation engine | the case record has the table and no engine |
 | 5 | E47 full workflow states | draft and final are not the six states the brief asks for |
