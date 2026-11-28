@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: self-tests
+        run: node tests/self-tests.js
+      - name: pack lint
+        run: |
+          node -e "
+          const A = require('./docs/play/abhilekh.js');
+          const packs = require('fs').readdirSync('docs/play/packs').filter(f => f.endsWith('.pack.js'));
+          let bad = 0;
+          for (const f of packs) {
+            const p = require('./docs/play/packs/' + f);
+            const errs = A.validatePack(p);
+            if (errs.length) { bad++; console.error(f + ': ' + errs.join('; ')); }
+            else console.log(f + ': ok (' + p.templates.length + ' templates)');
+          }
+          process.exit(bad ? 1 : 0);
+          "
+      - name: every script the page names exists
+        run: |
+          node -e "
+          const fs = require('fs'), path = require('path');
+          const page = fs.readFileSync('docs/play/index.html', 'utf8');
+          const srcs = [...page.matchAll(/<script src=\"([^\"]+)\"/g)].map(m => m[1]);
+          let bad = 0;
+          for (const s of srcs) {
+            const p = path.join('docs/play', s);
+            if (!fs.existsSync(p)) { bad++; console.error('missing: ' + p); }
+          }
+          console.log(srcs.length + ' scripts checked');
+          process.exit(bad ? 1 : 0);
+          "

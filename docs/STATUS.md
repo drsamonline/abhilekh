@@ -1,0 +1,272 @@
+# Status — Abhilekh
+
+Version 0.2.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+
+Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
+
+---
+
+## 1. Done
+
+| ID | Area | What exists | Evidence |
+|---|---|---|---|
+| D01 | Structure | `docs/play/` app, `docs/index.html` landing, house layout | repo tree |
+| D02 | Structure | Single classic UMD script, opens from `file://` | `audit/TEST-EVIDENCE.md` |
+| D03 | Structure | Vendored `web-kit.js`, `export-kit.js` | `NOTICE` |
+| D04 | Structure | `PAGES.json`, `PROGRESS.log`, `CHANGELOG.md`, `NOTICE`, `LICENSE` | repo root |
+| D05 | Content | 26 Homoeopathy templates, 251 blocks, NCH MES 2024 | `packs/homoeopathy-nch.pack.js` |
+| D06 | Content | Requirement summaries in our own words, no standard text | `data/SOURCE.md` |
+| D07 | Master settings | Hospital identity, logo, accreditation logo, bed strength | app |
+| D08 | Master settings | People with 10 named roles driving tokens | app |
+| D09 | Master settings | Departments, committees, licences with expiry | app |
+| D10 | Tokens | 20 merge fields, role resolution, unknown-token reporting | 77 assertions |
+| D11 | Documents | Auto document ID `SHORT-CODE-NNN`, issue/review/effective dates | tests |
+| D12 | Editor | Block editing, exemplar marking, table row/column controls | browser run |
+| D13 | Editor | Merge-field insert menus, autosave, persistence | browser run |
+| D14 | Gate | Six finalise checks, export blocked until clean | tests |
+| D15 | Render | Hand-written A4 paginator, table splitting, repeated headers | PDF run |
+| D16 | Render | Orphan-heading and stranded-heading rules | PDF run |
+| D17 | Render | Signature and seal block, never split | PDF run |
+| D18 | Print | Running header, footer, `Page X of Y`, true A4 | PDF run |
+| D19 | Print | `beforeprint` hook so Ctrl+P works from preview | code |
+| D20 | Storage | IndexedDB with memory fallback and visible warning | tests |
+| D21 | Storage | Backup export and restore, merge or replace | browser run |
+| D22 | Storage | Corrupt records skipped and counted, not imported | tests |
+| D23 | Audit | SHA-256 hash chain, verify in UI, tamper-evident labelling | tests |
+| D24 | Offline | Service worker, manifest, installable | `sw.js` |
+| D25 | Quality | 77 assertions, mutation-tested three ways | `audit/TEST-EVIDENCE.md` |
+| D26 | Docs | Architecture, standards register, decisions, roadmap, reuse, guides | `docs/` |
+| D27 | Audit | Build log, test evidence, self-audit with 8 findings | `audit/` |
+
+---
+
+## 2. Left
+
+| ID | What | Why it is not done | Size | Blocks |
+|---|---|---|---|---|
+| L01 | NABH 6th Edition pack (10 chapters, 639 elements) | not started; the largest content job | L | L02, L03 |
+| L02 | NABH SHCO 3rd Edition pack | not started; should come before L01 | L | — |
+| L03 | NABH AYUSH 1st Edition pack (effective 1 Aug 2026) | not started | L | — |
+| L04 | NABH AYUSH Entry Level pack | not started; 2nd Edition in draft | M | — |
+| L05 | NABH Entry Level 2nd Edition pack | not started | M | — |
+| L06 | Remaining ~64 Homoeopathy templates | 26 of ~90 built | L | — |
+| L07 | Hindi and bilingual output | needs Devanagari font bundling and a translation pass | L | L08 |
+| L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
+| L09 | Bulk ZIP by chapter / element | `export-kit.js` can write ZIP; not wired | M | — |
+| L10 | Gap analysis dashboard | needs a standards-coverage model per pack | M | L01–L05 |
+| L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
+| L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
+| L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
+| L14 | Licence and review reminders (.ics export) | data model exists, no UI | S | — |
+| L15 | Version diff view | not started | M | — |
+| L16 | Supersession and 30-day grace | not started | M | L15 |
+| L17 | Document ID collision detection on import | local counter only | S | — |
+| L18 | Encryption at rest with a passphrase | Web Crypto planned, not built | M | — |
+| L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
+| L20 | Print-on-letterhead offset mode | designed, not built | S | — |
+| L21 | Controlled-copy watermark | designed, not built | S | — |
+| L22 | Admin template editor | packs are edited as JSON in the repo | L | — |
+| L23 | Full-text search across documents | not started | M | — |
+| L24 | CI running the suite | no workflow file | S | — |
+| L25 | Release artifacts (EXE, APK) | house `app-builder` not run | M | — |
+| L26 | Pages enabled | blocked: token lacks Pages permission | — | demo |
+
+---
+
+## 3. Enhancements
+
+### 3.1 Content packs
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E01 | Pack schema v2: objective element code, category (Core/Commitment/Achievement/Excellence), evidence list per element | gap analysis and assessor mapping need it | M | P0 |
+| E02 | Core-first ordering in the library | assessors score Core mandatorily | S | P0 |
+| E03 | Cross-standard mapping table (one document satisfies NABH HRM.4 and NCH Schedule III) | avoids writing the same SOP twice | L | P1 |
+| E04 | Pack version and supersession dates surfaced in the UI | standards change under the user | S | P0 |
+| E05 | "Standard retired" warning when authoring against a superseded pack | the 5th Edition closed in 2025 | S | P1 |
+| E06 | Import a pack from a file | lets the owner add a standard without a code change | M | P1 |
+| E07 | Pack linting in CI (`validatePack` on every pack) | a malformed pack currently fails at runtime | S | P0 |
+| E08 | Department audit checklists for all 18 departments | only 2 exist | M | P1 |
+| E09 | Blood bank, CSSD and medical gas documentation sets | standard requirements, none exist | M | P2 |
+| E10 | Teaching-hospital set (faculty, postings, students, statistics) | only the staff list exists | L | P1 |
+
+### 3.2 Clinical content
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E11 | Repertorisation engine with grade weighting | the case record has the table and no engine | L | P1 |
+| E12 | Repertory source switch (Kent-derived, Boericke) | two traditions, both public domain | M | P2 |
+| E13 | Remedy relationship graph beside the prescription | Boericke/Clarke/Hering already in the estate | M | P2 |
+| E14 | Acute vs chronic case record variants | the acute record is shorter and currently shares one template | S | P1 |
+| E15 | Follow-up that computes direction of cure from the previous entry | reduces a judgement to a prompt | M | P2 |
+| E16 | Paediatric and geriatric consent variants with guardian fields | legal requirement in practice | S | P1 |
+| E17 | MLC register and certificate | the brief omits it entirely | M | P1 |
+| E18 | Birth and death registers (RBD Act) | statutory | M | P1 |
+| E19 | Death summary and mortuary record | statutory | S | P1 |
+| E20 | Prescription audit format with sampling rules | NABH MOM expects it | M | P2 |
+| E21 | Homoeopathic formulary template | referenced by the pharmacy set, missing | M | P2 |
+
+### 3.3 Document engine
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E22 | Nested lists and numbered clause auto-numbering | SOPs are written in clauses | M | P1 |
+| E23 | Images inside the body with caption and max width | equipment photos, charts | M | P1 |
+| E24 | Annexure blocks with A1, A2 labels and a cross-reference index | the brief's policy outline expects annexures | M | P1 |
+| E25 | Auto table of contents with page numbers | documents over six pages need it | L | P2 |
+| E26 | Widow/orphan control inside long paragraphs | print quality | S | P2 |
+| E27 | Landscape page support for wide registers | registers exceed portrait width | M | P2 |
+| E28 | Letterhead offset mode (top margin override) | hospitals print on pre-printed stationery | S | P1 |
+| E29 | Controlled-copy watermark, cleared only when Published | stops uncontrolled copies circulating | S | P1 |
+| E30 | Page numbering styles per document type (`i, ii` for front matter) | minor conformance | S | P2 |
+| E31 | Deterministic layout tests (headless PDF, page count and text assertions) | pagination regressions are invisible today | M | P0 |
+| E32 | Print stylesheet test at 100 % scale across browsers | fidelity differs | M | P2 |
+
+### 3.4 Merge fields and automation
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E33 | Repeater fields `{{committee_members}}`, `{{staff_list}}` filling whole tables | the plan promised it; only flat tokens exist | M | P0 |
+| E34 | Committee tokens resolved from master settings (chair, secretary) | the committee file asks for them by hand today | S | P0 |
+| E35 | Computed fields (`{review_date}` = issue + 12 months when blank) | one less field to get wrong | S | P1 |
+| E36 | Conditional blocks (show the paediatric section only for paediatric cases) | keeps records short | M | P2 |
+| E37 | CSV import of the staff list into master settings | typing 60 people is the reason settings stay empty | M | P1 |
+| E38 | Signature image per person, inserted into the block | typed names only today | M | P1 |
+| E39 | Token browser with live values and a "missing" filter | discovery | S | P2 |
+
+### 3.5 Records automation
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E40 | Minutes → action-taken report roll-up | the two documents are the same data | M | P1 |
+| E41 | Attendance sheet generated from committee membership | removes a manual list | S | P1 |
+| E42 | Training attendance → effectiveness evaluation linkage | NABH HRM asks for the link | M | P2 |
+| E43 | Incident register that opens a CAPA in one click | closes the loop the audit looks for | M | P1 |
+| E44 | Licence register with a dashboard countdown and `.ics` export | email is impossible offline | S | P1 |
+| E45 | Register totals (how many incidents this quarter) | registers are read for counts | M | P2 |
+| E46 | Duplicate a document with a new serial | annual policies are near-copies | S | P2 |
+
+### 3.6 Workflow
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E47 | Full state machine Draft → Under Review → Approved → Published → Superseded → Obsolete | only draft/final exists | M | P1 |
+| E48 | Role-gated transitions with actor recorded | the audit expects it | M | P1 |
+| E49 | Version diff before approval, block by block | the brief asks for it | M | P1 |
+| E50 | Supersession on publish, 30-day grace, then download disabled | the brief asks for it | M | P1 |
+| E51 | Unlock request that writes an audit entry | documents will need edits | S | P2 |
+| E52 | Bulk state change for a set | annual review of 90 documents | S | P2 |
+
+### 3.7 Gap analysis and reporting
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E53 | Coverage per chapter: generated vs required | the core ask of a quality manager | M | P0 |
+| E54 | Weighting by element category, Core first | matches how scoring works | S | P1 |
+| E55 | Export the gap report as a PDF | it goes into the assessment file | M | P1 |
+| E56 | Department-level gap view | heads own their sections | M | P2 |
+| E57 | "Documents expiring in 90 days" board | review dates are the quiet failure | S | P1 |
+
+### 3.8 Export and interchange
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E58 | Bulk ZIP `Chapter / Element / Document.pdf` | the brief's submission structure | M | P1 |
+| E59 | Index sheet inside the ZIP listing every document and its status | an assessor needs a contents page | S | P2 |
+| E60 | Export registers as CSV for analysis | people will want the data | S | P2 |
+| E61 | Print a whole set in one job | 90 separate print dialogs is the current reality | M | P2 |
+| E62 | Import a document from another hospital's backup as a template | reuse between units | M | P2 |
+
+### 3.9 Language
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E63 | Bundle Noto Sans Devanagari locally | Hindi currently cannot print properly | S | P0 |
+| E64 | Hindi UI strings with a language switch | staff-facing | M | P1 |
+| E65 | Bilingual document layout (English primary, Hindi beneath) | the brief asks for it | L | P1 |
+| E66 | Clinical glossary so terms are translated consistently | machine translation drifts | M | P1 |
+| E67 | Marathi and Gujarati packs | regional reality | M | P2 |
+
+### 3.10 Storage, data and backup
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E68 | Passphrase encryption at rest (AES-GCM, Web Crypto) | the brief asks for it; honest version is local-only | M | P1 |
+| E69 | Auto-backup reminder after N edits | the only copy is in one browser | S | P0 |
+| E70 | Quota detection with a clear message before a save fails | silent loss | S | P1 |
+| E71 | Full-text index across documents (client-side) | 90 documents is past scrolling | M | P1 |
+| E72 | Attachment store (scanned licences, certificates) | the licence register points at paper | M | P2 |
+| E73 | Cross-device move as a single signed bundle | two PCs will drift | S | P2 |
+| E74 | Storage health panel (size used, last backup, record counts) | makes the risk visible | S | P2 |
+
+### 3.11 Access and audit
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E75 | Per-user PIN with a lock screen | shared ward PCs are the norm | M | P1 |
+| E76 | Role permissions per screen and per transition | roles exist in name only | M | P1 |
+| E77 | Audit log export (CSV and PDF) | evidence for the assessor | S | P1 |
+| E78 | Audit view filtered by document | "what happened to this SOP" | S | P2 |
+| E79 | DPDP erasure workflow with a certificate of deletion | the brief asks for export and deletion on request | M | P2 |
+| E80 | Explicit statement that audit and access control are tamper-evident, on screen | already in docs, not in the UI | S | P0 |
+
+### 3.12 Interface and accessibility
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E81 | Mobile-first editor (the current editor is desktop-shaped) | heads will edit on a phone | L | P1 |
+| E82 | Undo/redo in the editor | contenteditable has none by default | M | P1 |
+| E83 | Keyboard-only operation audit against WCAG 2.1 AA | the brief asks for AA | M | P1 |
+| E84 | Screen-reader labels on table cells and controls | tables are the main content | M | P2 |
+| E85 | Focus-visible styling and a skip link | keyboard users | S | P2 |
+| E86 | Autosave indicator ("saved 3 s ago") | trust in the editor | S | P1 |
+| E87 | Empty states with the next action on every screen | onboarding | S | P2 |
+| E88 | Dark mode for night shift | real for ward staff | S | P2 |
+| E89 | Onboarding wizard on first run | settings is a wall of fields | M | P1 |
+| E90 | Recent and favourites on the home screen | speed | S | P2 |
+
+### 3.13 Admin
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E91 | No-code template editor with block insertion | the brief asks for it | L | P1 |
+| E92 | Token registry editor | adding a field needs a code change today | M | P1 |
+| E93 | Brand kit: letterhead, fonts, colours per hospital | multi-site use | M | P2 |
+| E94 | Template versioning and rollback | templates change too | M | P2 |
+| E95 | Import/export a template set between installs | share with a peer institution | S | P2 |
+
+### 3.14 Engineering and release
+
+| ID | Enhancement | Why | Size | Pri |
+|---|---|---|---|---|
+| E96 | GitHub Actions: tests + pack lint on every push | the suite is run by hand today | S | P0 |
+| E97 | Mutation testing automated in CI | proves the suite can fail | S | P1 |
+| E98 | Performance test with 300 documents | unmeasured | M | P1 |
+| E99 | Error boundary that logs to the audit chain instead of a console | failures are invisible to the user | S | P1 |
+| E100 | SPDX header on every source file | house rule, partially done | S | P1 |
+| E101 | Release artifacts (EXE, APK) via the house builder | distribution | M | P2 |
+| E102 | Custom domain | branding | S | P2 |
+| E103 | `AGENTS.md` so a future agent can act without re-reading everything | this repo is already large | S | P1 |
+
+---
+
+## 4. Counts
+
+| Bucket | Items |
+|---|---|
+| Done | 27 |
+| Left | 26 |
+| Enhancements | 103 |
+| Enhancements at P0 | 10 |
+| Enhancements at P1 | 46 |
+| Enhancements at P2 | 47 |
+
+## 5. The next five, in order
+
+| Order | Item | Why first |
+|---|---|---|
+| 1 | E96 CI + E07 pack lint | stops the suite and the packs rotting |
+| 2 | E31 layout tests | pagination is the product and it is untested |
+| 3 | L02 SHCO 3rd Edition | the book most homoeopathy hospitals are actually assessed against |
+| 4 | E33 + E34 repeaters | the promise "fill it once" is only half kept |
+| 5 | L09 bulk ZIP + E58 | turns 90 documents into one submission file |

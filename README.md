@@ -13,6 +13,8 @@ Offline, print-ready accreditation documents for Indian hospitals. One classic s
 
 ## Status
 
+Full tables — done, left, and 103 enhancements with size and priority — in [`docs/STATUS.md`](docs/STATUS.md).
+
 | Part | State |
 |---|---|
 | NCH MES pack (Homoeopathy) | 26 templates, working |
@@ -23,7 +25,7 @@ Offline, print-ready accreditation documents for Indian hospitals. One classic s
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 77 assertions, mutation-tested three ways.
+Tests: `node tests/self-tests.js` — 77 assertions, mutation-tested three ways, run on every push by `.github/workflows/ci.yml`.
 
 ## Layout
 
