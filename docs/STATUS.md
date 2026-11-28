@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.4.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.5.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -47,7 +47,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D35 | Content | NABH 6th Edition pack, 50 templates across all ten chapters | pack lint |
 | D36 | Content | Element codes and the Core flag on every template | 13 assertions |
 | D37 | Content | Core-only filter and Core-first ordering in the library | browser run |
-| D38 | Content | 105 templates across three standards | layout suite |
+| D38 | Content | 146 templates across four standards | layout suite |
+| D39 | Content | NABH AYUSH 1st Edition pack, 41 templates, effective 1 Aug 2026 | pack lint |
+| D40 | Content | All six standards now covered except NABH Entry Level and AYUSH Entry Level | `docs/STANDARDS.md` |
 
 ---
 
@@ -55,7 +57,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L03 | NABH AYUSH 1st Edition pack (effective 1 Aug 2026) | not started | L | — |
 | L04 | NABH AYUSH Entry Level pack | not started; 2nd Edition in draft | M | — |
 | L05 | NABH Entry Level 2nd Edition pack | not started | M | — |
 | L06 | Remaining ~64 Homoeopathy templates | 26 of ~90 built | L | — |
@@ -262,8 +263,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 38 |
-| Left | 23 |
+| Done | 40 |
+| Left | 22 |
 | Enhancements | 103 — 7 shipped, 96 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
@@ -273,7 +274,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Order | Item | Why first |
 |---|---|---|
-| 1 | L03 AYUSH 1st Edition pack | effective since 1 August 2026, and the last of the six standards |
+| 1 | L04 + L05 the two Entry Level packs | the last two standards in the register |
 | 2 | L06 the remaining Homoeopathy templates | 26 of ~90 built |
 | 3 | E01 four-way element categories | gap analysis cannot weight without them |
 | 4 | E11 repertorisation engine | the case record has the table and no engine |

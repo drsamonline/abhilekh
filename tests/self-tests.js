@@ -43,6 +43,7 @@ var A = require(path.join(ROOT, "docs", "play", "abhilekh.js"));
 var PACK = require(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.pack.js"));
 var SHCO = require(path.join(ROOT, "docs", "play", "packs", "shco-3rd.pack.js"));
 var NABH = require(path.join(ROOT, "docs", "play", "packs", "nabh-6.pack.js"));
+var AYUSH = require(path.join(ROOT, "docs", "play", "packs", "ayush-1.pack.js"));
 
 var passed = 0;
 var failed = [];
@@ -122,6 +123,27 @@ async function main() {
   ok("the packs total 100 or more templates",
     PACK.templates.length + SHCO.templates.length + NABH.templates.length >= 100,
     "got " + (PACK.templates.length + SHCO.templates.length + NABH.templates.length));
+
+  section("pack :: AYUSH 1st Edition");
+  eq("the AYUSH pack is valid", A.validatePack(AYUSH).length, 0);
+  ok("the AYUSH pack has 35 or more templates", AYUSH.templates.length >= 35, "got " + AYUSH.templates.length);
+  ok("the AYUSH pack names its edition", /1st Edition/.test(AYUSH.standard));
+  ok("the AYUSH pack states the date it takes effect", /1 August 2026/.test(AYUSH.effective));
+  ok("the AYUSH pack says it is uniform across the six disciplines",
+    /Ayurveda/.test(AYUSH.note) && /Homoeopathy/.test(AYUSH.note) && /Sowa-Rigpa/.test(AYUSH.note));
+  ok("the AYUSH pack covers all ten chapters",
+    ["AAC","COP","MOM","PRE","IPC","PSQ","ROM","FMS","HRM","IMS"].every(c => AYUSH.templates.some(t => t.chapter === c)));
+  ok("the AYUSH pack carries therapy consent", AYUSH.templates.some(t => /therapy consent/i.test(t.title)));
+  ok("the AYUSH pack carries a session log", AYUSH.templates.some(t => /Session Log|session log/i.test(t.title)));
+  ok("the AYUSH pack carries practitioner credentialing by council registration",
+    AYUSH.templates.some(t => /council registration/i.test(JSON.stringify(t))));
+
+  section("packs :: no collisions across the four");
+  var allIds2 = PACK.templates.map(t => t.id).concat(SHCO.templates.map(t => t.id))
+    .concat(NABH.templates.map(t => t.id)).concat(AYUSH.templates.map(t => t.id));
+  eq("every template id is unique across all four packs", new Set(allIds2).size, allIds2.length);
+  var total = PACK.templates.length + SHCO.templates.length + NABH.templates.length + AYUSH.templates.length;
+  ok("the four packs total 140 or more templates", total >= 140, "got " + total);
 
   /* ---------------------------------------------------------------- repeaters */
   section("repeaters");

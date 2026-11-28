@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 — 2026-11-29
+
+The AYUSH pack, and four standards in one build.
+
+- **NABH AYUSH 1st Edition pack** — 41 templates, all ten chapters, 33 marked Core. Effective 1 August 2026 and uniform across all six AYUSH disciplines, so it replaces the system-wise books retired on 31 July 2026.
+- **AYUSH-specific content** — therapy consent, session logs, therapy room cleaning, in-house preparation batch records, practitioner credentialing by state council registration, therapist competency sign-off.
+- **146 templates** across four standards, 157 A4 pages inspected.
+
+### Fixed
+
+- Nothing. Both suites green on the first run.
+
 ## 0.4.0 — 2026-11-29
 
 The NABH 6th Edition pack, and element codes on every document.
