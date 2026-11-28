@@ -1,0 +1,12 @@
+{
+  "repo": "abhilekh",
+  "title": "Abhilekh — accreditation documents",
+  "entry": "docs/index.html",
+  "app": "docs/play/index.html",
+  "pages_source": { "branch": "main", "path": "/docs" },
+  "demo": "https://drsamonline.github.io/abhilekh/",
+  "version": "0.2.0",
+  "offline": true,
+  "network_calls_at_runtime": 1,
+  "licence": "PolyForm-Noncommercial-1.0.0"
+}

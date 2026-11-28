@@ -1,0 +1,13 @@
+Abhilekh
+Copyright 2026 Dr Sohil Momin
+
+Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.
+
+Vendored from the drsamonline estate, same author and licence:
+  docs/play/web-kit.js    the shared offline-first runtime (window.Loom)
+  docs/play/export-kit.js the shared file/bytes exporter (window.Export)
+
+No third-party library is loaded at runtime. No CDN, no font download, no analytics.
+
+The document pack does not contain text from any accreditation standard.
+Requirement summaries are written in the author's own words. See data/SOURCE.md.

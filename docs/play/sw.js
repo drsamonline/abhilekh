@@ -1,15 +1,17 @@
-const CACHE = 'abhilekh-v1';
+/* Service worker — cache the app so it opens with no network. */
+const CACHE = 'abhilekh-v2';
 const ASSETS = [
-  './', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=1',
-  'js/main.js?v=1', 'js/views.js', 'js/doc.js', 'js/store.js', 'js/tokens.js',
+  './', 'index.html', 'manifest.webmanifest', 'app.css',
+  'web-kit.js', 'export-kit.js', 'abhilekh.js',
   'packs/homoeopathy-nch.json', 'icons/icon.svg'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;

@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f4c5c">
-<title>Abhilekh — Accreditation Documents</title>
+<title>Abhilekh — accreditation documents</title>
+<meta name="description" content="Offline, print-ready accreditation documents for Indian hospitals. Master settings, a block editor, true A4 print preview. No server, no account.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css?v=1">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 
@@ -24,14 +25,18 @@
   </nav>
 </header>
 
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1">
+  <div class="card empty"><h3>Loading…</h3></div>
+</main>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
 <div id="printroot" aria-hidden="true"></div>
 
-<footer class="buildstamp">Abhilekh <span id="ver">v0.1.0</span> · offline · data stays on this device</footer>
+<footer class="buildstamp">Abhilekh <span id="ver">v0.2.0</span> · offline · data stays on this device</footer>
 
-<script type="module" src="js/main.js?v=1"></script>
+<script src="web-kit.js"></script>
+<script src="export-kit.js"></script>
+<script src="abhilekh.js"></script>
+<script>window.A.boot();</script>
 </body>
 </html>
