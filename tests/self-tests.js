@@ -41,6 +41,7 @@ if (typeof document === "undefined") {
 }
 var A = require(path.join(ROOT, "docs", "play", "abhilekh.js"));
 var PACK = require(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.pack.js"));
+var SHCO = require(path.join(ROOT, "docs", "play", "packs", "shco-3rd.pack.js"));
 
 var passed = 0;
 var failed = [];
@@ -87,6 +88,59 @@ async function main() {
     t.blocks.every(b => !/objective element/i.test(b.text || ""))));
   ok("the pack says the summary is ours, not the notified text",
     /own words/i.test(PACK.note));
+
+  section("pack :: SHCO 3rd Edition");
+  eq("the SHCO pack is valid", A.validatePack(SHCO).length, 0);
+  ok("the SHCO pack has 25 or more templates", SHCO.templates.length >= 25, "got " + SHCO.templates.length);
+  ok("the SHCO pack names its edition", /3rd Edition/.test(SHCO.standard));
+  ok("the SHCO pack states its bed limit", /50 sanctioned beds/.test(SHCO.note));
+  ok("SHCO template ids are unique", new Set(SHCO.templates.map(t => t.id)).size === SHCO.templates.length);
+  ok("no SHCO template id collides with the Homoeopathy pack",
+    SHCO.templates.every(t => !PACK.templates.some(o => o.id === t.id)));
+  ok("the SHCO pack covers all ten chapters",
+    ["AAC","COP","MOM","PRE","IPC","PSQ","ROM","FMS","HRM","IMS"].every(c => SHCO.templates.some(t => t.chapter === c)));
+
+  /* ---------------------------------------------------------------- repeaters */
+  section("repeaters");
+  var rs = settings();
+  rs.committees = [{ id: "c1", name: "Quality and Safety Committee", chair: "Dr R A Shaikh", secretary: "Dr A Sharma",
+    members: [
+      { name: "Dr R A Shaikh", designation: "Medical Superintendent", role: "Chairperson" },
+      { name: "Dr A Sharma", designation: "Quality Manager", role: "Member secretary" },
+      { name: "Dr N P Kulkarni", designation: "Deputy Superintendent", role: "Member" }
+    ] }];
+  var cdoc = A.shapeDoc(PACK.templates.find(t => t.id === "committee-file"), rs, 1);
+  cdoc.meta.committee = "Quality and Safety Committee";
+
+  var cmRows = A.repeatRows("committee_members", cdoc, rs);
+  eq("the committee repeater returns one row per member", cmRows.length, 3);
+  eq("the first column is a serial", cmRows[0][0], "1");
+  eq("the member name fills", cmRows[1][1], "Dr A Sharma");
+  eq("the role fills", cmRows[1][3], "Member secretary");
+
+  var noCommittee = A.shapeDoc(PACK.templates.find(t => t.id === "committee-file"), rs, 1);
+  eq("with no committee chosen the repeater is empty, not invented", A.repeatRows("committee_members", noCommittee, rs).length, 0);
+
+  var staffRows = A.repeatRows("staff_list", cdoc, rs);
+  eq("the staff repeater returns one row per person", staffRows.length, 3);
+  eq("the staff registration number fills", staffRows[0][4], "");
+
+  eq("an unknown repeater returns nothing rather than throwing", A.repeatRows("nope", cdoc, rs).length, 0);
+  ok("a pack naming an unknown repeater is rejected", A.validatePack({
+    id: "x", name: "y", templates: [{ id: "a", code: "A", title: "T", category: "C", chapter: "Ch",
+      blocks: [{ type: "table", cols: ["A"], repeat: "ghost_rows" }] }]
+  }).some(e => /unknown repeater/.test(e)));
+
+  var cmap = A.buildTokenMap(rs, cdoc);
+  eq("the committee name resolves", A.resolve("{committee_name}", cmap).text, "Quality and Safety Committee");
+  eq("the chairperson resolves", A.resolve("{committee_chair}", cmap).text, "Dr R A Shaikh");
+  eq("the member secretary resolves", A.resolve("{committee_secretary}", cmap).text, "Dr A Sharma");
+
+  var rendered = A.buildDocNodes(cdoc, rs);
+  ok("the committee document renders without unresolved fields", rendered.missing.length === 0, rendered.missing.join(","));
+  var tables = rendered.nodes.filter(n => n.tagName === "TABLE");
+  var memberRows = tables.reduce((n, t) => n + t.children.reduce((m, sec) => m + (sec.tagName === "TBODY" ? sec.children.length : 0), 0), 0);
+  ok("the generated rows reach the page", memberRows >= 3, "rows: " + memberRows);
 
   /* ---------------------------------------------------------------- tokens */
   section("tokens");
@@ -211,7 +265,7 @@ async function main() {
   var fetches = (src.match(/\bfetch\s*\(/g) || []).length;
   eq("the app makes no network call at all", fetches, 0);
   ok("the pack arrives by script tag, which is what makes file:// work", /ABHILEKH_PACK/.test(src));
-  ok("a missing pack is reported, not rendered as an empty library", /did not load/.test(src));
+  ok("a missing pack is reported, not rendered as an empty library", /No document pack loaded/.test(src));
   ok("no runtime CDN is referenced", !/https?:\/\/(cdn|unpkg|jsdelivr)/.test(src));
   var page = read("docs/play/index.html");
   var srcs = (page.match(/<script src="([^"]+)"/g) || []).map(t => t.replace(/.*src="/, "").replace(/"$/, ""));

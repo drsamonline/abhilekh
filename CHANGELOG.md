@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-11-29
+
+Second standard, repeaters, a whole-set export and browser layout tests.
+
+- **SHCO 3rd Edition pack** — 29 templates across all ten chapters, for hospitals with 50 sanctioned beds or fewer.
+- **Multi-pack library** — a standard selector; both packs ship in one build.
+- **Repeaters** — `{{committee_members}}` and `{{staff_list}}` generate table rows from master settings, so the constitution order and the attendance sheet are never typed by hand.
+- **Committee tokens** — `{committee_name}`, `{committee_chair}`, `{committee_secretary}`, plus a committee members editor in Settings.
+- **Whole-set screen** — select documents, print them in one job, or export a ZIP with `index.csv` and one JSON per document.
+- **Layout tests** — `tests/layout-tests.js` paginates all 55 templates in headless Chromium and inspects every page for clipped content, orphan headings, empty table headers and missing chrome.
+- **CI** — two jobs: the assertion suite with pack lint, and the layout suite with Chrome installed.
+
+### Fixed
+
+- The Homoeopathy pack registered itself as a single pack, so once a second pack shipped the library silently showed only one. Caught by the new layout tests.
+
 ## 0.2.0 — 2026-11-29
 
 Restructured to the drsamonline house shape and hardened.

@@ -302,6 +302,11 @@
     },
     {
      "type": "p",
+     "text": "Committee: {committee_name}. Chairperson: {committee_chair}. Member secretary: {committee_secretary}.",
+     "exemplar": true
+    },
+    {
+     "type": "p",
      "text": "The committee is constituted to review and advise on the matters listed below, and reports to the head of the institution.",
      "exemplar": true
     },
@@ -321,7 +326,7 @@
     },
     {
      "type": "p",
-     "text": "Constituted by order of the {superintendent_desig}, {hospital_name}, with effect from the date shown below.",
+     "text": "Constituted by order of the {superintendent_desig}, {hospital_name}, to constitute the {committee_name} with effect from the date shown below.",
      "exemplar": true
     },
     {
@@ -333,43 +338,8 @@
       "Role in committee",
       "Signature"
      ],
-     "rows": [
-      [
-       "1",
-       "",
-       "",
-       "Chairperson",
-       ""
-      ],
-      [
-       "2",
-       "",
-       "",
-       "Member secretary",
-       ""
-      ],
-      [
-       "3",
-       "",
-       "",
-       "Member",
-       ""
-      ],
-      [
-       "4",
-       "",
-       "",
-       "Member",
-       ""
-      ],
-      [
-       "5",
-       "",
-       "",
-       "Member",
-       ""
-      ]
-     ]
+     "rows": [],
+     "repeat": "committee_members"
     },
     {
      "type": "h2",
@@ -494,46 +464,11 @@
       "Sr.",
       "Name",
       "Designation",
+      "Role in committee",
       "Signature"
      ],
-     "rows": [
-      [
-       "1",
-       "",
-       "",
-       ""
-      ],
-      [
-       "2",
-       "",
-       "",
-       ""
-      ],
-      [
-       "3",
-       "",
-       "",
-       ""
-      ],
-      [
-       "4",
-       "",
-       "",
-       ""
-      ],
-      [
-       "5",
-       "",
-       "",
-       ""
-      ],
-      [
-       "6",
-       "",
-       "",
-       ""
-      ]
-     ]
+     "rows": [],
+     "repeat": "committee_members"
     },
     {
      "type": "evidence",
@@ -3536,5 +3471,5 @@
  ]
 };
   if (typeof module !== "undefined" && module.exports) module.exports = PACK;
-  if (root) root.ABHILEKH_PACK = PACK;
+  if (root) { root.ABHILEKH_PACK = PACK; root.ABHILEKH_PACKS = (root.ABHILEKH_PACKS || []).concat([PACK]); }
 })(typeof self !== "undefined" ? self : null);

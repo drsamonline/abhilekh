@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-77 passed, 0 failed
+98 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+55 templates, 64 A4 pages inspected
+  57 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Mutation testing
@@ -31,6 +40,18 @@ The app has to open by double-click on a hospital PC with no server, so this is 
 | `file:///…/docs/play/index.html` in headless Chromium, no special flags | home renders, 26 templates in the library, 0 console errors |
 
 The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch()` is blocked on `file://`. That is also why the suite now asserts **zero** network calls.
+
+## What the layout suite asserts, per template
+
+| Check | Why it matters |
+|---|---|
+| No page body overflows its 257 mm box | clipped content is invisible on screen and obvious on paper |
+| No page ends on a section heading | an orphan heading reads as a mistake to an assessor |
+| No table header is left without rows | happens when a table starts at the foot of a page |
+| Every page carries a header | the running header is the document's identity |
+| Every footer has `Page X of Y` | the brief requires it |
+| Every footer carries issue and review dates | traceability |
+| Every document ends with a signature block | the export gate depends on it |
 
 ## Browser checks
 

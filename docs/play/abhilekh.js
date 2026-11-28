@@ -67,7 +67,12 @@ function buildTokenMap(settings, doc) {
   const nm = role => (person(role) || {}).name || '';
   const ds = role => (person(role) || {}).designation || '';
 
+  const cm = (settings.committees || []).find(c => c.name && c.name === m.committee) || {};
+
   return {
+    committee_name: cm.name || '',
+    committee_chair: cm.chair || '',
+    committee_secretary: cm.secretary || '',
     hospital_name: h.name || '',
     hospital_short_name: h.shortName || h.name || '',
     hospital_address: h.address || '',
@@ -199,7 +204,7 @@ function normaliseSettings(v) {
   out.hospital = Object.assign(base.hospital, (v && v.hospital) || {});
   out.people = (out.people || []).filter(p => p && typeof p === 'object');
   out.departments = out.departments || [];
-  out.committees = out.committees || [];
+  out.committees = (out.committees || []).map(c => Object.assign({ members: [] }, c, { members: Array.isArray(c.members) ? c.members : [] }));
   out.licences = out.licences || [];
   return out;
 }
@@ -362,6 +367,38 @@ function el(tag, cls, text) {
   return n;
 }
 
+// ---------- repeaters: a table that fills itself from master settings ----------
+// {{committee_members}} and {{staff_list}} are not text substitutions — they are
+// row generators, because "fill it once" means the attendance sheet and the
+// constitution order should never be typed by hand.
+const REPEATERS = {
+  committee_members: {
+    label: 'Committee members',
+    cols: ['Sr.', 'Name', 'Designation', 'Role in committee', 'Signature'],
+    rows(doc, settings) {
+      const c = (settings.committees || []).find(x => x.name && x.name === (doc.meta || {}).committee);
+      const members = (c && Array.isArray(c.members) ? c.members : []).filter(m => m && (m.name || m.designation));
+      if (!members.length) return [];
+      return members.map((m, i) => [String(i + 1), m.name || '', m.designation || '', m.role || 'Member', '']);
+    }
+  },
+  staff_list: {
+    label: 'Staff list',
+    cols: ['Sr.', 'Name', 'Designation', 'Department', 'Registration no.'],
+    rows(doc, settings) {
+      const people = (settings.people || []).filter(p => p && p.name);
+      if (!people.length) return [];
+      return people.map((p, i) => [String(i + 1), p.name, p.designation || '', p.dept || '', p.regNo || '']);
+    }
+  }
+};
+
+function repeatRows(name, doc, settings) {
+  const r = REPEATERS[name];
+  if (!r) return [];
+  return r.rows(doc, settings);
+}
+
 // ---------- build the document body as a flat list of nodes ----------
 function buildDocNodes(doc, settings) {
   const map = buildTokenMap(settings, doc);
@@ -402,6 +439,7 @@ function buildDocNodes(doc, settings) {
     } else if (b.type === 'table') {
       const cols = b.cols || [];
       if (!cols.length) continue;
+      const rows = b.repeat ? repeatRows(b.repeat, doc, settings) : (b.rows || []);
       const t = document.createElement('table');
       const thead = document.createElement('thead');
       const hr = document.createElement('tr');
@@ -409,12 +447,12 @@ function buildDocNodes(doc, settings) {
       thead.appendChild(hr);
       t.appendChild(thead);
       const tb = document.createElement('tbody');
-      (b.rows || []).forEach(row => {
+      rows.forEach(row => {
         const tr = document.createElement('tr');
         cols.forEach((_, i) => tr.appendChild(el('td', '', tx((row && row[i]) || ''))));
         tb.appendChild(tr);
       });
-      if (!(b.rows || []).length) {
+      if (!rows.length) {
         const tr = document.createElement('tr');
         cols.forEach(() => tr.appendChild(el('td', '', '')));
         tb.appendChild(tr);
@@ -489,11 +527,14 @@ function overflow(cur) {
   return cur.body.scrollHeight > cur.body.clientHeight + 1;
 }
 
-function paginate(nodes, root) {
-  root.innerHTML = '';
+function paginate(nodes, root, opts) {
+  const append = !!(opts && opts.append);
+  if (!append) root.innerHTML = '';
+  const created = [];
   let cur = makePage(root);
+  created.push(cur.page);
 
-  const newPage = () => { cur = makePage(root); };
+  const newPage = () => { cur = makePage(root); created.push(cur.page); };
 
   const appendAtomic = (node) => {
     cur.body.appendChild(node);
@@ -570,7 +611,7 @@ function paginate(nodes, root) {
   }
 
   // cleanup: never leave a heading as the last thing on a page
-  const pages = [...root.querySelectorAll('.page')];
+  const pages = created;
   for (let i = 0; i < pages.length - 1; i++) {
     const body = pages[i].querySelector('.pg-body');
     const nextBody = pages[i + 1].querySelector('.pg-body');
@@ -695,18 +736,29 @@ function toast(msg) {
 }
 
 let PACK = null;
+let PACKS = [];
 let settingsSaver = async () => {};
 let refreshChecks = () => {};
+async function loadPacks() {
+  if (PACKS.length) return PACKS;
+  const src = (typeof self !== 'undefined' && (self.ABHILEKH_PACKS || (self.ABHILEKH_PACK ? [self.ABHILEKH_PACK] : [])))
+    || (typeof window !== 'undefined' && (window.ABHILEKH_PACKS || (window.ABHILEKH_PACK ? [window.ABHILEKH_PACK] : [])))
+    || [];
+  if (!src.length) throw new Error('No document pack loaded. Check that packs/*.pack.js sit beside the page.');
+  const bad = [];
+  src.forEach(pk => {
+    const errs = validatePack(pk);
+    if (errs.length) bad.push(pk.id + ': ' + errs[0]);
+    else PACKS.push(pk);
+  });
+  if (!PACKS.length) throw new Error('The document packs are malformed — ' + bad.join('; '));
+  if (bad.length) console.warn('Skipped malformed packs:', bad.join('; '));
+  return PACKS;
+}
+
 async function loadPack() {
-  if (PACK) return PACK;
-  const provided = (typeof self !== 'undefined' && self.ABHILEKH_PACK) || (typeof window !== 'undefined' && window.ABHILEKH_PACK);
-  if (provided) {
-    const errs = validatePack(provided);
-    if (errs.length) throw new Error('The document pack is malformed — ' + errs[0]);
-    PACK = provided;
-    return PACK;
-  }
-  throw new Error('The document pack did not load. Check that packs/homoeopathy-nch.pack.js sits beside the page.');
+  const all = await loadPacks();
+  return all[0];
 }
 
 const STATE_LABEL = { draft: 'Draft', final: 'Finalised' };
@@ -946,7 +998,29 @@ const SECTION_DRAW = {
       g.appendChild(mk('Member secretary', 'secretary'));
       g.appendChild(mk('Meeting frequency', 'frequency'));
       row.appendChild(g);
-      row.appendChild(h('button', { class: 'btn sm danger', style: 'margin-top:8px', onclick: () => { s.committees.splice(i, 1); settingsSaver(); renderSettings(document.getElementById('app')); } }, 'Remove'));
+
+      const memBox = h('div', { style: 'margin-top:10px' });
+      memBox.appendChild(h('div', { class: 'small', style: 'font-weight:600;margin-bottom:6px' }, 'Members — these fill the constitution order and the attendance sheet'));
+      (c.members || []).forEach((mm, mi) => {
+        const mr = h('div', { class: 'row', style: 'gap:8px;margin-bottom:6px' });
+        const f = (key, ph) => {
+          const inp = h('input', { type: 'text', value: mm[key] || '', placeholder: ph, style: 'flex:1;min-width:110px' });
+          inp.addEventListener('input', () => { mm[key] = inp.value; settingsSaver(); });
+          return inp;
+        };
+        mr.appendChild(f('name', 'Name'));
+        mr.appendChild(f('designation', 'Designation'));
+        mr.appendChild(f('role', 'Role (Chairperson / Member secretary / Member)'));
+        mr.appendChild(h('button', { class: 'btn sm danger', onclick: () => { c.members.splice(mi, 1); settingsSaver(); renderSettings(document.getElementById('app')); } }, '×'));
+        memBox.appendChild(mr);
+      });
+      memBox.appendChild(h('button', {
+        class: 'btn sm', style: 'margin-top:4px',
+        onclick: () => { c.members = c.members || []; c.members.push({ name: '', designation: '', role: 'Member' }); settingsSaver(); renderSettings(document.getElementById('app')); }
+      }, '+ Add member'));
+      row.appendChild(memBox);
+
+      row.appendChild(h('button', { class: 'btn sm danger', style: 'margin-top:8px', onclick: () => { s.committees.splice(i, 1); settingsSaver(); renderSettings(document.getElementById('app')); } }, 'Remove committee'));
       list.appendChild(row);
     });
     card.appendChild(list);
@@ -1053,11 +1127,19 @@ const SECTION_DRAW = {
 
 // ------------------------------------------------------------------ library
 async function renderLibrary(main) {
-  const [pack, docs] = await Promise.all([loadPack(), listDocs()]);
-  const made = new Set(docs.map(d => d.templateId));
+  const [packs, docs] = await Promise.all([loadPacks(), listDocs()]);
+  let pack = packs[0];
+  const made = new Set(docs.map(d => d.packId + '/' + d.templateId));
   main.innerHTML = '';
   main.appendChild(h('h1', {}, 'Library'));
-  main.appendChild(h('p', { class: 'small' }, `${pack.name} — ${pack.standard}. Requirement summaries are in our own words; buy the regulation for the notified text.`));
+
+  const packBar = h('div', { class: 'filters' });
+  const packSel = h('select', { style: 'min-width:260px' });
+  packs.forEach(pk => packSel.appendChild(h('option', { value: pk.id }, `${pk.name} — ${pk.templates.length} documents`)));
+  packBar.appendChild(packSel);
+  const packNote = h('p', { class: 'small', style: 'flex:1;min-width:240px;margin:0;align-self:center' }, '');
+  packBar.appendChild(packNote);
+  main.appendChild(packBar);
 
   const filters = h('div', { class: 'filters' });
   const search = h('input', { type: 'text', placeholder: 'Search documents…', style: 'flex:1;min-width:180px' });
@@ -1074,6 +1156,10 @@ async function renderLibrary(main) {
   const draw = () => {
     const q = search.value.toLowerCase();
     grid.innerHTML = '';
+    packNote.textContent = pack.standard + '. Requirement summaries are in our own words; buy the standard for the notified text.';
+    catSel.innerHTML = '';
+    catSel.appendChild(h('option', { value: '' }, 'All categories'));
+    [...new Set(pack.templates.map(t => t.category))].sort().forEach(c => catSel.appendChild(h('option', { value: c }, c)));
     const list = pack.templates.filter(t =>
       (!catSel.value || t.category === catSel.value) &&
       (!q || (t.title + ' ' + t.summary + ' ' + t.code).toLowerCase().includes(q)));
@@ -1082,30 +1168,96 @@ async function renderLibrary(main) {
       const card = h('div', { class: 'tpl' });
       card.appendChild(h('div', { class: 'row between' }, [
         h('h4', {}, t.title),
-        made.has(t.id) ? h('span', { class: 'pill final' }, 'Created') : null
+        made.has(pack.id + '/' + t.id) ? h('span', { class: 'pill final' }, 'Created') : null
       ]));
       card.appendChild(h('p', {}, t.summary || ''));
       card.appendChild(h('div', { class: 'meta' },
         h('span', { class: 'pill' }, t.category),
         h('span', { class: 'small' }, t.chapter),
         h('div', { class: 'spacer' }),
-        h('button', { class: 'btn sm primary', onclick: () => createFromTemplate(t) }, 'Use')));
+        h('button', { class: 'btn sm primary', onclick: () => createFromTemplate(t, pack.id) }, 'Use')));
       grid.appendChild(card);
     });
   };
   search.addEventListener('input', draw);
   catSel.addEventListener('change', draw);
+  packSel.addEventListener('change', () => { pack = packs.find(p => p.id === packSel.value) || packs[0]; catSel.value = ''; draw(); });
   draw();
 }
 
-async function createFromTemplate(t) {
+async function createFromTemplate(t, packId) {
   const s = await getSettings();
   const docs = await listDocs();
   const n = docs.filter(d => d.templateId === t.id).length + 1;
-  const doc = shapeDoc(t, s, n);
+  const doc = shapeDoc(t, s, n, packId);
   await putDoc(doc);
   await audit('create', doc.id, doc.title);
   location.hash = `#/doc/${doc.id}`;
+}
+
+// ------------------------------------------------------------------ set
+async function renderSet(main) {
+  const [docs, s] = await Promise.all([listDocs(), getSettings()]);
+  const chosen = new Set(docs.map(d => d.id));
+  main.innerHTML = '';
+  main.appendChild(h('h1', {}, 'The whole set'));
+  main.appendChild(h('p', { class: 'small' }, 'Print every document in one job, or export the set as an archive with an index sheet.'));
+
+  if (!docs.length) {
+    main.appendChild(h('div', { class: 'card empty' }, h('h3', {}, 'Nothing to print yet'),
+      h('a', { class: 'btn primary', href: '#/library' }, 'Open the library')));
+    return;
+  }
+
+  const bar = h('div', { class: 'row', style: 'margin-bottom:12px' });
+  bar.appendChild(h('button', { class: 'btn sm', onclick: () => { docs.forEach(d => chosen.add(d.id)); paint(); } }, 'Select all'));
+  bar.appendChild(h('button', { class: 'btn sm', onclick: () => { chosen.clear(); paint(); } }, 'Select none'));
+  bar.appendChild(h('div', { class: 'spacer' }));
+  const count = h('span', { class: 'small' }, '');
+  bar.appendChild(count);
+  bar.appendChild(h('button', {
+    class: 'btn primary',
+    onclick: () => {
+      const list = docs.filter(d => chosen.has(d.id));
+      if (!list.length) return toast('Nothing selected');
+      const bad = list.filter(d => validate(d, s).some(i => !i.ok));
+      if (bad.length && !confirm(bad.length + ' document(s) are not finalised. Print them anyway?')) return;
+      printMany(list, s);
+    }
+  }, 'Print selected'));
+  bar.appendChild(h('button', {
+    class: 'btn',
+    onclick: () => {
+      const list = docs.filter(d => chosen.has(d.id));
+      if (!list.length) return toast('Nothing selected');
+      try {
+        const files = buildSetZip(list, s);
+        window.Export.saveZip('abhilekh-set-' + new Date().toISOString().slice(0, 10) + '.zip', files);
+        toast('Archive written — ' + list.length + ' documents');
+      } catch (e) { alert(e.message); }
+    }
+  }, 'Export as ZIP'));
+  main.appendChild(bar);
+
+  const list = h('div', { class: 'stack' });
+  main.appendChild(list);
+
+  const paint = () => {
+    count.textContent = chosen.size + ' of ' + docs.length + ' selected';
+    list.innerHTML = '';
+    docs.forEach(d => {
+      const cb = h('input', { type: 'checkbox' });
+      cb.checked = chosen.has(d.id);
+      cb.addEventListener('change', () => { cb.checked ? chosen.add(d.id) : chosen.delete(d.id); count.textContent = chosen.size + ' of ' + docs.length + ' selected'; });
+      list.appendChild(h('label', { class: 'card tight row', style: 'margin:0;cursor:pointer' },
+        cb,
+        h('div', { style: 'flex:1;min-width:0' },
+          h('div', { style: 'font-weight:600' }, d.title),
+          h('div', { class: 'small' }, `${d.meta.document_id} · ${d.chapter} · ${d.state === 'final' ? 'finalised' : 'draft'}`)),
+        h('a', { class: 'btn sm', href: `#/preview/${d.id}` }, 'Preview')));
+    });
+  };
+  paint();
 }
 
 // ------------------------------------------------------------------ document editor
@@ -1183,6 +1335,26 @@ async function renderDoc(main, id) {
 
   const tableBlock = (b, i) => {
     const wrap = h('div', { style: 'margin-bottom:14px' });
+    if (b.repeat) {
+      const spec = REPEATERS[b.repeat];
+      const gen = repeatRows(b.repeat, doc, s);
+      wrap.appendChild(h('div', { class: 'small', style: 'background:#eef5f5;border-left:3px solid var(--accent);padding:8px 10px;border-radius:0 8px 8px 0;margin-bottom:8px' },
+        `Filled from master settings: ${spec ? spec.label : b.repeat}. ${gen.length} row${gen.length === 1 ? '' : 's'} today. Edit the people or committee in Settings, not here.`));
+      const t = h('table', { class: 'tbl' });
+      const thead = h('thead'); const hr = h('tr');
+      (b.cols || []).forEach(c => hr.appendChild(h('th', {}, c)));
+      thead.appendChild(hr); t.appendChild(thead);
+      const tb = h('tbody');
+      if (!gen.length) {
+        const tr = h('tr'); (b.cols || []).forEach(() => tr.appendChild(h('td', {}, ''))); tb.appendChild(tr);
+      }
+      gen.forEach(row => {
+        const tr = h('tr'); (b.cols || []).forEach((_, ci) => tr.appendChild(h('td', {}, row[ci] || ''))); tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      wrap.appendChild(t);
+      return wrap;
+    }
     const t = h('table', { class: 'tbl' });
     const thead = h('thead');
     const hr = h('tr');
@@ -1233,6 +1405,20 @@ async function renderDoc(main, id) {
     inp.addEventListener('input', () => { doc.meta[k] = inp.value; save(); });
     metaCard.appendChild(h('label', { class: 'field' }, h('span', {}, label), inp));
   });
+
+  const committeeSel = h('select');
+  committeeSel.appendChild(h('option', { value: '' }, '— not a committee document —'));
+  (s.committees || []).forEach(c => {
+    const o = h('option', { value: c.name }, c.name);
+    if ((doc.meta.committee || '') === c.name) o.selected = true;
+    committeeSel.appendChild(o);
+  });
+  committeeSel.addEventListener('change', () => {
+    doc.meta.committee = committeeSel.value;
+    save();
+    renderDoc(document.getElementById('app'), doc.id);
+  });
+  metaCard.appendChild(h('label', { class: 'field' }, h('span', {}, 'Committee (fills chair, secretary and member tables)'), committeeSel));
 
   metaCard.appendChild(h('h2', { style: 'margin-top:18px' }, 'Signatures'));
   [['prepared', 'Prepared by'], ['reviewed', 'Reviewed by'], ['approved', 'Approved by']].forEach(([k, label]) => {
@@ -1347,14 +1533,14 @@ function makeDocId(settings, code, n) {
   return `${short}-${code}-${String(n).padStart(3, '0')}`;
 }
 
-function shapeDoc(template, settings, seq) {
+function shapeDoc(template, settings, seq, packId) {
   const today = new Date().toISOString().slice(0, 10);
   const review = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
   const pick = role => (settings.people || []).find(p => p.role === role) || {};
   const prep = pick('quality_manager'), rev = pick('deputy_superintendent'), appr = pick('superintendent');
   return {
     id: uid(),
-    packId: 'homoeopathy-nch',
+    packId: packId || 'homoeopathy-nch',
     templateId: template.id,
     title: template.title,
     code: template.code,
@@ -1400,9 +1586,76 @@ function validatePack(pack) {
       if (!BLOCK_TYPES.includes(b.type)) errors.push(`${at}: block ${j} has unknown type "${b.type}".`);
       if (b.type === 'table' && (!Array.isArray(b.cols) || !b.cols.length)) errors.push(`${at}: block ${j} table has no columns.`);
       if (b.type === 'table' && Array.isArray(b.rows) && b.rows.some(r => !Array.isArray(r))) errors.push(`${at}: block ${j} has a row that is not a list.`);
+      if (b.repeat && !REPEATERS[b.repeat]) errors.push(`${at}: block ${j} uses unknown repeater "${b.repeat}".`);
     });
   });
   return errors;
+}
+
+/* ---------------------------------------------------------------- a whole set */
+// Printing a set in one job is the difference between one assessment file and
+// ninety separate print dialogs.
+function printMany(docs, settings) {
+  const root = document.getElementById('printroot');
+  root.innerHTML = '';
+  docs.forEach(doc => {
+    window.__abhilekh_ctx = { doc, settings };
+    const { nodes } = buildDocNodes(doc, settings);
+    paginate(nodes, root, { append: true });
+  });
+  window.print();
+  setTimeout(() => { root.innerHTML = ''; }, 2000);
+}
+
+function csvCell(v) {
+  const t = String(v == null ? '' : v);
+  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function setIndexCsv(docs) {
+  const head = ['Document ID', 'Title', 'Category', 'Chapter', 'State', 'Owner', 'Issue date', 'Review date'];
+  const rows = docs.map(d => [
+    d.meta.document_id, d.title, d.category, d.chapter, d.state,
+    d.meta.document_owner, fmtDate(d.meta.issue_date), fmtDate(d.meta.review_date)
+  ]);
+  return [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+function safeName(s) {
+  return String(s || 'document').replace(/[^A-Za-z0-9 ._-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'document';
+}
+
+// A ZIP that survives being handed to an assessor: an index sheet, one JSON per
+// document, and a note that says exactly how to get the PDFs back.
+function buildSetZip(docs, settings) {
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  if (!g.Export || !g.Export.zip) throw new Error('export-kit is not loaded, so no archive can be written.');
+  const files = [];
+  files.push({ name: 'index.csv', data: setIndexCsv(docs) });
+  docs.forEach(d => {
+    const folder = safeName(d.chapter || 'Unfiled');
+    const file = safeName(d.meta.document_id + ' ' + d.title) + '.json';
+    files.push({ name: folder + '/' + file, data: JSON.stringify(d, null, 1) });
+  });
+  files.push({
+    name: 'HOW-TO-PRINT.txt',
+    data: [
+      'Abhilekh set export',
+      'Exported: ' + new Date().toISOString(),
+      'Documents: ' + docs.length,
+      '',
+      'Each .json file in this archive is one document. To turn them into PDFs:',
+      '  1. Open Abhilekh.',
+      '  2. Settings > Data > Restore from file, and merge the files you need.',
+      '  3. Open a document, choose Preview, then Print / Save PDF.',
+      '  4. Print at A4, margins None, browser headers and footers off.',
+      '',
+      'The PDFs are not inside this archive because a browser cannot write one',
+      'without a print dialog. index.csv lists what should be in the submission.',
+      ''
+    ].join('\n')
+  });
+  return files;
 }
 
 /* ---------------------------------------------------------------- boot */
@@ -1424,6 +1677,7 @@ function boot() {
     try {
       if (parts[0] === 'settings') { setNav('settings'); await renderSettings(app); }
       else if (parts[0] === 'library') { setNav('library'); await renderLibrary(app); }
+      else if (parts[0] === 'set') { setNav('set'); await renderSet(app); }
       else if (parts[0] === 'doc' && parts[1]) { setNav(''); await renderDoc(app, parts[1]); }
       else if (parts[0] === 'preview' && parts[1]) { setNav(''); await renderPreviewView(app, parts[1]); }
       else { setNav('home'); await renderHome(app); }
@@ -1460,6 +1714,6 @@ function boot() {
     auditHash, verifyChain, auditLog, audit, validateBackup,
     getSettings, saveSettings, listDocs, getDoc, putDoc, delDoc,
     exportAll, importAll, storageMode,
-    buildDocNodes, boot
+    REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv, boot
   };
 });

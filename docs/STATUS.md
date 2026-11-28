@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.2.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.3.0 · 2026-11-29 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -37,6 +37,13 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D25 | Quality | 77 assertions, mutation-tested three ways | `audit/TEST-EVIDENCE.md` |
 | D26 | Docs | Architecture, standards register, decisions, roadmap, reuse, guides | `docs/` |
 | D27 | Audit | Build log, test evidence, self-audit with 8 findings | `audit/` |
+| D28 | Content | NABH SHCO 3rd Edition pack, 29 templates across all ten chapters | pack lint |
+| D29 | Content | Multi-pack library with a standard selector | browser run |
+| D30 | Automation | Repeaters `{{committee_members}}` and `{{staff_list}}` fill whole tables | 20 assertions |
+| D31 | Automation | Committee tokens and a committee members editor | 20 assertions |
+| D32 | Quality | Layout tests in a real browser: 55 templates, 64 pages inspected | `tests/layout-tests.js` |
+| D33 | Export | Whole-set screen: bulk print in one job, ZIP with `index.csv` | browser run |
+| D34 | Quality | CI with two jobs — suite and layout | run `46181468332` + |
 
 ---
 
@@ -45,14 +52,12 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
 | L01 | NABH 6th Edition pack (10 chapters, 639 elements) | not started; the largest content job | L | L02, L03 |
-| L02 | NABH SHCO 3rd Edition pack | not started; should come before L01 | L | — |
 | L03 | NABH AYUSH 1st Edition pack (effective 1 Aug 2026) | not started | L | — |
 | L04 | NABH AYUSH Entry Level pack | not started; 2nd Edition in draft | M | — |
 | L05 | NABH Entry Level 2nd Edition pack | not started | M | — |
 | L06 | Remaining ~64 Homoeopathy templates | 26 of ~90 built | L | — |
 | L07 | Hindi and bilingual output | needs Devanagari font bundling and a translation pass | L | L08 |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
-| L09 | Bulk ZIP by chapter / element | `export-kit.js` can write ZIP; not wired | M | — |
 | L10 | Gap analysis dashboard | needs a standards-coverage model per pack | M | L01–L05 |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
@@ -119,15 +124,15 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E28 | Letterhead offset mode (top margin override) | hospitals print on pre-printed stationery | S | P1 |
 | E29 | Controlled-copy watermark, cleared only when Published | stops uncontrolled copies circulating | S | P1 |
 | E30 | Page numbering styles per document type (`i, ii` for front matter) | minor conformance | S | P2 |
-| E31 | Deterministic layout tests (headless PDF, page count and text assertions) | pagination regressions are invisible today | M | P0 |
+| ~~E31~~ | ~~Deterministic layout tests~~ — **done in 0.3.0** (`tests/layout-tests.js`, 55 templates) | — | — | — |
 | E32 | Print stylesheet test at 100 % scale across browsers | fidelity differs | M | P2 |
 
 ### 3.4 Merge fields and automation
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E33 | Repeater fields `{{committee_members}}`, `{{staff_list}}` filling whole tables | the plan promised it; only flat tokens exist | M | P0 |
-| E34 | Committee tokens resolved from master settings (chair, secretary) | the committee file asks for them by hand today | S | P0 |
+| ~~E33~~ | ~~Repeater fields~~ — **done in 0.3.0** | — | — | — |
+| ~~E34~~ | ~~Committee tokens~~ — **done in 0.3.0** | — | — | — |
 | E35 | Computed fields (`{review_date}` = issue + 12 months when blank) | one less field to get wrong | S | P1 |
 | E36 | Conditional blocks (show the paediatric section only for paediatric cases) | keeps records short | M | P2 |
 | E37 | CSV import of the staff list into master settings | typing 60 people is the reason settings stay empty | M | P1 |
@@ -171,10 +176,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E58 | Bulk ZIP `Chapter / Element / Document.pdf` | the brief's submission structure | M | P1 |
+| E58 | Bulk ZIP with `index.csv` — **done for JSON; PDFs inside the archive still open** | a browser cannot write PDFs without the print dialog | S | P1 |
 | E59 | Index sheet inside the ZIP listing every document and its status | an assessor needs a contents page | S | P2 |
 | E60 | Export registers as CSV for analysis | people will want the data | S | P2 |
-| E61 | Print a whole set in one job | 90 separate print dialogs is the current reality | M | P2 |
+| ~~E61~~ | ~~Print a whole set in one job~~ — **done in 0.3.0** | — | — | — |
 | E62 | Import a document from another hospital's backup as a template | reuse between units | M | P2 |
 
 ### 3.9 Language
@@ -239,7 +244,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E96 | GitHub Actions: tests + pack lint on every push | the suite is run by hand today | S | P0 |
+| ~~E96~~ | ~~GitHub Actions~~ — **done in 0.3.0**, two jobs | — | — | — |
 | E97 | Mutation testing automated in CI | proves the suite can fail | S | P1 |
 | E98 | Performance test with 300 documents | unmeasured | M | P1 |
 | E99 | Error boundary that logs to the audit chain instead of a console | failures are invisible to the user | S | P1 |
@@ -254,19 +259,19 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 27 |
-| Left | 26 |
-| Enhancements | 103 |
-| Enhancements at P0 | 10 |
-| Enhancements at P1 | 46 |
-| Enhancements at P2 | 47 |
+| Done | 34 |
+| Left | 24 |
+| Enhancements | 103 — 6 shipped, 97 open |
+| Enhancements at P0 | 10 — 3 shipped |
+| Enhancements at P1 | 46 — 2 shipped |
+| Enhancements at P2 | 47 — 1 shipped |
 
 ## 5. The next five, in order
 
 | Order | Item | Why first |
 |---|---|---|
-| 1 | E96 CI + E07 pack lint | stops the suite and the packs rotting |
-| 2 | E31 layout tests | pagination is the product and it is untested |
-| 3 | L02 SHCO 3rd Edition | the book most homoeopathy hospitals are actually assessed against |
-| 4 | E33 + E34 repeaters | the promise "fill it once" is only half kept |
-| 5 | L09 bulk ZIP + E58 | turns 90 documents into one submission file |
+| 1 | L01 NABH 6th Edition pack | the largest remaining gap, and the one an assessor asks for first |
+| 2 | L03 AYUSH 1st Edition pack | effective since 1 August 2026 |
+| 3 | L06 the remaining Homoeopathy templates | 26 of ~90 built |
+| 4 | E11 repertorisation engine | the case record has the table and no engine |
+| 5 | E47 full workflow states | draft and final are not the six states the brief asks for |

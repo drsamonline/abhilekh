@@ -44,3 +44,20 @@ jobs:
           console.log(srcs.length + ' scripts checked');
           process.exit(bad ? 1 : 0);
           "
+
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install puppeteer-core and chrome
+        run: |
+          npm install --no-save puppeteer-core
+          npx --yes @puppeteer/browsers install chrome@stable --path "$PWD/.chrome"
+      - name: layout tests
+        run: |
+          export PUPPETEER_EXECUTABLE_PATH="$(find "$PWD/.chrome" -name chrome -type f | head -1)"
+          echo "using $PUPPETEER_EXECUTABLE_PATH"
+          node tests/layout-tests.js
