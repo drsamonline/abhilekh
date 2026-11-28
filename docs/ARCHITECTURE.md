@@ -54,4 +54,4 @@ Each entry stores `{at, action, target, detail, actor, prev, hash}` where `hash 
 
 ## What is deliberately absent
 
-No framework, no bundler, no CSS preprocessor, no CDN, no fonts to download, no analytics, no service to call. The only `fetch` in the file loads the standard pack.
+No framework, no bundler, no CSS preprocessor, no CDN, no fonts to download, no analytics, no service to call. There is no `fetch` anywhere: the standard pack arrives as a script tag, which is what makes `file://` work.

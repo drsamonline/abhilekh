@@ -7,6 +7,6 @@
   "demo": "https://drsamonline.github.io/abhilekh/",
   "version": "0.2.0",
   "offline": true,
-  "network_calls_at_runtime": 1,
+  "network_calls_at_runtime": 0,
   "licence": "PolyForm-Noncommercial-1.0.0"
 }

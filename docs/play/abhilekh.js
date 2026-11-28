@@ -3,7 +3,7 @@
  * (c) 2026 Dr Sohil Momin
  *
  * Works from file://, a Pages URL and an installed PWA. No build step, no CDN,
- * no network call at runtime except the standard pack, which is cached.
+ * and no network call at runtime: the standard pack arrives as a script tag.
  *
  * Node can require() this file: the pure parts are exported and nothing touches
  * the DOM until boot() runs.
@@ -699,17 +699,14 @@ let settingsSaver = async () => {};
 let refreshChecks = () => {};
 async function loadPack() {
   if (PACK) return PACK;
-  try {
-    const r = await fetch('packs/homoeopathy-nch.json', { cache: 'force-cache' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const data = await r.json();
-    const errs = validatePack(data);
-    if (errs.length) throw new Error('the pack is malformed — ' + errs[0]);
-    PACK = data;
+  const provided = (typeof self !== 'undefined' && self.ABHILEKH_PACK) || (typeof window !== 'undefined' && window.ABHILEKH_PACK);
+  if (provided) {
+    const errs = validatePack(provided);
+    if (errs.length) throw new Error('The document pack is malformed — ' + errs[0]);
+    PACK = provided;
     return PACK;
-  } catch (e) {
-    throw new Error('The document pack could not be loaded (' + e.message + '). Open the app once with a connection so it can be cached, then it works offline.');
   }
+  throw new Error('The document pack did not load. Check that packs/homoeopathy-nch.pack.js sits beside the page.');
 }
 
 const STATE_LABEL = { draft: 'Draft', final: 'Finalised' };

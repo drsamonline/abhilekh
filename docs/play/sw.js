@@ -3,7 +3,7 @@ const CACHE = 'abhilekh-v2';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'app.css',
   'web-kit.js', 'export-kit.js', 'abhilekh.js',
-  'packs/homoeopathy-nch.json', 'icons/icon.svg'
+  'packs/homoeopathy-nch.pack.js', 'icons/icon.svg'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

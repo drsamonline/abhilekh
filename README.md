@@ -23,7 +23,7 @@ Offline, print-ready accreditation documents for Indian hospitals. One classic s
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 76 assertions, mutation-tested three ways.
+Tests: `node tests/self-tests.js` — 77 assertions, mutation-tested three ways.
 
 ## Layout
 

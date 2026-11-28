@@ -40,7 +40,7 @@ if (typeof document === "undefined") {
   };
 }
 var A = require(path.join(ROOT, "docs", "play", "abhilekh.js"));
-var PACK = JSON.parse(fs.readFileSync(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.json"), "utf8"));
+var PACK = require(path.join(ROOT, "docs", "play", "packs", "homoeopathy-nch.pack.js"));
 
 var passed = 0;
 var failed = [];
@@ -209,8 +209,9 @@ async function main() {
   section("failure case :: no network");
   var src = read("docs/play/abhilekh.js");
   var fetches = (src.match(/\bfetch\s*\(/g) || []).length;
-  eq("the app makes exactly one kind of network call, for the pack", fetches, 1);
-  ok("the pack fetch is wrapped so a failure is reported", /could not be loaded/.test(src));
+  eq("the app makes no network call at all", fetches, 0);
+  ok("the pack arrives by script tag, which is what makes file:// work", /ABHILEKH_PACK/.test(src));
+  ok("a missing pack is reported, not rendered as an empty library", /did not load/.test(src));
   ok("no runtime CDN is referenced", !/https?:\/\/(cdn|unpkg|jsdelivr)/.test(src));
   var page = read("docs/play/index.html");
   var srcs = (page.match(/<script src="([^"]+)"/g) || []).map(t => t.replace(/.*src="/, "").replace(/"$/, ""));
