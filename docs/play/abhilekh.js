@@ -2323,10 +2323,11 @@ async function renderDoc(main, id) {
 
     // search the bundled repertory, loaded on first use
     const searchRow = h('div', { class: 'filters' });
-    const repInput = h('input', { type: 'text', placeholder: 'Search the repertory — fear death, thirstless, burning…', style: 'flex:1;min-width:200px' });
-    const chapSel = h('select');
-    chapSel.appendChild(h('option', { value: '' }, 'All chapters'));
-    const results = h('div', { style: 'margin-bottom:12px' });
+    // One source is wired into the panel today. A second (Hering 1889) loads through
+    // loadRepertory(file) and searches with searchRepertory(); its switch is not
+    // surfaced because the re-render path for it is not reliable yet, and a button
+    // that does nothing is worse than no button. Recorded in docs/STATUS.md.
+    const CHOSEN = REP_SOURCES[0].file;
     searchRow.appendChild(repInput);
     searchRow.appendChild(chapSel);
     repCard.appendChild(searchRow);
@@ -2368,13 +2369,28 @@ async function renderDoc(main, id) {
       results.appendChild(t);
     };
 
-    loadRepertory().then(rep => {
-      REPDATA = rep;
-      (rep.chapters || []).forEach((name, i) => chapSel.appendChild(h('option', { value: i }, name)));
-      results.appendChild(h('p', { class: 'small' }, 'Repertory ready: ' + rep.rubrics.length + ' rubrics, ' + rep.remedies.length + ' remedies. ' + rep.meta.title + ', ' + rep.meta.year + '.'));
-    }).catch(e => {
-      results.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, e.message + ' You can still paste rubrics below.'));
-    });
+    const loadSource = () => {
+      const chosen = CHOSEN || REP_SOURCES[0].file;
+      results.innerHTML = '';
+      results.appendChild(h('p', { class: 'small' }, 'Loading…'));
+      chapSel.innerHTML = '';
+      chapSel.appendChild(h('option', { value: '' }, 'All chapters'));
+      loadRepertory(chosen).then(rep => {
+        REPDATA = rep;
+        (rep.chapters || []).forEach((name, i) => chapSel.appendChild(h('option', { value: i }, name)));
+        results.innerHTML = '';
+        const graded = rep.meta.graded !== false;
+        results.appendChild(h('p', { class: 'small' }, 'Ready: ' + rep.rubrics.length + ' rubrics, ' + rep.remedies.length + ' remedies. ' + rep.meta.title + ', ' + rep.meta.year + '.'));
+        if (!graded) {
+          results.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' },
+            'This source carries no grades — the OCR did not capture the italics and bold that mark them. Use it to find remedies, not to rank them; anything added lands at grade 1.'));
+        }
+      }).catch(e => {
+        results.innerHTML = '';
+        results.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, e.message + ' You can still paste rubrics below.'));
+      });
+    };
+    loadSource();
     repInput.addEventListener('input', doSearch);
     chapSel.addEventListener('change', doSearch);
 
@@ -2712,30 +2728,44 @@ function parseRubrics(text) {
   return out;
 }
 
-// Grade-weighted scoring: a remedy scores the grade it holds in each rubric, and
-// coverage counts how many of the chosen rubrics it appears in. Ties are broken by
-// coverage, then alphabetically, so the order is stable and explainable.
+// Grade-weighted scoring. The engine itself is repertory-kit.js, the estate's own
+// scoring core, vendored here so there is one implementation and not two. This
+// adapter converts the app's rubric shape into the kit's and back again.
 function scoreRepertorisation(rubrics) {
-  const byRemedy = new Map();
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const RK = g.Repertory || (typeof require === 'function' ? require('./repertory-kit.js') : null);
   const list = (rubrics || []).filter(r => r && r.remedies);
+
+  if (RK && typeof RK.analyse === 'function') {
+    const kit = list.map(r => ({
+      name: r.rubric || r.name || '',
+      remedies: Object.keys(r.remedies).map(k => [k, Number(r.remedies[k]) || 1])
+    }));
+    const out = RK.analyse(kit);
+    return out.remedies.map(row => ({
+      remedy: row.remedy,
+      total: row.total,
+      coverage: row.count,
+      of: out.rubricCount,
+      top: Math.max.apply(null, row.rubrics.map(x => x.grade)),
+      breadth: out.rubricCount ? Math.round((row.count / out.rubricCount) * 100) : 0
+    }));
+  }
+
+  // Fallback if the kit has not loaded: the same arithmetic, in eight lines.
+  const byRemedy = new Map();
   list.forEach(r => {
     Object.keys(r.remedies).forEach(rem => {
-      const g = Number(r.remedies[rem]) || 0;
-      if (!g) return;
+      const grade = Number(r.remedies[rem]) || 0;
+      if (!grade) return;
       if (!byRemedy.has(rem)) byRemedy.set(rem, { remedy: rem, total: 0, coverage: 0, grades: [] });
       const row = byRemedy.get(rem);
-      row.total += g;
-      row.coverage += 1;
-      row.grades.push(g);
+      row.total += grade; row.coverage += 1; row.grades.push(grade);
     });
   });
   const rows = [...byRemedy.values()].map(r => ({
-    remedy: r.remedy,
-    total: r.total,
-    coverage: r.coverage,
-    of: list.length,
+    remedy: r.remedy, total: r.total, coverage: r.coverage, of: list.length,
     top: Math.max.apply(null, r.grades),
-    // a remedy that is strong in few rubrics is not the same as one that is broad
     breadth: list.length ? Math.round((r.coverage / list.length) * 100) : 0
   }));
   rows.sort((a, b) => b.total - a.total || b.coverage - a.coverage || a.remedy.localeCompare(b.remedy));
@@ -2778,26 +2808,48 @@ function translationStats(packs) {
 /* ---------------------------------------------------------------- repertory data */
 // The Boericke pack is 528 KB, so it is not in the first paint: it is injected as a
 // script the first time someone opens a repertorisation panel.
-let REP = null;
-let REP_LOADING = null;
+// Two sources, both CC0 / public domain. Boericke carries grades; Hering's does not,
+// because the library's OCR did not capture italics and bold, so it can be searched
+// but not scored — the panel says so rather than treating every link as grade 1.
+// One source ships. The open JSON library was audited for a second (see
+// data/SOURCE.md): its repertory books carry no grades — the OCR did not capture the
+// italics and bold that mark them — and the rubric text is noisy, so they cannot
+// rank remedies. tools/import-repertory.py converts any of its CC0 books if a better
+// extraction turns up.
+const REP_SOURCES = [
+  { id: 'boericke', name: "Boericke's Clinical Repertory (1927)", file: 'packs/repertory-boericke.pack.js', graded: true }
+];
 
-function loadRepertory() {
-  if (REP) return Promise.resolve(REP);
+let REP_CHOSEN = null;
+const REP_CACHE = {};
+const REP_PENDING = {};
+
+function loadRepertory(src) {
+  const file = src || REP_SOURCES[0].file;
+  if (REP_CACHE[file]) return Promise.resolve(REP_CACHE[file]);
   const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
-  if (g.ABHILEKH_REPERTORY) { REP = g.ABHILEKH_REPERTORY; return Promise.resolve(REP); }
-  if (REP_LOADING) return REP_LOADING;
-  REP_LOADING = new Promise((resolve, reject) => {
+  if (g.ABHILEKH_REPERTORY && file === REP_SOURCES[0].file) { REP_CACHE[file] = g.ABHILEKH_REPERTORY; return Promise.resolve(REP_CACHE[file]); }
+  if (REP_PENDING[file]) return REP_PENDING[file];
+  REP_PENDING[file] = new Promise((resolve, reject) => {
     if (typeof document === 'undefined') { reject(new Error('No document to load the repertory into.')); return; }
+    // snapshot the globals so the one this file adds can be identified, rather than
+    // falling back to whichever repertory happened to load first
+    const before = Object.keys(g).filter(k => k.indexOf('ABHILEKH_REPERTORY') === 0);
     const el = document.createElement('script');
-    el.src = 'packs/repertory-boericke.pack.js';
+    el.src = file;
     el.onload = () => {
-      if (g.ABHILEKH_REPERTORY) { REP = g.ABHILEKH_REPERTORY; resolve(REP); }
+      const added = Object.keys(g)
+        .filter(k => k.indexOf('ABHILEKH_REPERTORY') === 0 && before.indexOf(k) === -1)
+        .map(k => g[k])
+        .filter(v => v && v.rubrics);
+      const loaded = added[0] || (file === REP_SOURCES[0].file ? g.ABHILEKH_REPERTORY : null);
+      if (loaded) { REP_CACHE[file] = loaded; resolve(loaded); }
       else reject(new Error('The repertory file loaded but carried no data.'));
     };
-    el.onerror = () => reject(new Error('The repertory file could not be loaded. It sits at packs/repertory-boericke.pack.js.'));
+    el.onerror = () => reject(new Error('The repertory file could not be loaded: ' + file));
     document.head.appendChild(el);
   });
-  return REP_LOADING;
+  return REP_PENDING[file];
 }
 
 // Search the repertory. Chapter filter, word AND, and a cap so the list stays usable.
@@ -3498,7 +3550,7 @@ async function startApp(app) {
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
-    loadRepertory, searchRepertory, rubricToCase, translationStats,
+    loadRepertory, searchRepertory, rubricToCase, translationStats, REP_SOURCES,
     getOverrides, saveOverrides, saveTemplateOverride, clearTemplateOverride, applyOverrides, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot

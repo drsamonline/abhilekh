@@ -98,6 +98,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D86 | Language | Marathi as a document language, five modes: English, Hindi, Marathi, and two bilingual | 9 assertions + PDF |
 | D87 | Language | Patient leaflet and discharge instructions translated into Hindi and Marathi | PDF render |
 | D88 | Analysis | Translation coverage counted per pack, so the remaining work is a number | 10 assertions + browser run |
+| D89 | Clinical | Scoring delegates to `repertory-kit.js`, the estate's own engine, vendored | 348 assertions |
+| D90 | Tooling | `tools/import-repertory.py` converts any CC0 book from the JSON library into a pack | runs on Hering, Kent |
+| D91 | Analysis | Audited `homoeopathic-materia-medica-repertory-json`: CC0, 13 books, **no grades**, noisy OCR | `data/SOURCE.md` |
 
 ---
 
@@ -297,9 +300,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 88 |
+| Done | 91 |
 | Left | 8 |
-| Enhancements | 103 — 26 shipped, 5 partial, 72 open |
+| Enhancements | 103 — 27 shipped, 5 partial, 71 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

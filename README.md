@@ -31,7 +31,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Compare | block-level diff against any earlier version |
 | Search | full text across documents, including table cells |
 | Registers | compile one from the filled rows of a document type |
-| Repertorisation | Boericke 1927 bundled (5,415 rubrics), search, grade 1–3, weighted ranking |
+| Repertorisation | Boericke 1927 bundled (5,415 rubrics), `repertory-kit` scoring, search |
 | Action reports | gather actions out of committee minutes by header |
 | Admin | template editor with local overrides and reset |
 | Print options | letterhead offset, controlled-copy watermark |
@@ -43,7 +43,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 345 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 348 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

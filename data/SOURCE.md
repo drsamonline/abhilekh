@@ -36,6 +36,23 @@ Two things were done to it and both are worth stating: rubrics whose parent head
 
 **Not used:** `Repertorium-Publicum` (Kent-derived, 2008) is GPL-3.0, which is incompatible with this repository's PolyForm licence.
 
+## Audit of `homoeopathic-materia-medica-repertory-json`
+
+That repository is dual-licensed: the compiled public-domain datasets are **CC0 1.0**, and only `repertorium-publicum-2008/` is GPL-3.0. The CC0 folders include Kent 1897, Hering 1889, Jahr 1847, Lippe 1879, Clarke 1900, Bryant 1900 and others — 13 books, about 108,000 rubrics.
+
+It was assessed as a second repertory source and **not adopted**, for two measured reasons:
+
+| Finding | Evidence |
+|---|---|
+| No grades anywhere | every link in Kent, Hering and Jahr carries `"grade": null`. The OCR did not capture the italics and bold that mark grades. Boericke, compiled separately, has grades on every link. |
+| Rubric text is noisy | a Kent rubric reads `"[3eravw, all-c.,aloe., ambr.,am-c., ae apis., arg Sk"`; a Hering rubric reads `"), with fear of death; fear of cholera"` |
+
+Without grades a repertory cannot rank remedies — every link would count as grade 1, which is a different and worse answer than the one a homeopath expects. Shipping it beside Boericke would have made the app quietly wrong.
+
+Two files also failed to parse as JSON (`lippe-repertory-1879.json`, `bryant-pocket-1900.json`), which suggests they are Git LFS pointers rather than content.
+
+`tools/import-repertory.py` converts any of the CC0 books into an app pack if a better extraction is ever produced. It records `meta.graded` so the app can say "lookup only" rather than pretending.
+
 ## Queued data
 
 If the repertorisation kit lands, its rubrics will come from `Repertorium-Publicum` (Kent-derived, 2008) and its remedy relationships from Boericke 1927, Clarke 1900 and Hering 1879 — all public domain. When that happens this file will record the edition, the source file and the fetch date, and the licence of the data will be checked before it ships.

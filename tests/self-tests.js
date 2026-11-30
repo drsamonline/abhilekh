@@ -541,6 +541,11 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("repertory sources");
+  eq("one graded source ships", A.REP_SOURCES.length, 1);
+  eq("the shipped source is graded", A.REP_SOURCES[0].graded, true);
+  ok("its file is the Boericke pack", /boericke/.test(A.REP_SOURCES[0].file));
+
   section("marathi");
   var charter2 = SHCO.templates.find(t => t.id === "shco-rights");
   ok("the charter carries Marathi", charter2.blocks.some(b => b.items_mr && b.items_mr.length));
