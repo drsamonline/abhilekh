@@ -103,7 +103,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D91 | Analysis | Audited `homoeopathic-materia-medica-repertory-json`: CC0, 13 books, **no grades**, noisy OCR | `data/SOURCE.md` |
 | D92 | Desktop | Electron shell with a native menu, print path and a data-location dialog | `desktop/` |
 | D93 | Desktop | Windows x64 binary built (`PE32+`) and Linux x64 binary built (`ELF 64-bit`) | `file` output |
-| D94 | Release | `desktop.yml` workflow builds both on a tag and attaches them to the release | workflow |
+| D94 | Release | `desktop.yml` workflow builds both on a tag and attaches them to the release | run on tag v0.9.0 |
+| D95 | Release | Demo live at drsamonline.github.io/abhilekh (Pages: main, /docs) | Pages API: built |
+| D96 | Release | Release v0.9.0 carries both binaries as assets | 106 MB Linux, 115 MB Windows |
 
 ---
 
@@ -303,8 +305,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 94 |
-| Left | 8 |
+| Done | 96 |
+| Left | 7 |
 | Enhancements | 103 — 28 shipped, 5 partial, 70 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
