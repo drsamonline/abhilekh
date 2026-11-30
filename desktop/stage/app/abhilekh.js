@@ -70,6 +70,9 @@ function buildTokenMap(settings, doc) {
   const cm = (settings.committees || []).find(c => c.name && c.name === m.committee) || {};
 
   return {
+    department: (m.department || ''),
+    grievance_officer: ((settings.people || []).find(p => p.role === 'quality_manager') || {}).name || '',
+    treating_practitioner: ((settings.people || []).find(p => p.role === 'superintendent') || {}).name || '',
     committee_name: cm.name || '',
     committee_chair: cm.chair || '',
     committee_secretary: cm.secretary || '',
@@ -254,6 +257,7 @@ const DEFAULT_SETTINGS = {
   people: [], departments: [], committees: [], licences: [],
   numbering: { prefix: '', counters: {} },
   actingAs: { name: '', role: '' },
+  users: [],
   print: { letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' },
   language: 'en'
 };
@@ -267,6 +271,7 @@ function normaliseSettings(v) {
   out.committees = (out.committees || []).map(c => Object.assign({ members: [] }, c, { members: Array.isArray(c.members) ? c.members : [] }));
   out.licences = out.licences || [];
   out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
+  out.users = Array.isArray(out.users) ? out.users : [];
   out.print = Object.assign({ letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }, out.print || {});
   out.language = ['en', 'both', 'hi', 'mr', 'both-mr'].includes(out.language) ? out.language : 'en';
   return out;
@@ -387,6 +392,97 @@ async function verifyChain(entries) {
   }
   return { ok: true, count: all.length };
 }
+
+/* ---------------------------------------------------------------- people & roles */
+// The brief asks for four roles. There is no server, so this is honest about what
+// it is: a local gate that keeps a viewer from editing and records who did what.
+// It is not a defence against someone with the machine and the developer tools —
+// that is stated in the README and in Settings → Users.
+const ROLE_PERMS = {
+  admin: ['read', 'edit', 'transition', 'publish', 'settings', 'delete', 'export'],
+  qm: ['read', 'edit', 'transition', 'publish', 'export'],
+  dept_head: ['read', 'edit', 'transition', 'export'],
+  viewer: ['read', 'export']
+};
+
+const ROLE_LABEL = { admin: 'Admin', qm: 'Quality Manager', dept_head: 'Department Head', viewer: 'Viewer' };
+
+let SESSION = null;   // { id, name, role }
+
+function permsFor(role) { return ROLE_PERMS[role] || ROLE_PERMS.viewer; }
+function can(perm) {
+  if (!SESSION) return true;                     // no users set up: single-user mode
+  return permsFor(SESSION.role).indexOf(perm) !== -1;
+}
+
+// A department head may only change documents belonging to their own department.
+// A document with no department set belongs to nobody in particular, so it is left
+// open rather than silently locked away from everyone.
+function canEditDoc(doc) {
+  if (!can('edit')) return false;
+  if (!SESSION || SESSION.role !== 'dept_head') return true;
+  const mine = String(SESSION.department || '').trim().toLowerCase();
+  if (!mine) return true;                        // a head with no department is unscoped
+  const theirs = String((doc.meta && doc.meta.department) || '').trim().toLowerCase();
+  if (!theirs) return true;
+  return mine === theirs;
+}
+
+function docLockReason(doc) {
+  if (!can('edit')) return 'Your role is ' + roleLabel(SESSION ? SESSION.role : 'viewer') + '; it cannot edit documents.';
+  if (!canEditDoc(doc)) return 'This document belongs to ' + ((doc.meta && doc.meta.department) || 'another department') + '; you are in ' + (SESSION.department || 'no department') + '.';
+  return '';
+}
+function roleLabel(role) { return ROLE_LABEL[role] || role; }
+
+async function hashPin(pin, salt) {
+  const enc = new TextEncoder();
+  const data = enc.encode(salt + ':' + String(pin));
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return b64FromBytes(buf);
+}
+
+async function addUser(user) {
+  const s = await getSettings();
+  s.users = s.users || [];
+  const salt = newSalt().slice(0, 12);
+  const rec = {
+    id: uid(),
+    name: String(user.name || '').trim(),
+    role: ROLE_PERMS[user.role] ? user.role : 'viewer',
+    department: user.department || '',
+    salt,
+    pin: user.pin ? await hashPin(user.pin, salt) : ''
+  };
+  s.users.push(rec);
+  await saveSettings(s);
+  await audit('user.add', rec.id, rec.name + ' as ' + roleLabel(rec.role));
+  return rec;
+}
+
+async function removeUser(id) {
+  const s = await getSettings();
+  s.users = (s.users || []).filter(u => u.id !== id);
+  await saveSettings(s);
+  await audit('user.remove', id, '');
+}
+
+async function signIn(name, pin) {
+  const s = await getSettings();
+  const user = (s.users || []).find(u => u.name.toLowerCase() === String(name || '').trim().toLowerCase());
+  if (!user) throw new Error('No user with that name.');
+  if (user.pin) {
+    const ok = await hashPin(pin || '', user.salt);
+    if (ok !== user.pin) throw new Error('That PIN does not match.');
+  }
+  SESSION = { id: user.id, name: user.name, role: user.role, department: user.department || '' };
+  setActor(user.name);
+  await audit('sign.in', user.id, user.name + ' (' + roleLabel(user.role) + ')');
+  return SESSION;
+}
+
+function signOut() { SESSION = null; setActor(''); }
+function currentUser() { return SESSION; }
 
 /* ---------------------------------------------------------------- overrides */
 // The admin editor writes overrides rather than editing the shipped packs, so an
@@ -888,6 +984,13 @@ function paginate(nodes, root, opts) {
   return pages;
 }
 
+function packLabel(doc) {
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const packs = (g.ABHILEKH_PACKS || []).concat(PACKS || []);
+  const pk = packs.find(p => p && p.id === (doc && doc.packId));
+  return (pk && (pk.short || pk.name)) || '';
+}
+
 function paintChrome(page, n, total) {
   const hd = page.querySelector('.pg-hd');
   const ft = page.querySelector('.pg-ft');
@@ -929,7 +1032,10 @@ function paintChrome(page, n, total) {
     img.src = h.accLogo; img.alt = '';
     right.appendChild(img);
   }
-  right.appendChild(el('div', 'hacc', h.accNo ? `Accredited by ${h.standardLabel || 'NABH'}\n${h.accNo}` : (h.standardLabel || '')));
+  // the label names the standard this document answers to, not whatever was typed
+  // into the hospital profile, so an AYUSH document never prints "NCH"
+  const label = packLabel(docu) || h.standardLabel || 'NABH';
+  right.appendChild(el('div', 'hacc', h.accNo ? `Accredited by ${label}\n${h.accNo}` : label));
 
   ft.querySelector('.l').textContent = `${m.document_id || ''}  ·  v${m.version || '1.0'}`;
   ft.querySelector('.c').textContent = `Page ${n} of ${total}`;
@@ -1044,6 +1150,17 @@ async function renderHome(main) {
   main.appendChild(h('div', { class: 'row between', style: 'margin-bottom:16px' }, [
     h('div', {}, h('h1', {}, 'Abhilekh'), h('p', { class: 'small', style: 'margin:0' }, 'Accreditation documents, written once and reused.'))
   ]));
+
+  const prog = setupProgress(settings, docs);
+  if (!prog.complete) {
+    const next = ['', 'the hospital', 'who signs', 'the standard'][prog.step] || '';
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
+      h('h2', { style: 'margin-bottom:4px' }, prog.step === 1 ? 'Start here' : 'Next: ' + next),
+      h('p', { class: 'small', style: 'margin:0 0 10px' },
+        prog.step === 1 ? 'Three short steps and you can print your first document.'
+          : 'You are part-way through setup. Pick up where you left off.'),
+      h('a', { class: 'btn primary', href: '#/start' }, prog.step === 1 ? 'Set up Abhilekh' : 'Continue setup')));
+  }
 
   const bk = backupDue(settings, docs.length);
   if (bk.due) {
@@ -1251,13 +1368,20 @@ async function renderDiff(main, id) {
 // ------------------------------------------------------------------ settings
 async function renderSettings(main) {
   const s = await getSettings();
+  if (!can('settings')) {
+    main.innerHTML = '';
+    main.appendChild(h('div', { class: 'card empty' },
+      h('h2', {}, 'Settings'),
+      h('p', {}, 'Your role is ' + roleLabel(SESSION ? SESSION.role : 'viewer') + '. Master settings are kept by an Admin.')));
+    return;
+  }
   main.innerHTML = '';
   main.appendChild(h('h1', {}, 'Master settings'));
   main.appendChild(h('p', { class: 'small' }, 'Fill once. Every document, signature block and register pulls from here.'));
 
   const tabs = h('div', { class: 'filters' });
   const body = h('div');
-  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Templates', 'Data'];
+  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Templates', 'Data'];
   let active = 'Hospital';
   const draw = () => {
     tabs.innerHTML = '';
@@ -1285,6 +1409,19 @@ function templateEditor(s) {
   const packSel = h('select', { style: 'min-width:240px' });
   const tplSel = h('select', { style: 'min-width:240px;margin-left:8px' });
   const body = h('div');
+  const bulk = h('button', { class: 'btn primary', style: 'margin-left:auto', onclick: async () => {
+    const missing = pack.templates.filter(t => !docs.some(d => d.packId === pack.id && d.templateId === t.id));
+    if (!missing.length) { alert('Every document in this pack already exists.'); return; }
+    const coreOnly = confirm('Create ' + missing.length + ' document' + (missing.length === 1 ? '' : 's') + ' for "' + pack.name + '"?\n\nOK = all of them.\nCancel = only the Core ones.');
+    const list = coreOnly ? missing : missing.filter(t => t.core);
+    const n = coreOnly ? missing.length : list.length;
+    if (!n) { alert('No Core documents are missing.'); return; }
+    if (!confirm('This will create ' + n + ' draft document' + (n === 1 ? '' : 's') + '. Continue?')) return;
+    const r = await createPackDocuments(pack, s, { coreOnly });
+    toast('Created ' + r.made + ', skipped ' + r.skipped);
+    location.hash = '#/';
+  } }, 'Create the whole set');
+
   const bar = h('div', { class: 'filters' });
 
   const load = async () => {
@@ -1670,6 +1807,45 @@ const SECTION_DRAW = {
     return card;
   },
 
+  Users(s) {
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, 'Users and roles'));
+    card.appendChild(h('p', { class: 'small' }, 'Admin keeps settings and users; Quality Manager creates, reviews and publishes; Department Head creates and reviews; Viewer reads and exports. With no users added the app runs in single-user mode and asks for nothing.'));
+    card.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, 'This is a local gate, not a server. It stops a viewer editing by accident and records who did what. It does not stop someone with this computer and the developer tools.'));
+
+    const list = h('div', { class: 'stack' });
+    (s.users || []).forEach(u => {
+      const row = h('div', { class: 'card tight' });
+      row.appendChild(h('div', { class: 'row between' },
+        h('div', {}, h('strong', {}, u.name), h('div', { class: 'small' }, roleLabel(u.role) + (u.department ? ' · ' + u.department : '') + (u.pin ? ' · PIN set' : ' · no PIN'))),
+        h('button', { class: 'btn sm danger', onclick: async () => {
+          if (!confirm('Remove ' + u.name + '?')) return;
+          await removeUser(u.id);
+          renderSettings(document.getElementById('app'));
+        } }, 'Remove')));
+      list.appendChild(row);
+    });
+    if (!(s.users || []).length) list.appendChild(h('p', { class: 'small' }, 'No users yet — single-user mode.'));
+    card.appendChild(list);
+
+    const f = h('div', { class: 'grid', style: 'margin-top:12px' });
+    const nm = h('input', { type: 'text', placeholder: 'Full name' });
+    const roleSel = h('select');
+    Object.keys(ROLE_LABEL).forEach(r => roleSel.appendChild(h('option', { value: r }, ROLE_LABEL[r])));
+    const pin = h('input', { type: 'password', placeholder: 'PIN (optional)' });
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Name'), nm));
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Role'), roleSel));
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'PIN'), pin));
+    card.appendChild(f);
+    card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:8px', onclick: async () => {
+      if (!nm.value.trim()) { alert('A name is required.'); return; }
+      await addUser({ name: nm.value, role: roleSel.value, pin: pin.value });
+      toast('User added');
+      renderSettings(document.getElementById('app'));
+    } }, 'Add user'));
+    return card;
+  },
+
   Templates(s) { return templateEditor(s); },
 
   Data(s) {
@@ -2036,19 +2212,126 @@ async function renderSet(main) {
   paint();
 }
 
+// ------------------------------------------------------------------ first run
+async function renderStart(main) {
+  const [s, docs, packs] = await Promise.all([getSettings(), listDocs(), loadPacks()]);
+  const prog = setupProgress(s, docs);
+  main.innerHTML = '';
+
+  main.appendChild(h('h1', {}, 'Set up Abhilekh'));
+  main.appendChild(h('p', { class: 'small' }, 'Three things and you can print a document. Each step saves as you go, and you can leave and come back.'));
+
+  const steps = h('div', { class: 'row', style: 'gap:8px;margin:14px 0 18px;flex-wrap:wrap' });
+  [['1', 'The hospital'], ['2', 'Who signs'], ['3', 'The standard']].forEach(([n, label], i) => {
+    const done = prog.step > i + 1;
+    const now = prog.step === i + 1;
+    steps.appendChild(h('span', {
+      class: 'pill ' + (done ? 'final' : (now ? 'warn' : ''))
+    }, n + '. ' + label + (done ? ' ✓' : '')));
+  });
+  main.appendChild(steps);
+
+  // ---- step 1: identity
+  const c1 = h('div', { class: 'card' });
+  c1.appendChild(h('h2', {}, '1. The hospital'));
+  const g1 = h('div', { class: 'grid' });
+  const f1 = (label, key, ph) => {
+    const inp = h('input', { type: 'text', placeholder: ph || '', value: (s.hospital && s.hospital[key]) || '' });
+    inp.addEventListener('input', async () => { s.hospital[key] = inp.value; await saveSettings(s); });
+    return h('label', { class: 'field', style: 'margin:0' }, h('span', {}, label), inp);
+  };
+  g1.appendChild(f1('Name, as it appears on a document', 'name', 'Motiwala Homoeopathic Medical College & Hospital'));
+  g1.appendChild(f1('Short name — goes into every document number', 'shortName', 'MHMCH'));
+  g1.appendChild(f1('Address', 'address', 'Malegaon, Nashik'));
+  g1.appendChild(f1('Phone', 'phone', '02554 …'));
+  g1.appendChild(f1('Registration number', 'regNo', 'MH/CE/2024/001'));
+  g1.appendChild(f1('Accreditation number', 'accNo', 'NCH-MES-2026-118'));
+  c1.appendChild(g1);
+  c1.appendChild(h('p', { class: 'small', style: 'margin-top:8px' }, 'The short name is the prefix of every document number. Choose it once; changing it later renumbers only new documents.'));
+  main.appendChild(c1);
+
+  // ---- step 2: signers
+  const c2 = h('div', { class: 'card' });
+  c2.appendChild(h('h2', {}, '2. Who signs'));
+  c2.appendChild(h('p', { class: 'small' }, 'Every document carries prepared by, reviewed by and approved by. Put the names in once here.'));
+  const quick = [['superintendent', 'Superintendent', 'Approved by'],
+                 ['deputy_superintendent', 'Deputy Superintendent', 'Reviewed by'],
+                 ['quality_manager', 'Quality Manager', 'Prepared by'],
+                 ['principal', 'Principal', 'Signs the college documents']];
+  const g2 = h('div', { class: 'grid' });
+  quick.forEach(([role, label, note]) => {
+    const person = (s.people || []).find(p => p.role === role) || {};
+    const nm = h('input', { type: 'text', placeholder: 'Dr …', value: person.name || '' });
+    const dg = h('input', { type: 'text', placeholder: label, value: person.designation || label });
+    const save = async () => {
+      if (!nm.value.trim()) return;
+      s.people = s.people || [];
+      let p = s.people.find(x => x.role === role);
+      if (!p) { p = { id: uid(), role }; s.people.push(p); }
+      p.name = nm.value.trim();
+      p.designation = dg.value.trim() || label;
+      await saveSettings(s);
+    };
+    nm.addEventListener('input', save);
+    dg.addEventListener('input', save);
+    g2.appendChild(h('label', { class: 'field', style: 'margin:0' },
+      h('span', {}, label + ' — ' + note), nm, dg));
+  });
+  c2.appendChild(g2);
+  main.appendChild(c2);
+
+  // ---- step 3: the standard
+  const c3 = h('div', { class: 'card' });
+  c3.appendChild(h('h2', {}, '3. The standard'));
+  c3.appendChild(h('p', { class: 'small' }, 'Pick the standard this hospital is assessed against. Abhilekh will create one draft document for each template, ready to work through.'));
+  const pick = h('select', { style: 'max-width:520px' });
+  packs.forEach(pk => pick.appendChild(h('option', { value: pk.id }, pk.name + ' — ' + pk.templates.length + ' documents')));
+  c3.appendChild(h('label', { class: 'field' }, h('span', {}, 'Standard'), pick));
+  const coreChk = h('input', { type: 'checkbox' });
+  c3.appendChild(h('label', { class: 'field', style: 'margin:0;display:flex;gap:8px;align-items:center' }, coreChk, 'Only the Core documents first'));
+  c3.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
+    h('button', { class: 'btn primary', onclick: async () => {
+      if (!prog.hasIdentity) { alert('Add the hospital name and short name first.'); return; }
+      const pk = packs.find(p => p.id === pick.value);
+      const r = await createPackDocuments(pk, s, { coreOnly: coreChk.checked });
+      toast('Created ' + r.made + ' document(s)');
+      location.hash = '#/';
+    } }, 'Create the documents'),
+    h('a', { class: 'btn', href: '#/library' }, 'Choose documents myself')));
+
+  main.appendChild(c3);
+
+  main.appendChild(h('div', { class: 'row', style: 'margin-top:6px' },
+    h('a', { class: 'btn', href: '#/' }, 'Skip for now')));
+}
+
 // ------------------------------------------------------------------ coverage
 async function renderCoverage(main) {
-  const [packs, docs] = await Promise.all([loadPacks(), listDocs()]);
+  const [packs, docs, s] = await Promise.all([loadPacks(), listDocs(), getSettings()]);
   let pack = packs.find(p => p.chapterStats) || packs[0];
   main.innerHTML = '';
   main.appendChild(h('h1', {}, 'Coverage'));
   main.appendChild(h('p', { class: 'small' }, 'What the standard asks for in each chapter, against what you have written. This is the gap list, not a score.'));
+
+  const bulk = h('button', { class: 'btn primary', style: 'margin-left:auto', onclick: async () => {
+    const missing = pack.templates.filter(t => !docs.some(d => d.packId === pack.id && d.templateId === t.id));
+    if (!missing.length) { alert('Every document in this pack already exists.'); return; }
+    const coreOnly = confirm('Create ' + missing.length + ' document' + (missing.length === 1 ? '' : 's') + ' for "' + pack.name + '"?\n\nOK = all of them.\nCancel = only the Core ones.');
+    const list = coreOnly ? missing : missing.filter(t => t.core);
+    const n = coreOnly ? missing.length : list.length;
+    if (!n) { alert('No Core documents are missing.'); return; }
+    if (!confirm('This will create ' + n + ' draft document' + (n === 1 ? '' : 's') + '. Continue?')) return;
+    const r = await createPackDocuments(pack, s, { coreOnly });
+    toast('Created ' + r.made + ', skipped ' + r.skipped);
+    location.hash = '#/';
+  } }, 'Create the whole set');
 
   const bar = h('div', { class: 'filters' });
   const sel = h('select', { style: 'min-width:280px' });
   packs.forEach(pk => sel.appendChild(h('option', { value: pk.id }, pk.name + (pk.chapterStats ? '' : ' — no chapter counts'))));
   sel.value = pack.id;
   bar.appendChild(sel);
+  bar.appendChild(bulk);
   main.appendChild(bar);
 
   // ---- translation coverage, shown for every pack
@@ -2186,6 +2469,7 @@ async function renderDoc(main, id) {
       h('button', {
         class: 'btn sm',
         onclick: async () => {
+          if (!canEditDoc(doc)) { alert(docLockReason(doc)); return; }
           if (!confirm('Create a new draft version of this document? The text is copied and the version number goes up.')) return;
           const copy = await duplicateDoc(doc, s);
           toast('New draft: ' + copy.meta.document_id + ' v' + copy.meta.version);
@@ -3027,6 +3311,49 @@ function compileActions(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- first run */
+// Three screens between an empty install and a printed document: who the hospital
+// is, who signs, and which standard to build. Everything is skippable, because a
+// person may only want to change one of them.
+function setupProgress(settings, docs) {
+  const h = settings.hospital || {};
+  const people = settings.people || [];
+  const hasIdentity = !!(h.name && h.shortName);
+  const hasSigners = people.filter(p => ['superintendent', 'deputy_superintendent', 'quality_manager', 'principal'].includes(p.role)).length >= 2;
+  const hasDocs = (docs || []).length > 0;
+  return {
+    hasIdentity, hasSigners, hasDocs,
+    step: !hasIdentity ? 1 : (!hasSigners ? 2 : (!hasDocs ? 3 : 4)),
+    complete: hasIdentity && hasSigners && hasDocs
+  };
+}
+
+/* ---------------------------------------------------------------- bulk create */
+// Starting from nothing, a hospital needs ninety documents, not ninety clicks. This
+// creates one document per template in a pack, skipping any that already exist, so
+// running it twice does not duplicate the library.
+async function createPackDocuments(pack, settings, opts) {
+  const options = opts || {};
+  const existing = await listDocs();
+  const have = new Set(existing.map(d => d.packId + '::' + d.templateId));
+  const wanted = (pack.templates || []).filter(t => (options.coreOnly ? t.core : true));
+  const made = [];
+  const skipped = [];
+
+  for (const t of wanted) {
+    const key = pack.id + '::' + t.id;
+    if (have.has(key)) { skipped.push(t.title); continue; }
+    const seq = existing.filter(d => d.templateId === t.id).length + made.filter(d => d.templateId === t.id).length + 1;
+    const doc = shapeDoc(t, settings, seq, pack.id);
+    if (options.department) doc.meta.department = options.department;
+    await putDoc(doc);
+    made.push(doc);
+  }
+
+  await audit('create.bulk', pack.id, made.length + ' documents created, ' + skipped.length + ' already present');
+  return { made: made.length, skipped: skipped.length, ids: made.map(d => d.id) };
+}
+
 /* ---------------------------------------------------------------- duplicate */
 // To revise an approved document you make a new version, not an edit. The new one
 // starts in draft, carries the old one's text, and records what it supersedes.
@@ -3206,6 +3533,10 @@ function shapeDoc(template, settings, seq, packId) {
   const review = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
   const pick = role => (settings.people || []).find(p => p.role === role) || {};
   const prep = pick('quality_manager'), rev = pick('deputy_superintendent'), appr = pick('superintendent');
+  // a template that speaks about a committee gets the first one by default, so the
+  // document is not born with three unresolved fields
+  const usesCommittee = (template.blocks || []).some(b => /\{committee_/.test(JSON.stringify(b)));
+  const firstCommittee = ((settings.committees || [])[0] || {}).name || '';
   return {
     id: uid(),
     packId: packId || 'homoeopathy-nch',
@@ -3227,7 +3558,9 @@ function shapeDoc(template, settings, seq, packId) {
       prepared_by: prep.name || '', prepared_desig: prep.designation || '',
       reviewed_by: rev.name || '', reviewed_desig: rev.designation || '',
       approved_by: appr.name || '', approved_desig: appr.designation || '',
-      supersedes: ''
+      supersedes: '',
+      committee: usesCommittee ? firstCommittee : '',
+      department: ''
     },
     blocks: template.blocks.map(b => JSON.parse(JSON.stringify(b)))
   };
@@ -3468,18 +3801,46 @@ function renderLock(app) {
   app.appendChild(card);
 }
 
+function renderSignIn(app, settings) {
+  app.innerHTML = '';
+  const card = h('div', { class: 'card', style: 'max-width:460px;margin:60px auto' });
+  card.appendChild(h('h2', {}, 'Who is using this?'));
+  card.appendChild(h('p', { class: 'small' }, 'Every change is recorded against a name. Your role decides what you can do.'));
+  const sel = h('select');
+  sel.appendChild(h('option', { value: '' }, 'Choose your name'));
+  (settings.users || []).forEach(u => sel.appendChild(h('option', { value: u.name }, u.name + ' — ' + roleLabel(u.role))));
+  const pin = h('input', { type: 'password', placeholder: 'PIN, if you set one', autocomplete: 'off' });
+  const err = h('div', { class: 'small', style: 'color:var(--warn);min-height:20px;margin-top:6px' }, '');
+  const go = async () => {
+    err.textContent = '';
+    try {
+      await signIn(sel.value || (sel.options[1] && sel.options[1].value) || '', pin.value);
+      location.reload();
+    } catch (e) { err.textContent = e.message; }
+  };
+  pin.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Name'), sel));
+  card.appendChild(h('label', { class: 'field' }, h('span', {}, 'PIN'), pin));
+  card.appendChild(err);
+  card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:8px', onclick: go }, 'Sign in'));
+  app.appendChild(card);
+}
+
 async function boot() {
   if (typeof document === 'undefined') return;
   const app = document.getElementById('app');
   const meta = await encMeta();
   if (meta && !SKEY) { renderLock(app); return; }
+
+  const st = await getSettings();
+  if ((st.users || []).length && !SESSION) { renderSignIn(app, st); return; }
   await startApp(app);
 }
 
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.0';
+  const VERSION = '0.9.5';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -3499,6 +3860,7 @@ async function startApp(app) {
       if (parts[0] === 'settings') { setNav('settings'); await renderSettings(app); }
       else if (parts[0] === 'library') { setNav('library'); await renderLibrary(app); }
       else if (parts[0] === 'set') { setNav('set'); await renderSet(app); }
+      else if (parts[0] === 'start') { setNav(''); await renderStart(app); }
       else if (parts[0] === 'coverage') { setNav('coverage'); await renderCoverage(app); }
       else if (parts[0] === 'diff' && parts[1]) { setNav(''); await renderDiff(app, parts[1]); }
       else if (parts[0] === 'doc' && parts[1]) { setNav(''); await renderDoc(app, parts[1]); }
@@ -3524,6 +3886,18 @@ async function startApp(app) {
     }
   });
 
+  const who = document.getElementById('who');
+  if (who) {
+    if (SESSION) {
+      who.textContent = SESSION.name + ' · ' + roleLabel(SESSION.role);
+      who.style.display = '';
+      who.title = 'Signed in. Click to sign out.';
+      who.onclick = () => { if (confirm('Sign out?')) { signOut(); location.reload(); } };
+    } else {
+      who.style.display = 'none';
+    }
+  }
+
   getSettings().then(st => {
     setActor((st.actingAs || {}).name);
     setUiLang(st.uiLang || 'en');
@@ -3531,7 +3905,21 @@ async function startApp(app) {
   }).catch(() => {});
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // updateViaCache: none so the worker file itself is never served from the HTTP
+    // cache; a new worker takes over at once and the page reloads into the new build.
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(reg => {
+          let reloaded = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (reloaded) return;
+            reloaded = true;
+            location.reload();
+          });
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    });
   }
 
   route();
@@ -3547,7 +3935,8 @@ async function startApp(app) {
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
-    findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
+    findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
+    ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
     loadRepertory, searchRepertory, rubricToCase, translationStats, REP_SOURCES,

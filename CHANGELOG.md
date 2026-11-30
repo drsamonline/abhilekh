@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.5 — released 2026-11-30
+
+Both desktop binaries rebuilt at this version and attached to the tag.
+
+| Asset | Size | Verified |
+|---|---|---|
+| `abhilekh-windows-x64.zip` | 110 MB | `PE32+ executable (GUI) x86-64` |
+| `abhilekh-linux-x64.zip` | 101 MB | `ELF 64-bit LSB pie executable x86-64` |
+
+`package.json` and the app stamp inside both trees read 0.9.5.
+
+
 ## 0.9.5 (build 2) — 2026-11-30
 
 - **First run.** An empty install now opens on a three-step walkthrough: the hospital, who signs, the standard. Each field saves as you type, every step is skippable, and the home screen shows where you stopped and offers to continue.

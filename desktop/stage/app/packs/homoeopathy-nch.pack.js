@@ -6345,7 +6345,7 @@
     },
     {
      "type": "p",
-     "text": "Dear Sir or Madam,\n\nThank you for writing to us on {issue_date_placeholder}. We have looked into the matter you raised about the care received in our {department} department.\n\n[State what was found, without naming staff or breaching anyone's confidentiality.]\n\n[State what has been done, and what will change.]\n\nIf you would like to discuss this further, please contact the grievance officer at the number below.\n\nYours sincerely,\n{grievance_officer_name}\nGrievance Officer, {hospital_name}",
+     "text": "Dear Sir or Madam,\n\nThank you for writing to us on {issue_date}. We have looked into the matter you raised about the care received in our {department} department.\n\n[State what was found, without naming staff or breaching anyone's confidentiality.]\n\n[State what has been done, and what will change.]\n\nIf you would like to discuss this further, please contact the grievance officer at the number below.\n\nYours sincerely,\n{grievance_officer}\nGrievance Officer, {hospital_name}",
      "exemplar": true
     },
     {

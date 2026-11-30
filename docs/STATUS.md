@@ -119,6 +119,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D107 | Workflow | Create the whole set for a pack in one action, Core-only or all, idempotent | 8 assertions + browser run |
 | D108 | Onboarding | Three-step first run: the hospital, who signs, the standard | 8 assertions + browser run |
 | D109 | Onboarding | Home shows where setup stopped and offers to continue | browser run |
+| D110 | Release | Binaries rebuilt at 0.9.5 — PE32+ and ELF, version confirmed inside both | `file`, package.json |
+| D111 | Release | Tag `v0.9.5` built in CI and attached to the release | 101 MB Linux, 110 MB Windows |
 
 ---
 
@@ -318,7 +320,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 109 |
+| Done | 111 |
 | Left | 7 |
 | Enhancements | 103 — 34 shipped, 5 partial, 64 open |
 | Enhancements at P0 | 10 — 3 shipped |
