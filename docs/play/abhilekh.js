@@ -254,7 +254,8 @@ const DEFAULT_SETTINGS = {
   people: [], departments: [], committees: [], licences: [],
   numbering: { prefix: '', counters: {} },
   actingAs: { name: '', role: '' },
-  print: { letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }
+  print: { letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' },
+  language: 'en'
 };
 
 function normaliseSettings(v) {
@@ -267,6 +268,7 @@ function normaliseSettings(v) {
   out.licences = out.licences || [];
   out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
   out.print = Object.assign({ letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }, out.print || {});
+  out.language = ['en', 'both', 'hi'].includes(out.language) ? out.language : 'en';
   return out;
 }
 
@@ -567,6 +569,11 @@ function buildDocNodes(doc, settings) {
   const map = buildTokenMap(settings, doc);
   const missing = new Set();
   const nodes = [];
+  // English primary, Hindi beneath, or Hindi alone. A block without Hindi falls
+  // back to English and says so, rather than printing a silent gap.
+  const lang = (settings && settings.language) || 'en';
+  const hi = (b, key) => b[key + '_hi'] || '';
+  const missingHi = new Set();
 
   const tx = (s) => {
     const r = resolve(s, map);
@@ -576,21 +583,43 @@ function buildDocNodes(doc, settings) {
 
   for (const b of doc.blocks || []) {
     if (b.type === 'h2') {
-      const t = tx(b.text);
-      if (!t.trim()) continue;
-      const h = el('h2', '', t);
+      const en = tx(b.text);
+      const hn = tx(hi(b, 'text'));
+      if (!en.trim() && !hn.trim()) continue;
+      if (lang === 'hi' && hn.trim()) {
+        const h = el('h2', 'hi', hn); h.dataset.keep = 'next'; nodes.push(h);
+        continue;
+      }
+      if (!en.trim()) continue;
+      const h = el('h2', '', en);
       h.dataset.keep = 'next';
       nodes.push(h);
+      if (lang === 'both' && hn.trim()) nodes.push(el('h2', 'hi', hn));
     } else if (b.type === 'p') {
-      const t = tx(b.text);
-      if (!t.trim()) continue;
-      nodes.push(el('p', '', t));
+      const en = tx(b.text);
+      const hn = tx(hi(b, 'text'));
+      if (lang === 'hi' && hn.trim()) { nodes.push(el('p', 'hi', hn)); continue; }
+      if (!en.trim()) continue;
+      nodes.push(el('p', '', en));
+      if (lang === 'both' && hn.trim()) nodes.push(el('p', 'hi', hn));
     } else if (b.type === 'list') {
-      const items = (b.items || []).map(i => tx(i)).filter(i => i.trim());
-      if (!items.length) continue;
+      const itemsEn = (b.items || []).map(i => tx(i)).filter(i => i.trim());
+      const itemsHi = (b.items_hi || []).map(i => tx(i)).filter(i => i.trim());
+      if (lang === 'hi' && itemsHi.length) {
+        const ul = el('ul', 'hi');
+        itemsHi.forEach(i => ul.appendChild(el('li', '', i)));
+        nodes.push(ul);
+        continue;
+      }
+      if (!itemsEn.length) continue;
       const ul = el('ul');
-      items.forEach(i => ul.appendChild(el('li', '', i)));
+      itemsEn.forEach(i => ul.appendChild(el('li', '', i)));
       nodes.push(ul);
+      if (lang === 'both' && itemsHi.length) {
+        const ul2 = el('ul', 'hi');
+        itemsHi.forEach(i => ul2.appendChild(el('li', '', i)));
+        nodes.push(ul2);
+      }
     } else if (b.type === 'evidence') {
       const t = tx(b.text);
       if (!t.trim()) continue;
@@ -625,8 +654,17 @@ function buildDocNodes(doc, settings) {
     }
   }
 
+  if (lang !== 'en') {
+    (doc.blocks || []).forEach((b, i) => {
+      if (b.type === 'table') return;
+      const hasHi = (b.text_hi && String(b.text_hi).trim()) || (b.items_hi && b.items_hi.length);
+      const hasEn = (b.text && String(b.text).trim()) || (b.items && b.items.length);
+      if (hasEn && !hasHi) missingHi.add(i);
+    });
+  }
+
   nodes.push(buildSignatureBlock(doc, settings, tx));
-  return { nodes, missing: [...missing] };
+  return { nodes, missing: [...missing], missingHi: [...missingHi] };
 }
 
 function buildSignatureBlock(doc, settings, tx) {
@@ -1184,6 +1222,15 @@ const SECTION_DRAW = {
         sel.addEventListener('change', () => { s.hospital.standardLabel = sel.value; settingsSaver(); });
         return sel;
       })()));
+
+    f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Language'));
+    const langSel = h('select');
+    [['en', 'English only'], ['both', 'Bilingual — English, then Hindi beneath'], ['hi', 'Hindi only']].forEach(([v, l]) => {
+      const o = h('option', { value: v }, l); if ((s.language || 'en') === v) o.selected = true; langSel.appendChild(o);
+    });
+    langSel.addEventListener('change', () => { s.language = langSel.value; settingsSaver(); });
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Document language'), langSel));
+    f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Hindi is provided where the text has been translated — the patient rights charter today. Anything untranslated falls back to English and is listed under the export checks.'));
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Printing'));
     f.appendChild(h('p', { class: 'small' }, 'Print on pre-printed letterhead drops the hospital logo and name from the header and starts the body lower down. The controlled-copy watermark prints on anything not yet published.'));
@@ -1961,6 +2008,11 @@ function validate(doc, s) {
 
   const exemplars = (doc.blocks || []).filter(b => b.exemplar).length;
   out.push({ ok: exemplars === 0, label: exemplars ? `${exemplars} exemplar block${exemplars > 1 ? 's' : ''} still marked` : 'Exemplar text replaced' });
+
+  if ((s.language || 'en') !== 'en') {
+    const bh = buildDocNodes(doc, s).missingHi || [];
+    out.push({ ok: bh.length === 0, label: bh.length ? `${bh.length} block(s) have no Hindi yet` : 'Hindi present for every block' });
+  }
 
   const hasContent = (doc.blocks || []).some(b => (b.text && b.text.trim()) || (b.items && b.items.length) || (b.type === 'table'));
   out.push({ ok: hasContent, label: 'Document has content' });

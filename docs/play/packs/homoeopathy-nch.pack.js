@@ -13,7 +13,7 @@
  "short": "Homoeopathy",
  "standard": "NCH (Minimum Essential Standards for Homoeopathic Colleges and Attached Hospitals) Regulations, 2024",
  "effective": "11 March 2024",
- "note": "Requirement summaries are written in our own words. Purchase the regulation for the notified text. Staffing and bed requirements carry annual relaxation orders — record the order you are relying on in the compliance file.",
+ "note": "Requirement summaries are written in our own words. Purchase the regulation for the notified text. Staffing and bed requirements carry annual relaxation orders — record the order you are relying on in the compliance file. Hindi is provided for the patient-facing charter only; every other block falls back to English and the export gate lists what is missing.",
  "categories": [
   "Manual",
   "Policy",

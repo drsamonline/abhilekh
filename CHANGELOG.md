@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(fourth build of the day)
+(fifth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -12,6 +12,7 @@
 - **Document-number clashes** — importing a backup that shares a number with a document already here now says so and offers to renumber the incoming one.
 - **10 more Homoeopathy templates** — training calendar, attendance and effectiveness, orientation, personal file, record retrieval, ICD coding, indicator sheet, quality calendar, BMW register, hospital statistics. 48 in that pack.
 - **Passphrase encryption at rest** — optional, AES-256-GCM, key derived with PBKDF2 at 200,000 iterations, never leaving the browser. A lock screen appears on start; a wrong passphrase is refused with a clear message; there is no recovery, and the screen says so.
+- **Hindi** — Noto Sans Devanagari bundled locally (141 KB, woff2, no CDN), a language setting (English / bilingual / Hindi only), per-block Hindi that prints beneath the English, and an export check that lists any block still untranslated. The patient rights charter is translated.
 
 ### Fixed
 

@@ -75,6 +75,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D63 | Security | Optional passphrase: AES-256-GCM at rest, PBKDF2 200k, key never leaves the browser | 9 assertions |
 | D64 | Security | Lock screen on start, clear refusal on a wrong passphrase | browser run |
 | D65 | Security | Encrypted records keep their key path outside the envelope | browser run |
+| D66 | Language | Noto Sans Devanagari bundled as woff2, 141 KB, no CDN | browser run |
+| D67 | Language | Bilingual output: English primary, Hindi beneath, per block | 10 assertions + PDF |
+| D68 | Language | Export gate lists blocks that have no Hindi yet | 10 assertions |
+| D69 | Language | Hindi content for the patient rights charter | PDF render |
 
 ---
 
@@ -83,7 +87,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
 | L06 | Remaining ~42 Homoeopathy templates | 48 of ~90 built | L | — |
-| L07 | Hindi and bilingual output | needs Devanagari font bundling and a translation pass | L | L08 |
+| L07 | Hindi for the remaining 203 templates | the mechanism, the font and the charter are done; the translation is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
@@ -206,10 +210,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E63 | Bundle Noto Sans Devanagari locally | Hindi currently cannot print properly | S | P0 |
-| E64 | Hindi UI strings with a language switch | staff-facing | M | P1 |
-| E65 | Bilingual document layout (English primary, Hindi beneath) | the brief asks for it | L | P1 |
-| E66 | Clinical glossary so terms are translated consistently | machine translation drifts | M | P1 |
+| ~~E63~~ | ~~Bundle Noto Sans Devanagari~~ — **done in 0.9.0e**, 141 KB woff2 | — | — | — |
+| E64 | Hindi UI strings — **translated, switch not wired**; the app chrome is still English | staff-facing | S | P1 |
+| ~~E65~~ | ~~Bilingual document layout~~ — **done in 0.9.0e** | — | — | — |
+| E66 | Clinical glossary so terms are translated consistently | machine translation drifts; the charter was translated by hand-check | M | P1 |
 | E67 | Marathi and Gujarati packs | regional reality | M | P2 |
 
 ### 3.10 Storage, data and backup
@@ -279,9 +283,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 65 |
-| Left | 13 |
-| Enhancements | 103 — 14 shipped, 4 partial, 85 open |
+| Done | 69 |
+| Left | 12 |
+| Enhancements | 103 — 16 shipped, 5 partial, 82 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

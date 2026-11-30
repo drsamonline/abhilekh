@@ -1,9 +1,9 @@
 /* Service worker — cache the app so it opens with no network. */
-const CACHE = 'abhilekh-v7';
+const CACHE = 'abhilekh-v8';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'app.css',
   'web-kit.js', 'export-kit.js', 'print-css.js', 'abhilekh.js',
-  'packs/homoeopathy-nch.pack.js', 'packs/shco-3rd.pack.js', 'packs/nabh-6.pack.js', 'packs/ayush-1.pack.js', 'packs/nabh-entry-2.pack.js', 'packs/ayush-entry-1.pack.js', 'icons/icon.svg'
+  'packs/homoeopathy-nch.pack.js', 'packs/shco-3rd.pack.js', 'packs/nabh-6.pack.js', 'packs/ayush-1.pack.js', 'packs/nabh-entry-2.pack.js', 'packs/ayush-entry-1.pack.js', 'icons/icon.svg', 'fonts/noto-devanagari-regular.woff2', 'fonts/noto-devanagari-bold.woff2'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

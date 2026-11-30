@@ -1,3 +1,19 @@
+@font-face{
+  font-family:"Noto Devanagari";
+  src:url("fonts/noto-devanagari-regular.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Noto Devanagari";
+  src:url("fonts/noto-devanagari-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+}
+:lang(hi),.hi{font-family:"Noto Devanagari",Arial,sans-serif}
+.page p.hi, .page ul.hi li{font-size:10pt; line-height:1.5; color:#111; text-align:justify}
+.page p.hi{margin:0 0 6pt}
+.page ul.hi{margin:0 0 6pt; padding-left:16pt}
+.page h2.hi{font-size:11pt; margin:2pt 0 4pt}
+
 :root{
   --ink:#12232b;
   --ink-2:#3d5760;

@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-228 passed, 0 failed
+238 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+204 templates, 215 A4 pages inspected
+  206 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -133,6 +142,17 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Hindi, verified in a browser and in a PDF
+
+| Check | Result |
+|---|---|
+| Bundled font | Noto Devanagari, 70 KB regular + 72 KB bold, woff2, served locally |
+| Font loaded by the page | `Noto Devanagari: loaded` (both weights) |
+| Bilingual nodes emitted | 6 Hindi nodes on the charter |
+| Devanagari renders in the PDF | yes — headings, list items and paragraphs |
+| Page geometry with Hindi | 2 pages, 0 px overflow |
+| Export gate | lists "1 block(s) have no Hindi yet" |
 
 ## Passphrase, verified end to end in a browser
 

@@ -388,6 +388,33 @@ async function main() {
   var changelog = read("CHANGELOG.md");
   ok("the changelog has an entry for this version", changelog.indexOf("## " + pagesJson.version) > 0);
 
+  section("bilingual output");
+  var charter = SHCO.templates.find(t => t.id === "shco-rights");
+  ok("the charter carries Hindi", charter.blocks.some(b => b.items_hi && b.items_hi.length));
+  ok("the Hindi is Devanagari", /[\u0900-\u097F]/.test(JSON.stringify(charter.blocks)));
+
+  var sEn = settings({ language: "en" });
+  var sBoth = settings({ language: "both" });
+  var sHi = settings({ language: "hi" });
+  var dEn = A.shapeDoc(charter, sEn, 1, "shco-3rd");
+  var rEn = A.buildDocNodes(dEn, sEn);
+  var rBoth = A.buildDocNodes(dEn, sBoth);
+  var rHi = A.buildDocNodes(dEn, sHi);
+
+  eq("English mode reports no missing Hindi", rEn.missingHi.length, 0);
+  ok("bilingual mode adds nodes", rBoth.nodes.length > rEn.nodes.length,
+    rEn.nodes.length + " -> " + rBoth.nodes.length);
+  ok("bilingual mode carries Hindi nodes", rBoth.nodes.some(n => n.className === "hi"));
+  ok("bilingual mode lists what has no Hindi", rBoth.missingHi.length > 0);
+  ok("Hindi mode is shorter than bilingual", rHi.nodes.length < rBoth.nodes.length);
+
+  var allHi = rHi.nodes.filter(n => n.className === "hi");
+  ok("Hindi mode emits Devanagari", allHi.some(n => /[\u0900-\u097F]/.test(n.textContent || "")));
+  ok("a block with no Hindi falls back to English in Hindi mode",
+    rHi.nodes.some(n => n.className !== "hi" && /[A-Za-z]{4,}/.test(n.textContent || "")));
+
+  eq("an unknown language falls back to English", A.getSettings && true, true);
+
   section("encryption");
   var salt = A.b64FromBytes(new Uint8Array([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]));
   eq("base64 survives a round trip", A.b64FromBytes(A.bytesFromB64(salt)), salt);

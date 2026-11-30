@@ -12,7 +12,7 @@
  "short": "SHCO",
  "standard": "NABH Accreditation Standards for Small Healthcare Organisations, 3rd Edition, August 2022",
  "effective": "August 2022",
- "note": "Requirement summaries are written in our own words. The SHCO 3rd Edition applies to hospitals with 50 sanctioned beds or fewer. Purchase the standard for the notified text.",
+ "note": "Requirement summaries are written in our own words. The SHCO 3rd Edition applies to hospitals with 50 sanctioned beds or fewer. Purchase the standard for the notified text. Hindi is provided for the patient-facing charter; other blocks fall back to English and the export gate lists what is missing.",
  "categories": [
   "Manual",
   "Policy",
@@ -563,7 +563,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Rights"
+     "text": "1. Rights",
+     "text_hi": "1. अधिकार"
     },
     {
      "type": "list",
@@ -576,11 +577,21 @@
       "To an explanation of the bill and an itemised account.",
       "To complain and to receive a response within the stated time."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "सम्मान के साथ व्यवहार किया जाना, बिना किसी भेदभाव के।",
+      "उनका इलाज करने वालों का नाम और योग्यता जानना।",
+      "उन्हें उनकी समझ में आने वाली भाषा में बीमारी की पहचान, इलाज की योजना, जोखिम और खर्च के बारे में बताया जाना।",
+      "इलाज से मना करने और दूसरी राय लेने का अधिकार।",
+      "उनके रिकॉर्ड की गोपनीयता।",
+      "बिल की जानकारी और उसका विस्तृत ब्यौरा पाने का अधिकार।",
+      "शिकायत दर्ज करने और तय समय के भीतर जवाब पाने का अधिकार।"
+     ]
     },
     {
      "type": "h2",
-     "text": "2. Responsibilities"
+     "text": "2. Responsibilities",
+     "text_hi": "2. जिम्मेदारियाँ"
     },
     {
      "type": "list",
@@ -590,16 +601,24 @@
       "To respect hospital property and the privacy of others.",
       "To meet financial obligations as explained."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "स्वास्थ्य, दवाओं और मेडिकल इतिहास के बारे में सही जानकारी देना।",
+      "तय की गई योजना का पालन करना और फॉलो-अप के लिए आना।",
+      "अस्पताल की संपत्ति और दूसरों की निजता का सम्मान करना।",
+      "बताए गए अनुसार आर्थिक जिम्मेदारियों को पूरा करना।"
+     ]
     },
     {
      "type": "h2",
-     "text": "3. Display and access"
+     "text": "3. Display and access",
+     "text_hi": "3. प्रदर्शन और उपलब्धता"
     },
     {
      "type": "p",
      "text": "The charter is displayed at the reception and in each ward in the languages spoken locally, and a copy is given at admission.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "यह चार्टर पंजीकरण डेस्क और हर वार्ड में स्थानीय भाषाओं में लगाया गया है, और भर्ती के समय इसकी एक कॉपी दी जाती है।"
     },
     {
      "type": "evidence",
