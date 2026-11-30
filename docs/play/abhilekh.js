@@ -320,7 +320,22 @@ async function verifyChain(entries) {
 /* ---------------------------------------------------------------- backup */
 async function exportAll() {
   const [settings, docs, log] = await Promise.all([getSettings(), listDocs(), auditLog()]);
-  return { app: 'abhilekh', version: 1, exportedAt: new Date().toISOString(), settings, docs, audit: log };
+  const payload = { app: 'abhilekh', version: 1, exportedAt: new Date().toISOString(), settings, docs, audit: log };
+  // Remember that a backup happened, so the app can nag before the only copy is lost.
+  try {
+    settings.backupAt = Date.now();
+    await saveSettings(settings);
+    await audit('backup', '', docs.length + ' documents');
+  } catch (e) { /* a failed stamp must not stop the download */ }
+  return payload;
+}
+
+function backupDue(settings, docCount) {
+  if (!docCount) return { due: false, reason: 'nothing to lose yet' };
+  const at = (settings && settings.backupAt) || 0;
+  if (!at) return { due: true, days: null, reason: 'never backed up' };
+  const days = Math.floor((Date.now() - at) / 86400000);
+  return { due: days >= 7, days, reason: days >= 7 ? 'last backup ' + days + ' days ago' : 'backed up ' + days + ' day(s) ago' };
 }
 
 function validateBackup(payload) {
@@ -777,6 +792,25 @@ async function renderHome(main) {
     h('div', {}, h('h1', {}, 'Abhilekh'), h('p', { class: 'small', style: 'margin:0' }, 'Accreditation documents, written once and reused.'))
   ]));
 
+  const bk = backupDue(settings, docs.length);
+  if (bk.due) {
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
+      h('h2', { style: 'margin-bottom:4px' }, 'Back this up'),
+      h('p', { class: 'small', style: 'margin:0 0 10px' }, bk.reason + '. Everything lives in this browser; clearing site data deletes it, and there is no server to recover from.'),
+      h('div', { class: 'row' },
+        h('button', {
+          class: 'btn primary',
+          onclick: async () => {
+            const data = await exportAll();
+            const g = typeof self !== 'undefined' ? self : window;
+            g.Export.save('abhilekh-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(data, null, 1), 'application/json');
+            toast('Backup downloaded');
+            renderHome(document.getElementById('app'));
+          }
+        }, 'Download backup'),
+        h('a', { class: 'btn sm', href: '#/settings' }, 'Open settings'))));
+  }
+
   if (storageMode() === 'memory') {
     main.appendChild(h('div', { class: 'card', style: 'border-color:#d9b3a3;background:#fdf1ea' },
       h('h2', {}, 'This browser is not saving anything'),
@@ -852,6 +886,87 @@ function docRow(d) {
       h('div', { style: 'font-weight:600' }, d.title),
       h('div', { class: 'small' }, `${d.meta.document_id || 'no ID'} · updated ${new Date(d.updatedAt).toLocaleDateString('en-IN')}`)),
     pill);
+}
+
+// ------------------------------------------------------------------ compare
+async function previousVersions(doc) {
+  const all = await listDocs();
+  return all
+    .filter(d => d.id !== doc.id && d.templateId === doc.templateId && d.packId === doc.packId)
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+async function renderDiff(main, id) {
+  const [doc, s] = await Promise.all([getDoc(id), getSettings()]);
+  if (!doc) { main.innerHTML = '<div class="card empty"><h3>Document not found</h3></div>'; return; }
+  const others = await previousVersions(doc);
+
+  main.innerHTML = '';
+  main.appendChild(h('div', { class: 'row between', style: 'margin-bottom:12px' },
+    h('div', {},
+      h('h1', { style: 'margin:0;font-size:1.2rem' }, 'Compare versions'),
+      h('div', { class: 'small' }, doc.title + ' · ' + (doc.meta.document_id || ''))),
+    h('a', { class: 'btn sm', href: `#/doc/${doc.id}` }, 'Back to the document')));
+
+  if (!others.length) {
+    main.appendChild(h('div', { class: 'card empty' },
+      h('h3', {}, 'Nothing to compare with'),
+      h('p', {}, 'This is the only version of this template on this device. Duplicate the document to make a second version, and the two can be compared here before approval.')));
+    return;
+  }
+
+  const sel = h('select', { style: 'max-width:420px;margin-bottom:14px' });
+  others.forEach(o => sel.appendChild(h('option', { value: o.id },
+    (o.meta.document_id || o.id) + ' · v' + (o.meta.version || '?') + ' · ' + (STATE_LABEL[docState(o)] || '') + ' · ' + new Date(o.updatedAt).toLocaleDateString('en-IN'))));
+  main.appendChild(h('label', { class: 'field' }, h('span', {}, 'Compare this document against'), sel));
+
+  const out = h('div');
+  main.appendChild(out);
+
+  const draw = async () => {
+    const other = await getDoc(sel.value);
+    const rows = diffDocs(other, doc);
+    out.innerHTML = '';
+    if (!rows.length) {
+      out.appendChild(h('div', { class: 'card empty' }, h('p', {}, 'The two versions are identical.')));
+      return;
+    }
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, rows.length + ' difference' + (rows.length === 1 ? '' : 's')));
+    card.appendChild(h('p', { class: 'small' }, 'Left is the older version, right is this one.'));
+
+    rows.forEach(r => {
+      const row = h('div', { style: 'border-top:1px solid var(--line-2);padding:10px 0' });
+      if (r.kind === 'meta') {
+        row.appendChild(h('div', { class: 'small', style: 'font-weight:700;color:var(--accent-dk)' }, r.label));
+        row.appendChild(h('div', { class: 'small' }, h('span', { style: 'color:var(--warn)' }, r.old || '(blank)')));
+        row.appendChild(h('div', { class: 'small' }, h('span', { style: 'color:var(--ok)' }, r.new || '(blank)')));
+      } else if (r.kind === 'added') {
+        row.appendChild(h('div', { class: 'small', style: 'color:var(--ok);font-weight:700' }, 'Added'));
+        row.appendChild(h('div', { class: 'small', style: 'white-space:pre-wrap' }, r.text));
+      } else if (r.kind === 'removed') {
+        row.appendChild(h('div', { class: 'small', style: 'color:var(--warn);font-weight:700' }, 'Removed'));
+        row.appendChild(h('div', { class: 'small', style: 'white-space:pre-wrap;text-decoration:line-through;opacity:.8' }, r.text));
+      } else if (r.kind === 'replaced') {
+        row.appendChild(h('div', { class: 'small', style: 'color:var(--warn);font-weight:700' }, 'Block replaced (' + r.oldType + ' → ' + r.newType + ')'));
+        row.appendChild(h('div', { class: 'small', style: 'white-space:pre-wrap;text-decoration:line-through;opacity:.8' }, r.old));
+        row.appendChild(h('div', { class: 'small', style: 'white-space:pre-wrap;color:var(--ok)' }, r.new));
+      } else {
+        row.appendChild(h('div', { class: 'small', style: 'font-weight:700;color:var(--accent-dk)' }, 'Changed'));
+        const d = r.diff;
+        row.appendChild(h('div', { class: 'small', style: 'white-space:pre-wrap' },
+          h('span', {}, d.prefix),
+          h('span', { style: 'background:#fdf1ea;color:var(--warn);text-decoration:line-through' }, d.oldMid),
+          h('span', { style: 'background:#eaf5ee;color:var(--ok);font-weight:600' }, d.newMid),
+          h('span', {}, d.suffix)));
+      }
+      card.appendChild(row);
+    });
+    out.appendChild(card);
+  };
+
+  sel.addEventListener('change', draw);
+  await draw();
 }
 
 // ------------------------------------------------------------------ settings
@@ -1424,6 +1539,7 @@ async function renderDoc(main, id) {
   head.appendChild(h('div', {},
     h('div', { class: 'row' },
       h('a', { class: 'btn sm', href: '#/' }, 'Home'),
+      h('a', { class: 'btn sm', href: `#/diff/${doc.id}` }, 'Compare'),
       h('a', { class: 'btn sm', href: `#/preview/${doc.id}` }, 'Preview')),
     stateRow));
   main.appendChild(head);
@@ -1675,6 +1791,69 @@ function debounce(fn, ms) {
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
+
+/* ---------------------------------------------------------------- diff */
+// A word-level diff, small enough to read and honest about what it does: common
+// prefix and suffix are matched exactly, and whatever sits between them is shown
+// as the change. It is not a minimal edit script, and it does not pretend to be.
+function diffText(oldText, newText) {
+  const a = String(oldText == null ? '' : oldText);
+  const b = String(newText == null ? '' : newText);
+  if (a === b) return { same: true, prefix: a, oldMid: '', newMid: '', suffix: '' };
+
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  let j = 0;
+  while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+
+  return {
+    same: false,
+    prefix: a.slice(0, i),
+    oldMid: a.slice(i, a.length - j),
+    newMid: b.slice(i, b.length - j),
+    suffix: j ? a.slice(a.length - j) : ''
+  };
+}
+
+function blockText(b) {
+  if (!b) return '';
+  if (b.type === 'list') return (b.items || []).join('\n');
+  if (b.type === 'table') return (b.cols || []).join(' | ') + '\n' + (b.rows || []).map(r => (r || []).join(' | ')).join('\n');
+  return b.text || '';
+}
+
+// Compare two versions of the same document. Blocks are matched by position,
+// because that is how a person reads two drafts side by side.
+function diffDocs(oldDoc, newDoc) {
+  const out = [];
+  const metaKeys = [
+    ['document_id', 'Document ID'], ['version', 'Version'], ['issue_date', 'Issue date'],
+    ['review_date', 'Review date'], ['effective_date', 'Effective date'],
+    ['document_owner', 'Owner'], ['prepared_by', 'Prepared by'], ['reviewed_by', 'Reviewed by'],
+    ['approved_by', 'Approved by'], ['supersedes', 'Supersedes'], ['committee', 'Committee']
+  ];
+  const om = (oldDoc && oldDoc.meta) || {};
+  const nm = (newDoc && newDoc.meta) || {};
+  metaKeys.forEach(([k, label]) => {
+    const a = String(om[k] == null ? '' : om[k]);
+    const b = String(nm[k] == null ? '' : nm[k]);
+    if (a !== b) out.push({ kind: 'meta', label, old: a, new: b });
+  });
+
+  const ob = (oldDoc && oldDoc.blocks) || [];
+  const nb = (newDoc && newDoc.blocks) || [];
+  const max = Math.max(ob.length, nb.length);
+  for (let i = 0; i < max; i++) {
+    const a = ob[i], b = nb[i];
+    if (!a) { out.push({ kind: 'added', index: i, text: blockText(b) }); continue; }
+    if (!b) { out.push({ kind: 'removed', index: i, text: blockText(a) }); continue; }
+    const ta = blockText(a), tb = blockText(b);
+    if (ta === tb && a.type === b.type) continue;
+    if (a.type !== b.type) { out.push({ kind: 'replaced', index: i, old: ta, new: tb, oldType: a.type, newType: b.type }); continue; }
+    out.push({ kind: 'changed', index: i, diff: diffText(ta, tb) });
+  }
+  return out;
+}
 
 /* ---------------------------------------------------------------- workflow */
 // The six states the brief asks for. A document is not "done" because the text
@@ -2014,7 +2193,7 @@ function buildSetZip(docs, settings) {
 function boot() {
   if (typeof document === 'undefined') return;
   const app = document.getElementById('app');
-  const VERSION = '0.2.0';
+  const VERSION = '0.9.0';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -2031,6 +2210,7 @@ function boot() {
       else if (parts[0] === 'library') { setNav('library'); await renderLibrary(app); }
       else if (parts[0] === 'set') { setNav('set'); await renderSet(app); }
       else if (parts[0] === 'coverage') { setNav('coverage'); await renderCoverage(app); }
+      else if (parts[0] === 'diff' && parts[1]) { setNav(''); await renderDiff(app, parts[1]); }
       else if (parts[0] === 'doc' && parts[1]) { setNav(''); await renderDoc(app, parts[1]); }
       else if (parts[0] === 'preview' && parts[1]) { setNav(''); await renderPreviewView(app, parts[1]); }
       else { setNav('home'); await renderHome(app); }
@@ -2071,7 +2251,7 @@ function boot() {
     exportAll, importAll, storageMode,
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
-    canPublish, APPROVER_ROLES, setActor,
+    canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     buildPrintAllHTML, boot
   };
 });

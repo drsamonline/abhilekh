@@ -377,6 +377,52 @@ async function main() {
   eq("print-css.js matches app.css exactly", cssText, cssFile);
   ok("print-css.js has the page rules", cssText.indexOf(".page") > 0 && cssText.indexOf("@media print") > 0);
 
+  section("build stamp");
+  var pagesJson = JSON.parse(read("PAGES.json"));
+  var appSrc = read("docs/play/abhilekh.js");
+  var pageHtml = read("docs/play/index.html");
+  var stampMatch = appSrc.match(/const VERSION = '([^']+)'/);
+  ok("the app carries a version stamp", !!stampMatch, "not found");
+  eq("the stamp matches PAGES.json", stampMatch ? stampMatch[1] : "", pagesJson.version);
+  ok("the page shows the same version", pageHtml.indexOf("v" + pagesJson.version) > 0);
+  var changelog = read("CHANGELOG.md");
+  ok("the changelog has an entry for this version", changelog.indexOf("## " + pagesJson.version) > 0);
+
+  section("version diff");
+  var dA = A.diffText("The hospital admits patients.", "The hospital admits adult patients.");
+  ok("an insertion is reported as a change", !dA.same);
+  eq("the unchanged prefix is kept", dA.prefix, "The hospital admits ");
+  eq("the inserted words are shown", dA.newMid, "adult ");
+  ok("nothing is reported removed", dA.oldMid === "");
+  ok("identical text is reported as same", A.diffText("x", "x").same);
+  var dR = A.diffText("Record the dose and the batch.", "Record the dose.");
+  eq("a deletion keeps the common prefix", dR.prefix, "Record the dose");
+  ok("the deleted tail is shown", /batch/.test(dR.oldMid));
+  ok("nothing is reported inserted", dR.newMid === "");
+
+  var oldDoc = JSON.parse(JSON.stringify(clean));
+  var newDoc = JSON.parse(JSON.stringify(clean));
+  newDoc.meta.version = "1.1";
+  newDoc.blocks[1].text = newDoc.blocks[1].text + " Extra sentence.";
+  var rows = A.diffDocs(oldDoc, newDoc);
+  ok("a changed metadata field is reported", rows.some(r => r.kind === "meta" && r.label === "Version"));
+  ok("a changed block is reported", rows.some(r => r.kind === "changed"));
+  eq("identical documents produce no rows", A.diffDocs(oldDoc, oldDoc).length, 0);
+
+  var shortDoc = JSON.parse(JSON.stringify(clean));
+  shortDoc.blocks = shortDoc.blocks.slice(0, 2);
+  ok("a block only in the older version is reported removed", A.diffDocs(clean, shortDoc).some(r => r.kind === "removed"));
+  ok("a block only in the newer version is reported added", A.diffDocs(shortDoc, clean).some(r => r.kind === "added"));
+
+  section("backup reminder");
+  ok("nothing to back up means no nag", !A.backupDue({}, 0).due);
+  var never = A.backupDue({}, 3);
+  ok("never backed up with documents is due", never.due);
+  eq("the reason says so", never.reason, "never backed up");
+  ok("a backup from yesterday is not due", !A.backupDue({ backupAt: Date.now() - 86400000 }, 3).due);
+  ok("a backup from ten days ago is due", A.backupDue({ backupAt: Date.now() - 10 * 86400000 }, 3).due);
+  eq("the reason counts the days", A.backupDue({ backupAt: Date.now() - 10 * 86400000 }, 3).days, 10);
+
   /* ---------------------------------------------------------------- calendar */
   section("reminders");
   var ics = A.buildICS([clean], settings({ licences: [{ type: "Fire NOC", number: "F/1", authority: "Fire Brigade", expiry: "2027-02-01", owner: "QM" }] }));

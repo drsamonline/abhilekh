@@ -65,6 +65,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D53 | Export | Stylesheet shipped as text, with a drift test, because `file://` blocks `cssRules` | drift assertion |
 | D54 | Access | Approver gate: publishing needs a named Superintendent or Principal | 6 assertions + browser run |
 | D55 | Access | Audit actor recorded from "acting as" | code |
+| D56 | Workflow | Compare screen: block-level diff against any earlier version | browser run |
+| D57 | Storage | Backup reminder on the home screen after seven days, or never | 6 assertions |
+| D58 | Quality | Build stamp guarded against drift by a test | 4 assertions |
 
 ---
 
@@ -171,7 +174,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 |---|---|---|---|---|
 | ~~E47~~ | ~~Full state machine~~ — **done in 0.8.0** | — | — | — |
 | ~~E48~~ | ~~Role-gated transitions~~ — **done in 0.9.0** for publishing; other transitions are open to any local user | — | — | — |
-| E49 | Version diff before approval, block by block | the brief asks for it | M | P1 |
+| ~~E49~~ | ~~Version diff before approval, block by block~~ — **done in 0.9.0** | — | — | — |
 | E50 | Supersession on publish — **done**; the 30-day grace window is not | the brief asks for both | S | P1 |
 | E51 | Unlock request that writes an audit entry | documents will need edits | S | P2 |
 | E52 | Bulk state change for a set | annual review of 90 documents | S | P2 |
@@ -211,7 +214,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
 | E68 | Passphrase encryption at rest (AES-GCM, Web Crypto) | the brief asks for it; honest version is local-only | M | P1 |
-| E69 | Auto-backup reminder after N edits | the only copy is in one browser | S | P0 |
+| ~~E69~~ | ~~Auto-backup reminder~~ — **done in 0.9.0**, seven days or never | — | — | — |
 | E70 | Quota detection with a clear message before a save fails | silent loss | S | P1 |
 | E71 | Full-text index across documents (client-side) | 90 documents is past scrolling | M | P1 |
 | E72 | Attachment store (scanned licences, certificates) | the licence register points at paper | M | P2 |
@@ -273,9 +276,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 55 |
-| Left | 17 |
-| Enhancements | 103 — 8 shipped, 3 partial, 92 open |
+| Done | 58 |
+| Left | 16 |
+| Enhancements | 103 — 10 shipped, 3 partial, 90 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

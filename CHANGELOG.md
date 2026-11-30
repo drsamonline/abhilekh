@@ -2,6 +2,18 @@
 
 ## 0.9.0 — 2026-11-30
 
+(second build of the day)
+
+- **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
+- **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
+- **Build stamp guarded** — a test now asserts the version in the app, the page, `PAGES.json` and the changelog all agree. The stamp had been stuck at 0.2.0 since v0.2 and nobody noticed.
+
+### Fixed
+
+- The build stamp had been stale for seven releases. Caught while reading a screenshot of the compare screen, not by the suite — the suite now checks it.
+
+## 0.9.0 — 2026-11-30
+
 The set prints in one job, and publishing needs an approver.
 
 - **`print-all.html` in the archive** — every selected document, already paginated, with running headers, footers and page numbers. Open it, click Print, save the PDF. One job instead of ninety.
