@@ -31,12 +31,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Compare | block-level diff against any earlier version |
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
+| Encryption | optional passphrase, AES-256-GCM at rest |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 219 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 204 templates, 215 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 228 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 204 templates, 215 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -74,6 +75,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 ## Honest limits
 
 - Role-based access is enforced by the interface, not the machine.
+- A passphrase encrypts the data at rest, but an unlocked tab is readable; it protects a stolen disk, not a shared screen.
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
 - One machine is the source of truth; move data with the backup file.

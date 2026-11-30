@@ -72,6 +72,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D60 | Print | Controlled-copy watermark, automatic until the document is published | browser run |
 | D61 | Storage | Document-number clash detection on import, with renumbering | 10 assertions |
 | D62 | Content | 10 more Homoeopathy templates, 48 total | pack lint |
+| D63 | Security | Optional passphrase: AES-256-GCM at rest, PBKDF2 200k, key never leaves the browser | 9 assertions |
+| D64 | Security | Lock screen on start, clear refusal on a wrong passphrase | browser run |
+| D65 | Security | Encrypted records keep their key path outside the envelope | browser run |
 
 ---
 
@@ -86,7 +89,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
-| L18 | Encryption at rest with a passphrase | Web Crypto planned, not built | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
 | L22 | Admin template editor | packs are edited as JSON in the repo | L | — |
 | L23 | Full-text search across documents | not started | M | — |
@@ -214,7 +216,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E68 | Passphrase encryption at rest (AES-GCM, Web Crypto) | the brief asks for it; honest version is local-only | M | P1 |
+| ~~E68~~ | ~~Passphrase encryption at rest~~ — **done in 0.9.0d** | — | — | — |
 | ~~E69~~ | ~~Auto-backup reminder~~ — **done in 0.9.0**, seven days or never | — | — | — |
 | E70 | Quota detection with a clear message before a save fails | silent loss | S | P1 |
 | E71 | Full-text index across documents (client-side) | 90 documents is past scrolling | M | P1 |
@@ -277,9 +279,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 62 |
-| Left | 14 |
-| Enhancements | 103 — 13 shipped, 4 partial, 86 open |
+| Done | 65 |
+| Left | 13 |
+| Enhancements | 103 — 14 shipped, 4 partial, 85 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

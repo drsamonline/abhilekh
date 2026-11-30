@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-219 passed, 0 failed
+228 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+204 templates, 215 A4 pages inspected
+  206 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -124,6 +133,22 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Passphrase, verified end to end in a browser
+
+| Step | Result |
+|---|---|
+| Set a passphrase on a library with one document | 1 document encrypted |
+| Raw IndexedDB record | `["id", "__enc"]` — no plaintext anywhere in the record |
+| Reload | lock screen, app not reachable |
+| Wrong passphrase | refused: "That passphrase does not open this data." |
+| Correct passphrase | app starts in place, 1 document readable, hospital name restored |
+| Console errors | 0 |
+
+Two defects found here, both by running it rather than reasoning about it:
+
+1. The encrypted record lost its `id`, so IndexedDB's key path had nothing to key on and every write failed. Fixed by keeping `id` outside the envelope.
+2. Unlocking called `location.reload()`, which wiped the in-memory key and locked the app again. Fixed by starting the app in place.
 
 ## Letterhead and watermark, verified in a browser
 

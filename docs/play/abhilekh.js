@@ -148,6 +148,49 @@ function insertTokenAtCursor(el, token) {
 }
 
 
+/* ---------------------------------------------------------------- encryption */
+// A passphrase, if the hospital sets one, encrypts every record before it reaches
+// IndexedDB. The key is derived in the browser and never leaves it; losing the
+// passphrase loses the data, which is the point of it.
+const PBKDF2_ITER = 200000;
+
+function b64FromBytes(bytes) {
+  let bin = '';
+  const arr = new Uint8Array(bytes);
+  for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+  return (typeof btoa !== 'undefined' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64'));
+}
+
+function bytesFromB64(b64) {
+  const bin = (typeof atob !== 'undefined' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary'));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function deriveKey(passphrase, saltB64, iterations) {
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey('raw', enc.encode(String(passphrase)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: bytesFromB64(saltB64), iterations: iterations || PBKDF2_ITER, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptJSON(key, obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { e: 1, iv: b64FromBytes(iv), ct: b64FromBytes(ct) };
+}
+
+async function decryptJSON(key, env) {
+  if (!env || env.e !== 1) throw new Error('Not an encrypted record.');
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytesFromB64(env.iv) }, key, bytesFromB64(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function newSalt() { return b64FromBytes(crypto.getRandomValues(new Uint8Array(16))); }
+
 /* ---------------------------------------------------------------- storage */
 const DB_NAME = 'abhilekh';
 const DB_VER = 1;
@@ -156,6 +199,20 @@ const DB_VER = 1;
 // app keeps working in memory and says so. It never reports a failed save as saved.
 let MEM = null;
 let STORAGE_MODE = 'indexeddb';
+let SKEY = null;          // the session key, in memory only
+let ENC_META = null;      // {salt, iter} when a passphrase is set
+
+function isLocked() { return !!ENC_META && !SKEY; }
+
+async function wrap(obj) {
+  if (!SKEY) return obj;
+  return { __enc: await encryptJSON(SKEY, obj) };
+}
+async function unwrap(rec) {
+  if (!rec || !rec.__enc) return rec;
+  if (!SKEY) throw new Error('This record is encrypted. Unlock with the passphrase first.');
+  return decryptJSON(SKEY, rec.__enc);
+}
 function mem() { if (!MEM) MEM = { settings: null, docs: [], audit: [] }; return MEM; }
 function storageMode() { return STORAGE_MODE; }
 
@@ -217,7 +274,7 @@ async function getSettings() {
   if (MEM) return normaliseSettings(MEM.settings);
   try {
     const s = await tx('kv', 'readonly');
-    return normaliseSettings(await req(s.get('settings')));
+    return normaliseSettings(await unwrap(await req(s.get('settings'))));
   } catch (e) { mem().settings = mem().settings || null; return normaliseSettings(mem().settings); }
 }
 
@@ -226,7 +283,7 @@ async function saveSettings(settings) {
   if (MEM) { mem().settings = clean; return settings; }
   try {
     const s = await tx('kv', 'readwrite');
-    await req(s.put(clean, 'settings'));
+    await req(s.put(await wrap(clean), 'settings'));
     return settings;
   } catch (e) { STORAGE_MODE = 'memory'; mem().settings = clean; throw new Error('Storage is unavailable — this change is kept in memory only and will be lost when the tab closes.'); }
 }
@@ -236,7 +293,9 @@ async function listDocs() {
   try {
     const s = await tx('docs', 'readonly');
     const all = (await req(s.getAll())) || [];
-    return all.filter(isDoc).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const out = [];
+    for (const r of all) { const d = await unwrap(r); if (isDoc(d)) out.push(d); }
+    return out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   } catch (e) { return mem().docs.slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); }
 }
 
@@ -250,7 +309,7 @@ async function getDoc(id) {
   if (MEM) return mem().docs.find(d => d.id === id) || null;
   try {
     const s = await tx('docs', 'readonly');
-    const d = await req(s.get(id));
+    const d = await unwrap(await req(s.get(id)));
     return isDoc(d) ? d : null;
   } catch (e) { return mem().docs.find(d => d.id === id) || null; }
 }
@@ -261,9 +320,17 @@ async function putDoc(doc) {
   if (MEM) { const i = mem().docs.findIndex(d => d.id === doc.id); if (i >= 0) mem().docs[i] = clean; else mem().docs.push(clean); return doc; }
   try {
     const s = await tx('docs', 'readwrite');
-    await req(s.put(clean));
+    // the store's key path is `id`, so an encrypted record keeps it outside the envelope
+    const rec = SKEY ? { id: clean.id, __enc: await encryptJSON(SKEY, clean) } : clean;
+    await req(s.put(rec));
     return doc;
-  } catch (e) { STORAGE_MODE = 'memory'; const i = mem().docs.findIndex(d => d.id === doc.id); if (i >= 0) mem().docs[i] = clean; else mem().docs.push(clean); throw new Error('Storage is unavailable — this document is kept in memory only.'); }
+  } catch (e) {
+    if (e && (e.name === 'DataError' || e.name === 'DataCloneError' || e.name === 'ConstraintError')) throw e;
+    STORAGE_MODE = 'memory';
+    const i = mem().docs.findIndex(d => d.id === doc.id);
+    if (i >= 0) mem().docs[i] = clean; else mem().docs.push(clean);
+    throw new Error('Storage is unavailable — this document is kept in memory only.');
+  }
 }
 
 async function delDoc(id) {
@@ -317,6 +384,65 @@ async function verifyChain(entries) {
     prev = e.hash;
   }
   return { ok: true, count: all.length };
+}
+
+/* ---------------------------------------------------------------- passphrase */
+async function encMeta() {
+  if (ENC_META) return ENC_META;
+  try { const s = await tx('kv', 'readonly'); ENC_META = (await req(s.get('enc'))) || null; }
+  catch (e) { ENC_META = null; }
+  return ENC_META;
+}
+
+async function unlockWith(passphrase) {
+  const meta = await encMeta();
+  if (!meta) return false;
+  const key = await deriveKey(passphrase, meta.salt, meta.iter);
+  let probe;
+  try {
+    probe = await decryptJSON(key, meta.check);
+  } catch (e) {
+    // AES-GCM fails closed on the wrong key, and the browser's own message is empty
+    throw new Error('That passphrase does not open this data.');
+  }
+  if (!probe || probe.ok !== true) throw new Error('That passphrase does not open this data.');
+  SKEY = key;
+  return true;
+}
+
+async function setPassphrase(passphrase) {
+  if (isLocked()) throw new Error('Unlock the existing passphrase first.');
+  const salt = newSalt();
+  const key = await deriveKey(passphrase, salt, PBKDF2_ITER);
+  const oldKey = SKEY;
+
+  // everything already stored, read while it is still readable
+  const settings = await getSettings();
+  const docs = await listDocs();
+
+  SKEY = key;
+  const meta = { salt, iter: PBKDF2_ITER, check: await encryptJSON(key, { ok: true }) };
+  try {
+    const s = await tx('kv', 'readwrite');
+    await req(s.put(meta, 'enc'));
+  } catch (e) { ENC_META = meta; }
+  ENC_META = meta;
+
+  await saveSettings(settings);
+  for (const d of docs) await putDoc(d);
+  return { docs: docs.length };
+}
+
+async function clearPassphrase() {
+  if (isLocked()) throw new Error('Unlock first.');
+  const settings = await getSettings();
+  const docs = await listDocs();
+  SKEY = null;
+  ENC_META = null;
+  try { const s = await tx('kv', 'readwrite'); await req(s.delete('enc')); } catch (e) {}
+  await saveSettings(settings);
+  for (const d of docs) await putDoc(d);
+  return { docs: docs.length };
 }
 
 /* ---------------------------------------------------------------- backup */
@@ -1301,6 +1427,44 @@ const SECTION_DRAW = {
           return inp;
         })())));
 
+    card.appendChild(h('h2', { style: 'margin-top:22px' }, 'Passphrase'));
+    card.appendChild(h('p', { class: 'small' }, 'Optional. With a passphrase set, every record is encrypted with AES-256-GCM before it is written, and the key is derived from the passphrase in this browser. There is no recovery: lose the passphrase and the data is unreadable.'));
+    const encState = h('div', { class: 'small', style: 'margin-bottom:10px' }, '');
+    const paintEnc = async () => {
+      const meta = await encMeta();
+      encState.textContent = meta ? 'Encryption is on for this installation.' : 'Encryption is off.';
+      encState.style.color = meta ? 'var(--ok)' : 'var(--muted)';
+    };
+    paintEnc();
+    card.appendChild(encState);
+    card.appendChild(h('div', { class: 'row' },
+      h('button', {
+        class: 'btn',
+        onclick: async () => {
+          const p1 = prompt('Choose a passphrase. It cannot be recovered — write it down somewhere safe.');
+          if (!p1) return;
+          if (p1.length < 8) { alert('Use at least 8 characters.'); return; }
+          const p2 = prompt('Repeat the passphrase.');
+          if (p1 !== p2) { alert('The two do not match.'); return; }
+          try {
+            const r = await setPassphrase(p1);
+            toast('Encrypted ' + r.docs + ' document(s)');
+            paintEnc();
+          } catch (e) { alert(e.message); }
+        }
+      }, 'Set or change passphrase'),
+      h('button', {
+        class: 'btn danger',
+        onclick: async () => {
+          if (!confirm('Remove the passphrase and store everything unencrypted? Export a backup first if you are unsure.')) return;
+          try {
+            const r = await clearPassphrase();
+            toast('Decrypted ' + r.docs + ' document(s)');
+            paintEnc();
+          } catch (e) { alert(e.message); }
+        }
+      }, 'Remove passphrase')));
+
     const auditBox = h('div');
     auditBox.appendChild(h('h3', {}, 'Audit trail'));
     auditBox.appendChild(h('p', { class: 'small' }, 'Every action is written into a hash chain. If any entry is altered, the chain breaks and this check fails.'));
@@ -2283,9 +2447,39 @@ function buildSetZip(docs, settings) {
 }
 
 /* ---------------------------------------------------------------- boot */
-function boot() {
+function renderLock(app) {
+  app.innerHTML = '';
+  const card = h('div', { class: 'card', style: 'max-width:460px;margin:60px auto' });
+  card.appendChild(h('h2', {}, 'Locked'));
+  card.appendChild(h('p', { class: 'small' }, 'This installation is encrypted. Enter the passphrase to open it.'));
+  const inp = h('input', { type: 'password', placeholder: 'Passphrase', autocomplete: 'current-password' });
+  const err = h('div', { class: 'small', style: 'color:var(--warn);min-height:20px;margin-top:6px' }, '');
+  const go = async () => {
+    err.textContent = '';
+    try {
+      await unlockWith(inp.value);
+      await startApp(document.getElementById('app'));
+    } catch (e) { err.textContent = e.message || 'Could not unlock.'; }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  card.appendChild(inp);
+  card.appendChild(err);
+  card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:8px', onclick: go }, 'Unlock'));
+  card.appendChild(h('p', { class: 'small', style: 'margin-top:14px' }, 'There is no recovery. If the passphrase is lost, the data cannot be read — that is what encryption means. Keep a backup of the passphrase somewhere safe.'));
+  app.appendChild(card);
+}
+
+async function boot() {
   if (typeof document === 'undefined') return;
   const app = document.getElementById('app');
+  const meta = await encMeta();
+  if (meta && !SKEY) { renderLock(app); return; }
+  await startApp(app);
+}
+
+async function startApp(app) {
+  if (app.__started) return;
+  app.__started = true;
   const VERSION = '0.9.0';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
@@ -2345,7 +2539,8 @@ function boot() {
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
-    findIdCollisions, renumber,
+    findIdCollisions, renumber, deriveKey, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
+    isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot
   };
 });

@@ -388,6 +388,31 @@ async function main() {
   var changelog = read("CHANGELOG.md");
   ok("the changelog has an entry for this version", changelog.indexOf("## " + pagesJson.version) > 0);
 
+  section("encryption");
+  var salt = A.b64FromBytes(new Uint8Array([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]));
+  eq("base64 survives a round trip", A.b64FromBytes(A.bytesFromB64(salt)), salt);
+  var key = await A.deriveKey("correct horse battery", salt, 1000);
+  var env = await A.encryptJSON(key, { hello: "world", n: 42 });
+  ok("the envelope is marked encrypted", env.e === 1);
+  ok("the ciphertext is not the plaintext", JSON.stringify(env).indexOf("world") === -1);
+  var back = await A.decryptJSON(key, env);
+  eq("the round trip returns the object", back.hello, "world");
+  eq("numbers survive", back.n, 42);
+
+  var wrong = await A.deriveKey("wrong passphrase", salt, 1000);
+  var wrongThrew = "";
+  try { await A.decryptJSON(wrong, env); } catch (e) { wrongThrew = e.name || e.message; }
+  ok("a wrong passphrase fails to decrypt", wrongThrew.length > 0, "no error thrown");
+
+  var env2 = await A.encryptJSON(key, { hello: "world", n: 42 });
+  ok("each encryption uses a fresh iv", env2.iv !== env.iv);
+  var tampered = { e: 1, iv: env.iv, ct: env.ct.slice(0, -4) + "AAAA" };
+  var tamperThrew = "";
+  try { await A.decryptJSON(key, tampered); } catch (e) { tamperThrew = e.name || e.message; }
+  ok("tampered ciphertext is refused", tamperThrew.length > 0, "no error thrown");
+
+  ok("nothing is locked before a passphrase is set", !A.isLocked());
+
   section("document id clashes");
   var existingDocs = [
     { id: "a", meta: { document_id: "MHMCH-QM-001" } },
