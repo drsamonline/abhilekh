@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(ninth build of the day)
+(tenth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -21,6 +21,7 @@
 - **Full-text search** — across titles, document IDs, people, paragraphs, list items and table cells, from the home screen. It reports how many documents it looked at, so an empty result is not mistaken for an empty library.
 - **Compile a register** — pick a document type and the app gathers the filled rows of one table from every document of that type into a new register, with the source document ID on each row. It picks the table people actually filled, not the widest one.
 - **Compile actions** — the action-taken report the brief asks for, read out of the action tables already sitting in committee minutes. Columns are recognised by their headers, so it works for minutes written before this feature existed.
+- **10 more Homoeopathy templates** — patient feedback survey, complaint reply letter, referral-in register, lecture schedule, student attendance, internal assessment, faculty leave, infection surveillance, drug recall, photography consent. 66 in that pack.
 
 ### Fixed
 

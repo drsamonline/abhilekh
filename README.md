@@ -41,7 +41,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 287 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 212 templates, 223 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 287 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 222 templates, 233 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

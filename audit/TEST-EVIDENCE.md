@@ -14,6 +14,15 @@ $ node tests/self-tests.js
 
 ```
 $ node tests/layout-tests.js
+222 templates, 234 A4 pages inspected
+  224 passed, 0 failed
+  every page holds its content and its chrome
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
 212 templates, 223 A4 pages inspected
   214 passed, 0 failed
   every page holds its content and its chrome

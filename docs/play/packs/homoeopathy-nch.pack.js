@@ -6142,6 +6142,887 @@
      "text": "Evidence: log for the year, attendance signed, hours meet the curriculum requirement."
     }
    ]
+  },
+  {
+   "id": "feedback",
+   "code": "QS-FDB",
+   "title": "Patient Feedback Survey",
+   "category": "Form",
+   "chapter": "Quality",
+   "summary": "What patients are asked, in a form they can actually finish.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. About your visit"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "OPD / IPD number (optional)",
+       ""
+      ],
+      [
+       "Department",
+       ""
+      ],
+      [
+       "Date",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Rate each"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Question",
+      "Very good",
+      "Good",
+      "Fair",
+      "Poor"
+     ],
+     "rows": [
+      [
+       "Waiting time at registration",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Time before you were seen",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "How clearly the doctor explained",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Privacy during examination",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Behaviour of nursing staff",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Cleanliness of the ward or room",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Pharmacy: availability of medicine",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Billing: clarity of the bill",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. In your words"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Question",
+      "Answer"
+     ],
+     "rows": [
+      [
+       "What went well?",
+       ""
+      ],
+      [
+       "What should we improve?",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "4. Would you recommend us?"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Yes",
+      "No",
+      "Not sure"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: surveys collected at the stated frequency, results summarised monthly and reported to the quality committee."
+    }
+   ]
+  },
+  {
+   "id": "complaint-letter",
+   "code": "QS-LTR",
+   "title": "Complaint Acknowledgement and Reply Letter",
+   "category": "Letter",
+   "chapter": "Quality",
+   "summary": "The written reply a complaint is owed, on hospital letterhead.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Reference"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Complaint register number",
+       ""
+      ],
+      [
+       "Date received",
+       ""
+      ],
+      [
+       "Date of reply",
+       ""
+      ],
+      [
+       "Addressed to",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Body"
+    },
+    {
+     "type": "p",
+     "text": "Dear Sir or Madam,\n\nThank you for writing to us on {issue_date_placeholder}. We have looked into the matter you raised about the care received in our {department} department.\n\n[State what was found, without naming staff or breaching anyone's confidentiality.]\n\n[State what has been done, and what will change.]\n\nIf you would like to discuss this further, please contact the grievance officer at the number below.\n\nYours sincerely,\n{grievance_officer_name}\nGrievance Officer, {hospital_name}",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. Contact"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Grievance officer",
+       ""
+      ],
+      [
+       "Phone",
+       ""
+      ],
+      [
+       "Email",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: every complaint in the register has a dated written reply on file."
+    }
+   ]
+  },
+  {
+   "id": "referral-in",
+   "code": "CLN-REFI",
+   "title": "Referral-in Register",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "Patients sent to the hospital by another facility, and what happened to them.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date received",
+      "Patient",
+      "Referred by",
+      "Reason",
+      "Seen by",
+      "Outcome",
+      "Date of reply to referrer"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Reply to the referrer"
+    },
+    {
+     "type": "p",
+     "text": "Where the referring practitioner asked for an opinion, a written reply is sent and a copy kept with the record.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register current, replies sent where requested, outcomes recorded."
+    }
+   ]
+  },
+  {
+   "id": "lecture-schedule",
+   "code": "NCH-LEC",
+   "title": "Lecture and Teaching Schedule",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "The timetable the council asks to see, by department and by faculty.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Schedule"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Day",
+      "Time",
+      "Department",
+      "Subject",
+      "Faculty",
+      "Year / batch",
+      "Room"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Verification"
+    },
+    {
+     "type": "p",
+     "text": "The schedule is displayed on the notice board and reconciled each month against the teaching log actually signed by faculty.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: schedule published, teaching log signed for the same sessions, hours meet the curriculum requirement."
+    }
+   ]
+  },
+  {
+   "id": "student-attendance",
+   "code": "NCH-ATT",
+   "title": "Student Attendance Register",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "Attendance per subject, with the shortfall list.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Roll number",
+      "Name",
+      "Batch",
+      "Subject",
+      "Classes held",
+      "Attended",
+      "Percentage",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Shortfall"
+    },
+    {
+     "type": "p",
+     "text": "Students below the required attendance are listed, informed in writing, and their remediation recorded.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register current, shortfall list issued, remediation recorded, percentages reconciled to the timetable."
+    }
+   ]
+  },
+  {
+   "id": "internal-assessment",
+   "code": "NCH-IA",
+   "title": "Internal Assessment Record",
+   "category": "Form",
+   "chapter": "Teaching",
+   "summary": "Marks, the paper they came from, and how the marks were moderated.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Assessment"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Subject",
+       ""
+      ],
+      [
+       "Batch",
+       ""
+      ],
+      [
+       "Assessment type",
+       ""
+      ],
+      [
+       "Date",
+       ""
+      ],
+      [
+       "Faculty",
+       ""
+      ],
+      [
+       "Maximum marks",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Marks"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Roll number",
+      "Name",
+      "Marks obtained",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Moderation"
+    },
+    {
+     "type": "p",
+     "text": "Marks are moderated against the paper's difficulty, and the reason for any change is recorded and signed.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: marksheets signed by faculty and head of department, moderation recorded, marks carried into the university submission."
+    }
+   ]
+  },
+  {
+   "id": "faculty-leave",
+   "code": "HR-LVE",
+   "title": "Faculty Attendance and Leave Record",
+   "category": "HR File",
+   "chapter": "HR",
+   "summary": "Present, absent, on leave — the record the council inspects.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Monthly register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Name",
+      "Designation",
+      "Working days",
+      "Present",
+      "Leave (type)",
+      "Absent without leave",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Approval"
+    },
+    {
+     "type": "p",
+     "text": "Leave is approved in writing before it is taken, except in an emergency, and the approval is filed with this register.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register complete for the year, leave approvals on file, no unauthorised absence unrecorded."
+    }
+   ]
+  },
+  {
+   "id": "ic-surveillance",
+   "code": "IPC-SUR",
+   "title": "Infection Surveillance Sheet",
+   "category": "Register",
+   "chapter": "Infection Control",
+   "summary": "Monthly infection data by ward, with the action when a rate rises.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Data"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Ward",
+      "Admissions",
+      "Catheter days",
+      "Catheter infections",
+      "Surgical cases",
+      "Surgical site infections",
+      "Needle stick injuries"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Action"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Indicator",
+      "Rate",
+      "Change from last month",
+      "Action",
+      "Owner"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: data collected monthly, rates calculated against device days, action recorded where a rate rose."
+    }
+   ]
+  },
+  {
+   "id": "drug-recall",
+   "code": "PHR-RCL",
+   "title": "Drug Recall and Withdrawal Record",
+   "category": "Register",
+   "chapter": "Pharmacy",
+   "summary": "When a batch has to come back, who was told, and what was done with it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Recall"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Date initiated",
+       ""
+      ],
+      [
+       "Item and batch",
+       ""
+      ],
+      [
+       "Reason",
+       ""
+      ],
+      [
+       "Quantity in stock",
+       ""
+      ],
+      [
+       "Quantity issued",
+       ""
+      ],
+      [
+       "Initiated by",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Tracing"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Patient",
+      "Hospital no.",
+      "Issued on",
+      "Informed on",
+      "Outcome"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Disposal"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Quantity recovered",
+      "Method",
+      "Witnessed by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: recall completed within the stated time, every patient traced from the dispensing log, disposal witnessed."
+    }
+   ]
+  },
+  {
+   "id": "photo-consent",
+   "code": "CLN-PHO",
+   "title": "Consent for Photography and Publication",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "Clinical images are part of care and part of teaching; both need consent.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "OPD / IPD number",
+       ""
+      ],
+      [
+       "Guardian if a minor",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Purpose"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Purpose",
+      "Consented",
+      "Not consented"
+     ],
+     "rows": [
+      [
+       "Record in the case file",
+       "",
+       ""
+      ],
+      [
+       "Teaching within the institution",
+       "",
+       ""
+      ],
+      [
+       "Publication or conference",
+       "",
+       ""
+      ],
+      [
+       "Social media or website",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Terms"
+    },
+    {
+     "type": "p",
+     "text": "Images are stored with the medical record, are not shared beyond what is ticked above, and consent can be withdrawn in writing at any time.",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "4. Signature"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Name",
+      "Relation",
+      "Signature",
+      "Date",
+      "Witness"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: consent on file for every image kept, purpose recorded, withdrawal honoured and the image removed."
+    }
+   ]
   }
  ]
 };
