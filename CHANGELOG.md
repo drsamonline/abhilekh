@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.5 (build 2) — 2026-11-30
+
+- **First run.** An empty install now opens on a three-step walkthrough: the hospital, who signs, the standard. Each field saves as you type, every step is skippable, and the home screen shows where you stopped and offers to continue.
+- **Version stamp brought up to date** — it had been sitting at 0.9.1 while four releases went by, because the stamp test compared the app to `PAGES.json` and both had stopped moving. The test now also requires the changelog to carry the current version, which it did by accident.
+
 ## 0.9.5 — 2026-11-30
 
 - **Create the whole set.** Starting from nothing, a hospital needs ninety documents, not ninety clicks. The library and the coverage screen now offer one action that creates a draft for every template in the pack — all of them or only the Core ones — and skips any that already exist, so running it twice does not duplicate the library. 17 documents for the AYUSH Entry Level pack took 0.7 s; a second run created none and skipped 17.

@@ -32,6 +32,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Search | full text across documents, including table cells |
 | Registers | compile one from the filled rows of a document type |
 | Bulk create | the whole set for a pack in one action |
+| First run | three steps from empty install to first printed document |
 | Repertorisation | Boericke 1927 bundled (5,415 rubrics), `repertory-kit` scoring, search |
 | Action reports | gather actions out of committee minutes by header |
 | Admin | template editor with local overrides and reset |
@@ -45,7 +46,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 371 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 378 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
 
 ## Layout
 

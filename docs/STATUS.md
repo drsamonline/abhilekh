@@ -117,6 +117,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D105 | Language | Both Entry Level packs translated — **every pack now has a bilingual patient set** | coverage screen |
 | D106 | Print | The header names the document's own standard, not the hospital profile | PDF render |
 | D107 | Workflow | Create the whole set for a pack in one action, Core-only or all, idempotent | 8 assertions + browser run |
+| D108 | Onboarding | Three-step first run: the hospital, who signs, the standard | 8 assertions + browser run |
+| D109 | Onboarding | Home shows where setup stopped and offers to continue | browser run |
 
 ---
 
@@ -316,9 +318,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 107 |
+| Done | 109 |
 | Left | 7 |
-| Enhancements | 103 — 33 shipped, 5 partial, 65 open |
+| Enhancements | 103 — 34 shipped, 5 partial, 64 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

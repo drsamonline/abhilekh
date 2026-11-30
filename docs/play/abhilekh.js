@@ -1151,6 +1151,17 @@ async function renderHome(main) {
     h('div', {}, h('h1', {}, 'Abhilekh'), h('p', { class: 'small', style: 'margin:0' }, 'Accreditation documents, written once and reused.'))
   ]));
 
+  const prog = setupProgress(settings, docs);
+  if (!prog.complete) {
+    const next = ['', 'the hospital', 'who signs', 'the standard'][prog.step] || '';
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
+      h('h2', { style: 'margin-bottom:4px' }, prog.step === 1 ? 'Start here' : 'Next: ' + next),
+      h('p', { class: 'small', style: 'margin:0 0 10px' },
+        prog.step === 1 ? 'Three short steps and you can print your first document.'
+          : 'You are part-way through setup. Pick up where you left off.'),
+      h('a', { class: 'btn primary', href: '#/start' }, prog.step === 1 ? 'Set up Abhilekh' : 'Continue setup')));
+  }
+
   const bk = backupDue(settings, docs.length);
   if (bk.due) {
     main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
@@ -2201,6 +2212,99 @@ async function renderSet(main) {
   paint();
 }
 
+// ------------------------------------------------------------------ first run
+async function renderStart(main) {
+  const [s, docs, packs] = await Promise.all([getSettings(), listDocs(), loadPacks()]);
+  const prog = setupProgress(s, docs);
+  main.innerHTML = '';
+
+  main.appendChild(h('h1', {}, 'Set up Abhilekh'));
+  main.appendChild(h('p', { class: 'small' }, 'Three things and you can print a document. Each step saves as you go, and you can leave and come back.'));
+
+  const steps = h('div', { class: 'row', style: 'gap:8px;margin:14px 0 18px;flex-wrap:wrap' });
+  [['1', 'The hospital'], ['2', 'Who signs'], ['3', 'The standard']].forEach(([n, label], i) => {
+    const done = prog.step > i + 1;
+    const now = prog.step === i + 1;
+    steps.appendChild(h('span', {
+      class: 'pill ' + (done ? 'final' : (now ? 'warn' : ''))
+    }, n + '. ' + label + (done ? ' ✓' : '')));
+  });
+  main.appendChild(steps);
+
+  // ---- step 1: identity
+  const c1 = h('div', { class: 'card' });
+  c1.appendChild(h('h2', {}, '1. The hospital'));
+  const g1 = h('div', { class: 'grid' });
+  const f1 = (label, key, ph) => {
+    const inp = h('input', { type: 'text', placeholder: ph || '', value: (s.hospital && s.hospital[key]) || '' });
+    inp.addEventListener('input', async () => { s.hospital[key] = inp.value; await saveSettings(s); });
+    return h('label', { class: 'field', style: 'margin:0' }, h('span', {}, label), inp);
+  };
+  g1.appendChild(f1('Name, as it appears on a document', 'name', 'Motiwala Homoeopathic Medical College & Hospital'));
+  g1.appendChild(f1('Short name — goes into every document number', 'shortName', 'MHMCH'));
+  g1.appendChild(f1('Address', 'address', 'Malegaon, Nashik'));
+  g1.appendChild(f1('Phone', 'phone', '02554 …'));
+  g1.appendChild(f1('Registration number', 'regNo', 'MH/CE/2024/001'));
+  g1.appendChild(f1('Accreditation number', 'accNo', 'NCH-MES-2026-118'));
+  c1.appendChild(g1);
+  c1.appendChild(h('p', { class: 'small', style: 'margin-top:8px' }, 'The short name is the prefix of every document number. Choose it once; changing it later renumbers only new documents.'));
+  main.appendChild(c1);
+
+  // ---- step 2: signers
+  const c2 = h('div', { class: 'card' });
+  c2.appendChild(h('h2', {}, '2. Who signs'));
+  c2.appendChild(h('p', { class: 'small' }, 'Every document carries prepared by, reviewed by and approved by. Put the names in once here.'));
+  const quick = [['superintendent', 'Superintendent', 'Approved by'],
+                 ['deputy_superintendent', 'Deputy Superintendent', 'Reviewed by'],
+                 ['quality_manager', 'Quality Manager', 'Prepared by'],
+                 ['principal', 'Principal', 'Signs the college documents']];
+  const g2 = h('div', { class: 'grid' });
+  quick.forEach(([role, label, note]) => {
+    const person = (s.people || []).find(p => p.role === role) || {};
+    const nm = h('input', { type: 'text', placeholder: 'Dr …', value: person.name || '' });
+    const dg = h('input', { type: 'text', placeholder: label, value: person.designation || label });
+    const save = async () => {
+      if (!nm.value.trim()) return;
+      s.people = s.people || [];
+      let p = s.people.find(x => x.role === role);
+      if (!p) { p = { id: uid(), role }; s.people.push(p); }
+      p.name = nm.value.trim();
+      p.designation = dg.value.trim() || label;
+      await saveSettings(s);
+    };
+    nm.addEventListener('input', save);
+    dg.addEventListener('input', save);
+    g2.appendChild(h('label', { class: 'field', style: 'margin:0' },
+      h('span', {}, label + ' — ' + note), nm, dg));
+  });
+  c2.appendChild(g2);
+  main.appendChild(c2);
+
+  // ---- step 3: the standard
+  const c3 = h('div', { class: 'card' });
+  c3.appendChild(h('h2', {}, '3. The standard'));
+  c3.appendChild(h('p', { class: 'small' }, 'Pick the standard this hospital is assessed against. Abhilekh will create one draft document for each template, ready to work through.'));
+  const pick = h('select', { style: 'max-width:520px' });
+  packs.forEach(pk => pick.appendChild(h('option', { value: pk.id }, pk.name + ' — ' + pk.templates.length + ' documents')));
+  c3.appendChild(h('label', { class: 'field' }, h('span', {}, 'Standard'), pick));
+  const coreChk = h('input', { type: 'checkbox' });
+  c3.appendChild(h('label', { class: 'field', style: 'margin:0;display:flex;gap:8px;align-items:center' }, coreChk, 'Only the Core documents first'));
+  c3.appendChild(h('div', { class: 'row', style: 'margin-top:10px' },
+    h('button', { class: 'btn primary', onclick: async () => {
+      if (!prog.hasIdentity) { alert('Add the hospital name and short name first.'); return; }
+      const pk = packs.find(p => p.id === pick.value);
+      const r = await createPackDocuments(pk, s, { coreOnly: coreChk.checked });
+      toast('Created ' + r.made + ' document(s)');
+      location.hash = '#/';
+    } }, 'Create the documents'),
+    h('a', { class: 'btn', href: '#/library' }, 'Choose documents myself')));
+
+  main.appendChild(c3);
+
+  main.appendChild(h('div', { class: 'row', style: 'margin-top:6px' },
+    h('a', { class: 'btn', href: '#/' }, 'Skip for now')));
+}
+
 // ------------------------------------------------------------------ coverage
 async function renderCoverage(main) {
   const [packs, docs, s] = await Promise.all([loadPacks(), listDocs(), getSettings()]);
@@ -3207,6 +3311,23 @@ function compileActions(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- first run */
+// Three screens between an empty install and a printed document: who the hospital
+// is, who signs, and which standard to build. Everything is skippable, because a
+// person may only want to change one of them.
+function setupProgress(settings, docs) {
+  const h = settings.hospital || {};
+  const people = settings.people || [];
+  const hasIdentity = !!(h.name && h.shortName);
+  const hasSigners = people.filter(p => ['superintendent', 'deputy_superintendent', 'quality_manager', 'principal'].includes(p.role)).length >= 2;
+  const hasDocs = (docs || []).length > 0;
+  return {
+    hasIdentity, hasSigners, hasDocs,
+    step: !hasIdentity ? 1 : (!hasSigners ? 2 : (!hasDocs ? 3 : 4)),
+    complete: hasIdentity && hasSigners && hasDocs
+  };
+}
+
 /* ---------------------------------------------------------------- bulk create */
 // Starting from nothing, a hospital needs ninety documents, not ninety clicks. This
 // creates one document per template in a pack, skipping any that already exist, so
@@ -3719,7 +3840,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.1';
+  const VERSION = '0.9.5';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -3739,6 +3860,7 @@ async function startApp(app) {
       if (parts[0] === 'settings') { setNav('settings'); await renderSettings(app); }
       else if (parts[0] === 'library') { setNav('library'); await renderLibrary(app); }
       else if (parts[0] === 'set') { setNav('set'); await renderSet(app); }
+      else if (parts[0] === 'start') { setNav(''); await renderStart(app); }
       else if (parts[0] === 'coverage') { setNav('coverage'); await renderCoverage(app); }
       else if (parts[0] === 'diff' && parts[1]) { setNav(''); await renderDiff(app, parts[1]); }
       else if (parts[0] === 'doc' && parts[1]) { setNav(''); await renderDoc(app, parts[1]); }
@@ -3813,7 +3935,7 @@ async function startApp(app) {
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
-    findIdCollisions, renumber, duplicateDoc, createPackDocuments, graceLeft, GRACE_DAYS, deriveKey,
+    findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
     ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,

@@ -543,6 +543,25 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("first run");
+  var fresh = JSON.parse(JSON.stringify(A.DEFAULT_SETTINGS));
+  fresh.hospital = Object.assign({}, fresh.hospital, { name: "", shortName: "" });
+  fresh.people = [];
+  var p0 = A.setupProgress(fresh, []);
+  eq("an empty install starts at step 1", p0.step, 1);
+  ok("and is not complete", !p0.complete);
+
+  var p1 = JSON.parse(JSON.stringify(fresh));
+  p1.hospital.name = "X"; p1.hospital.shortName = "XH";
+  eq("a named hospital with no signers is at step 2", A.setupProgress(p1, []).step, 2);
+
+  var p2 = JSON.parse(JSON.stringify(p1));
+  p2.people = [{ id: "1", name: "A", role: "superintendent" }, { id: "2", name: "B", role: "quality_manager" }];
+  eq("two signers and no documents is at step 3", A.setupProgress(p2, []).step, 3);
+  eq("with documents it is complete", A.setupProgress(p2, [{ id: "d" }]).step, 4);
+  ok("complete needs all three", A.setupProgress(p2, [{ id: "d" }]).complete);
+  ok("one signer is not enough", !A.setupProgress(Object.assign({}, p2, { people: [{ id: "1", name: "A", role: "superintendent" }] }), [{ id: "d" }]).hasSigners);
+
   section("create the whole set");
   var bulkRes = await A.createPackDocuments(AENTRY, settings({}), {});
   eq("one document per template", bulkRes.made, AENTRY.templates.length);
