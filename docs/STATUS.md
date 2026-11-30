@@ -81,6 +81,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D69 | Language | Hindi content for the patient rights charter | PDF render |
 | D70 | Language | Hindi for the consent form and the LAMA record | 3 assertions |
 | D71 | Language | Screen-language switch for nav and document states | browser run |
+| D72 | Workflow | New version: duplicates a document into a draft with the version bumped and `supersedes` set | browser run |
+| D73 | Workflow | 30-day grace: a superseded document still prints until the window closes | 7 assertions |
+| D74 | Content | 8 more Homoeopathy templates, 56 total | pack lint |
 
 ---
 
@@ -88,7 +91,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L06 | Remaining ~42 Homoeopathy templates | 48 of ~90 built | L | — |
+| L06 | Remaining ~34 Homoeopathy templates | 56 of ~90 built | L | — |
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
@@ -175,7 +178,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E43 | Incident register that opens a CAPA in one click | closes the loop the audit looks for | M | P1 |
 | E44 | Licence register with `.ics` export — **done**; the on-screen countdown is not | email is impossible offline | S | P1 |
 | E45 | Register totals (how many incidents this quarter) | registers are read for counts | M | P2 |
-| E46 | Duplicate a document with a new serial | annual policies are near-copies | S | P2 |
+| ~~E46~~ | ~~Duplicate a document with a new serial~~ — **done in 0.9.0g** as New version | — | — | — |
 
 ### 3.6 Workflow
 
@@ -184,7 +187,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ~~E47~~ | ~~Full state machine~~ — **done in 0.8.0** | — | — | — |
 | ~~E48~~ | ~~Role-gated transitions~~ — **done in 0.9.0** for publishing; other transitions are open to any local user | — | — | — |
 | ~~E49~~ | ~~Version diff before approval, block by block~~ — **done in 0.9.0** | — | — | — |
-| E50 | Supersession on publish — **done**; the 30-day grace window is not | the brief asks for both | S | P1 |
+| ~~E50~~ | ~~Supersession on publish and the 30-day grace~~ — **done in 0.9.0g** | — | — | — |
 | E51 | Unlock request that writes an audit entry | documents will need edits | S | P2 |
 | E52 | Bulk state change for a set | annual review of 90 documents | S | P2 |
 
@@ -285,9 +288,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 71 |
-| Left | 12 |
-| Enhancements | 103 — 17 shipped, 5 partial, 81 open |
+| Done | 74 |
+| Left | 11 |
+| Enhancements | 103 — 19 shipped, 5 partial, 79 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

@@ -1825,7 +1825,16 @@ async function renderDoc(main, id) {
     h('div', { class: 'row' },
       h('a', { class: 'btn sm', href: '#/' }, 'Home'),
       h('a', { class: 'btn sm', href: `#/diff/${doc.id}` }, 'Compare'),
-      h('a', { class: 'btn sm', href: `#/preview/${doc.id}` }, 'Preview')),
+      h('a', { class: 'btn sm', href: `#/preview/${doc.id}` }, 'Preview'),
+      h('button', {
+        class: 'btn sm',
+        onclick: async () => {
+          if (!confirm('Create a new draft version of this document? The text is copied and the version number goes up.')) return;
+          const copy = await duplicateDoc(doc, s);
+          toast('New draft: ' + copy.meta.document_id + ' v' + copy.meta.version);
+          location.hash = '#/doc/' + copy.id;
+        }
+      }, 'New version')),
     stateRow));
   main.appendChild(head);
 
@@ -2055,6 +2064,13 @@ async function renderPreviewView(main, id) {
       } }, 'Print / Save PDF')));
   main.appendChild(head);
 
+  const left = graceLeft(doc);
+  if (left !== null && left > 0) {
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
+      h('strong', {}, 'Superseded — printable for ' + left + ' more day' + (left === 1 ? '' : 's') + '.'),
+      h('p', { class: 'small', style: 'margin:8px 0 0' }, 'A newer version has been published. Replace printed copies, then this one stops printing.')));
+  }
+
   if (!canExport(doc)) {
     main.appendChild(h('div', { class: 'card', style: 'border-color:#d9b3a3;background:#fdf1ea' },
       h('strong', {}, 'This document is ' + STATE_LABEL[docState(doc)].toLowerCase() + ' and cannot be exported.'),
@@ -2167,6 +2183,37 @@ let UI_LANG = 'en';
 function setUiLang(lang) { UI_LANG = lang === 'hi' ? 'hi' : 'en'; }
 function t(key) { return (UI[UI_LANG] && UI[UI_LANG][key]) || UI.en[key] || key; }
 
+/* ---------------------------------------------------------------- duplicate */
+// To revise an approved document you make a new version, not an edit. The new one
+// starts in draft, carries the old one's text, and records what it supersedes.
+async function duplicateDoc(doc, settings) {
+  const all = await listDocs();
+  const seq = all.filter(d => d.templateId === doc.templateId).length + 1;
+  const parts = String((doc.meta && doc.meta.version) || '1.0').split('.');
+  const major = Number(parts[0]) || 1;
+  const minor = Number(parts[1]) || 0;
+
+  const copy = JSON.parse(JSON.stringify(doc));
+  copy.id = uid();
+  copy.state = 'draft';
+  copy.createdAt = Date.now();
+  copy.updatedAt = Date.now();
+  copy.publishedAt = null;
+  copy.supersededAt = null;
+  copy.supersededBy = null;
+  copy.meta.version = major + '.' + (minor + 1);
+  copy.meta.document_id = makeDocId(settings, doc.code, seq);
+  copy.meta.supersedes = (doc.meta && doc.meta.document_id) || '';
+  copy.meta.issue_date = new Date().toISOString().slice(0, 10);
+  copy.meta.review_date = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
+  copy.meta.effective_date = copy.meta.issue_date;
+  copy.duplicatedFrom = doc.id;
+
+  await putDoc(copy);
+  await audit('duplicate', copy.id, 'from ' + doc.id + ' (' + copy.meta.document_id + ')');
+  return copy;
+}
+
 /* ---------------------------------------------------------------- workflow */
 // The six states the brief asks for. A document is not "done" because the text
 // is written; it is done when it has been reviewed, approved and published.
@@ -2202,8 +2249,23 @@ function docState(doc) {
   return st === 'final' ? 'published' : st;
 }
 
+const GRACE_DAYS = 30;
+
+// A superseded document stays downloadable for thirty days, so a ward with a
+// printed copy on the wall has time to replace it. Obsolete is immediate.
+function graceLeft(doc) {
+  if (docState(doc) !== 'superseded') return null;
+  const at = doc.supersededAt || doc.stateChangedAt || 0;
+  if (!at) return GRACE_DAYS;
+  const used = Math.floor((Date.now() - at) / 86400000);
+  return Math.max(0, GRACE_DAYS - used);
+}
+
 function canExport(doc) {
-  return !['superseded', 'obsolete'].includes(docState(doc));
+  const st = docState(doc);
+  if (st === 'obsolete') return false;
+  if (st === 'superseded') { const left = graceLeft(doc); return left !== null && left > 0; }
+  return true;
 }
 
 function canEdit(doc) {
@@ -2234,6 +2296,7 @@ async function setState(doc, to, settings) {
         other.state = 'superseded';
         other.supersededBy = doc.id;
         other.stateChangedAt = Date.now();
+        other.supersededAt = Date.now();
         await putDoc(other);
         await audit('state', other.id, 'published -> superseded by ' + doc.id);
       }
@@ -2640,7 +2703,7 @@ async function startApp(app) {
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
-    findIdCollisions, renumber, deriveKey, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
+    findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot
   };

@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-247 passed, 0 failed
+256 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+212 templates, 223 A4 pages inspected
+  214 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -151,6 +160,18 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## New version and grace, verified in a browser
+
+| Check | Result |
+|---|---|
+| Duplicate a published document | new ID `MHMCH-AAC-01-002`, version 1.1, state draft |
+| `supersedes` recorded | `MHMCH-AAC-01-001` |
+| Text copied | same block count |
+| Original afterwards | still published, untouched |
+| Grace window on a fresh supersession | 30 days, still printable |
+| Grace window after 31 days | closed, export refused |
+| Obsolete | no grace at all |
 
 ## Screen language, verified in a browser
 

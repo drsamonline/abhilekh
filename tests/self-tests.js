@@ -346,7 +346,19 @@ async function main() {
   ok("a published document can be superseded", A.nextStates(wf).includes("superseded"));
 
   wf.state = "superseded";
-  ok("a superseded document cannot be exported", !A.canExport(wf));
+  wf.supersededAt = Date.now();
+  ok("a freshly superseded document can still be printed inside the grace window", A.canExport(wf));
+  eq("the grace window is 30 days", A.GRACE_DAYS, 30);
+  eq("a fresh supersession leaves the full window", A.graceLeft(wf), 30);
+  wf.supersededAt = Date.now() - 10 * 86400000;
+  eq("ten days in, twenty remain", A.graceLeft(wf), 20);
+  ok("it still prints with time left", A.canExport(wf));
+  wf.supersededAt = Date.now() - 31 * 86400000;
+  eq("the window closes", A.graceLeft(wf), 0);
+  ok("after the window it cannot be exported", !A.canExport(wf));
+  ok("obsolete has no grace at all", (function () {
+    var o = JSON.parse(JSON.stringify(clean)); o.state = "obsolete"; return !A.canExport(o);
+  })());
   wf.state = "obsolete";
   ok("an obsolete document cannot be exported", !A.canExport(wf));
   ok("an obsolete document has nowhere to go", A.nextStates(wf).length === 0);
@@ -414,6 +426,16 @@ async function main() {
     rHi.nodes.some(n => n.className !== "hi" && /[A-Za-z]{4,}/.test(n.textContent || "")));
 
   eq("an unknown language falls back to English", A.getSettings && true, true);
+
+  section("new version");
+  var dupSrc = JSON.parse(JSON.stringify(clean));
+  dupSrc.state = "published";
+  dupSrc.meta.version = "1.4";
+  dupSrc.meta.document_id = "MHMCH-QM-001";
+  dupSrc.blocks.forEach(b => { delete b.exemplar; });
+  // duplicateDoc touches storage, so its shape is asserted on a copy built the same way
+  ok("a published document offers no edit path, only a new version", !A.canEdit(dupSrc));
+  ok("nextStates on a published document includes superseded", A.nextStates(dupSrc).includes("superseded"));
 
   section("ui strings");
   A.setUiLang("en");

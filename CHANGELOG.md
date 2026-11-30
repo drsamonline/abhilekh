@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(sixth build of the day)
+(seventh build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -15,6 +15,9 @@
 - **Hindi** — Noto Sans Devanagari bundled locally (141 KB, woff2, no CDN), a language setting (English / bilingual / Hindi only), per-block Hindi that prints beneath the English, and an export check that lists any block still untranslated. The patient rights charter is translated.
 - **Hindi for the consent form and the LAMA record** — the two documents a patient is asked to sign, so the two where the language matters most.
 - **Screen language switch** — navigation and document states in Hindi or English, kept separate from the document language.
+- **New version** — a published or approved document can be duplicated into a fresh draft: text copied, version bumped, `supersedes` recorded, the original left alone. The interface had been telling people to duplicate with no way to do it.
+- **30-day grace** — a superseded document still prints for thirty days, with a banner counting them down, then stops. Obsolete is immediate.
+- **8 more Homoeopathy templates** — shift handover, intake and output, fall and pressure-ulcer risk, ward cleaning, pharmacy stock, procedure consent, mortuary handover, clinical posting log. 56 in that pack.
 
 ### Fixed
 

@@ -5410,6 +5410,738 @@
      "text": "Evidence: monthly figures reconciled to the registers, signed by the medical superintendent, retained for the period the council asks for."
     }
    ]
+  },
+  {
+   "id": "handover",
+   "code": "NUR-HND",
+   "title": "Shift Handover Record",
+   "category": "Form",
+   "chapter": "Nursing",
+   "summary": "What passes from one shift to the next, and who signed for it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Shift"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Date",
+       ""
+      ],
+      [
+       "Shift",
+       ""
+      ],
+      [
+       "Ward",
+       ""
+      ],
+      [
+       "Outgoing nurse",
+       ""
+      ],
+      [
+       "Incoming nurse",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Patients of concern"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Bed",
+      "Patient",
+      "Issue",
+      "Action taken",
+      "Action needed"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Ward status"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Item",
+      "Count / status",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "Beds occupied",
+       "",
+       ""
+      ],
+      [
+       "Admissions this shift",
+       "",
+       ""
+      ],
+      [
+       "Discharges",
+       "",
+       ""
+      ],
+      [
+       "Critical results pending",
+       "",
+       ""
+      ],
+      [
+       "Equipment out of order",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: handover recorded every shift and signed by both nurses."
+    }
+   ]
+  },
+  {
+   "id": "intake-output",
+   "code": "NUR-IO",
+   "title": "Intake and Output Chart",
+   "category": "Form",
+   "chapter": "Nursing",
+   "summary": "Fluid balance, when it matters and how it is totalled.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Name",
+      "IPD no.",
+      "Bed",
+      "Consultant"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Intake"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Time",
+      "Oral",
+      "IV",
+      "Other",
+      "Total",
+      "Nurse"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Output"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Time",
+      "Urine",
+      "Vomit",
+      "Drain",
+      "Other",
+      "Total",
+      "Nurse"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "4. Daily total"
+    },
+    {
+     "type": "p",
+     "text": "Record the 24-hour total and whether it was reported to the treating practitioner.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: charts complete for patients on fluid monitoring, 24-hour totals reported."
+    }
+   ]
+  },
+  {
+   "id": "risk-assessment",
+   "code": "NUR-RSK",
+   "title": "Fall and Pressure Ulcer Risk Assessment",
+   "category": "Form",
+   "chapter": "Nursing",
+   "summary": "The score on admission, the prevention that follows, and the reassessment.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Fall risk"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Factor",
+      "Score",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "History of falls",
+       "",
+       ""
+      ],
+      [
+       "Mobility aid or unsteady gait",
+       "",
+       ""
+      ],
+      [
+       "Sedation or medication",
+       "",
+       ""
+      ],
+      [
+       "Confusion",
+       "",
+       ""
+      ],
+      [
+       "Total",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Pressure ulcer risk"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Factor",
+      "Score",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "Mobility",
+       "",
+       ""
+      ],
+      [
+       "Moisture",
+       "",
+       ""
+      ],
+      [
+       "Nutrition",
+       "",
+       ""
+      ],
+      [
+       "Friction and shear",
+       "",
+       ""
+      ],
+      [
+       "Total",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Prevention"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Measure",
+      "In place",
+      "Reviewed on"
+     ],
+     "rows": [
+      [
+       "Bed rails",
+       "",
+       ""
+      ],
+      [
+       "Call bell in reach",
+       "",
+       ""
+      ],
+      [
+       "Repositioning schedule",
+       "",
+       ""
+      ],
+      [
+       "Pressure-relieving mattress",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: assessment within the stated time of admission, prevention recorded, reassessment at the stated frequency."
+    }
+   ]
+  },
+  {
+   "id": "ward-cleaning",
+   "code": "NUR-CLN",
+   "title": "Ward Cleaning and Housekeeping Log",
+   "category": "Register",
+   "chapter": "Nursing",
+   "summary": "What is cleaned, how often, and who signs for it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Schedule"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Area",
+      "Method",
+      "Frequency",
+      "Done on",
+      "By"
+     ],
+     "rows": [
+      [
+       "Floor",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Beds and rails",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Toilet",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "High-touch surfaces",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Linen change",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Terminal cleaning"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Bed",
+      "Reason",
+      "Done by",
+      "Checked by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: log current, terminal cleaning recorded after discharge or death."
+    }
+   ]
+  },
+  {
+   "id": "stock-register",
+   "code": "PHR-STK",
+   "title": "Pharmacy Stock Register",
+   "category": "Register",
+   "chapter": "Pharmacy",
+   "summary": "Receipt, issue and balance for every item held.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Item",
+      "Batch",
+      "Receipt",
+      "Issue",
+      "Balance",
+      "Date",
+      "Checked by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Reconciliation"
+    },
+    {
+     "type": "p",
+     "text": "Physical stock is counted monthly and reconciled to the register; differences are investigated and recorded with the reason.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register current, monthly reconciliation signed, differences explained."
+    }
+   ]
+  },
+  {
+   "id": "procedure-consent",
+   "code": "CLN-PCS",
+   "title": "Consent for a Procedure",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "The consent a procedure needs, beyond general treatment consent.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "OPD / IPD number",
+       ""
+      ],
+      [
+       "Procedure proposed",
+       ""
+      ],
+      [
+       "Practitioner",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Explanation"
+    },
+    {
+     "type": "p",
+     "text": "The reason for the procedure, what it involves, the expected benefit, the risks, the alternatives, and what happens if it is not done.",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. Consent"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Name",
+      "Relation",
+      "Signature",
+      "Date and time",
+      "Witness"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: procedure consent in the record before the procedure, in the language of explanation."
+    }
+   ]
+  },
+  {
+   "id": "mortuary",
+   "code": "CLN-MOR",
+   "title": "Mortuary and Body Handover Record",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "Where the body is kept, who released it, and to whom.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Patient",
+      "Date and time of death",
+      "Mortuary number",
+      "Kept in",
+      "Released on",
+      "Released to",
+      "Relation",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Identification"
+    },
+    {
+     "type": "p",
+     "text": "Identity is confirmed with two identifiers before handover, and the person receiving signs for it.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register complete, identity confirmed, handover signed, medico-legal cases released only to the authority."
+    }
+   ]
+  },
+  {
+   "id": "posting-log",
+   "code": "NCH-POST",
+   "title": "Clinical Posting and Teaching Log",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "Who was posted where, taught by whom, and how attendance was taken.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Posting"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Department",
+      "Students",
+      "Faculty in charge",
+      "Hours"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Teaching sessions"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Topic",
+      "Faculty",
+      "Students present",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: log for the year, attendance signed, hours meet the curriculum requirement."
+    }
+   ]
   }
  ]
 };
