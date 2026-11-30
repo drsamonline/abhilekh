@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3 — 2026-11-30
+
+- **NABH 6th Edition patient-facing documents in Hindi and Marathi** — the rights and responsibilities charter, the informed-consent policy and form, and the grievance procedure. These are the three a patient reads or signs.
+- Translation coverage now: charter, consent and LAMA in Homoeopathy, SHCO and NABH 6; leaflet and discharge instructions in Homoeopathy.
+
 ## 0.9.2 — 2026-11-30
 
 Every template now proves it can reach the printer.

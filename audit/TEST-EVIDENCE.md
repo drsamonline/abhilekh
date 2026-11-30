@@ -36,6 +36,23 @@ $ node tests/layout-tests.js
   every page holds its content and its chrome
 ```
 
+## Every template to print-ready
+
+```
+$ node tests/templates.test.js
+templates taken to print-ready: 246 passed, 0 failed
+  blocks examined: 1538
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+246 templates, 260 A4 pages inspected
+  248 passed, 0 failed
+  every page holds its content and its chrome
+```
+
 ## Layout suite
 
 ```

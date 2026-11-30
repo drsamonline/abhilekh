@@ -90,7 +90,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
 - The bundled repertory is Boericke 1927, public domain, digitised from homeoint.org and compiled by Dr Momin; the attribution sits in `data/SOURCE.md`.
-- Hindi and Marathi are translated for the patient rights charter, the consent form and the LAMA record. Everything else falls back to English and the export gate lists it.
+- Hindi and Marathi are translated for the patient rights charter, the consent form and the LAMA record across the Homoeopathy, SHCO and NABH 6 packs, plus the patient leaflet and discharge instructions. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
 ## Licence
