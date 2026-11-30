@@ -196,7 +196,8 @@ const DEFAULT_SETTINGS = {
   },
   people: [], departments: [], committees: [], licences: [],
   numbering: { prefix: '', counters: {} },
-  actingAs: { name: '', role: '' }
+  actingAs: { name: '', role: '' },
+  print: { letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }
 };
 
 function normaliseSettings(v) {
@@ -208,6 +209,7 @@ function normaliseSettings(v) {
   out.committees = (out.committees || []).map(c => Object.assign({ members: [] }, c, { members: Array.isArray(c.members) ? c.members : [] }));
   out.licences = out.licences || [];
   out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
+  out.print = Object.assign({ letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }, out.print || {});
   return out;
 }
 
@@ -357,15 +359,30 @@ async function importAll(payload, mode) {
     }
   }
   await saveSettings(payload.settings);
-  let n = 0, skipped = 0;
+  let n = 0, skipped = 0, renumbered = 0;
+  const existing = await listDocs();
+  const clashes = findIdCollisions(payload.docs || [], existing);
+  const taken = new Set(existing.map(d => d.meta && d.meta.document_id).filter(Boolean));
+  const clashIds = new Set(clashes.map(c => c.incoming.id));
+  if (clashIds.size) {
+    const doFix = (mode === 'renumber');
+    if (doFix) {
+      let seq = 1;
+      for (const d of payload.docs) {
+        if (!clashIds.has(d.id)) continue;
+        renumber(d, taken, ++seq);
+        renumbered++;
+      }
+    }
+  }
   for (const d of payload.docs || []) {
     if (!isDoc(d)) { skipped++; continue; }
     await putDoc(d); n++;
   }
   if (!MEM) { try { const as = await tx('audit', 'readwrite'); for (const e of payload.audit || []) { const { id, ...rest } = e; await req(as.add(rest)); } } catch (e) {} }
   else { for (const e of payload.audit || []) mem().audit.push(e); }
-  await audit('import', '', `${n} documents imported (${mode}), ${skipped} skipped`);
-  return { imported: n, skipped };
+  await audit('import', '', `${n} documents imported (${mode}), ${skipped} skipped, ${renumbered} renumbered`);
+  return { imported: n, skipped, clashes: clashes.length, renumbered };
 }
 
 
@@ -649,12 +666,23 @@ function paginate(nodes, root, opts) {
 }
 
 function paintChrome(page, n, total) {
-  const doc = page.__doc;
   const hd = page.querySelector('.pg-hd');
   const ft = page.querySelector('.pg-ft');
-  const d = window.__abhilekh_ctx;
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const d = g.__abhilekh_ctx;
   if (!d) return;
   const { settings, doc: docu } = d;
+
+  // Print-on-letterhead: the stationery already carries the logo and name, so the
+  // page drops them and starts lower down. The controlled-copy watermark is drawn
+  // on anything that has not been published, and clears itself when it is.
+  const pr = settings.print || {};
+  page.classList.toggle('letterhead', !!pr.letterhead);
+  if (pr.letterhead) page.style.setProperty('--lh-offset', (Number(pr.letterheadOffsetMm) || 0) + 'mm');
+  const wm = pr.watermark === 'off' ? false
+    : pr.watermark === 'on' ? true
+    : docState(docu) !== 'published';
+  page.classList.toggle('wm', wm);
   const h = settings.hospital || {};
   const m = docu.meta || {};
 
@@ -1031,6 +1059,27 @@ const SECTION_DRAW = {
         return sel;
       })()));
 
+    f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Printing'));
+    f.appendChild(h('p', { class: 'small' }, 'Print on pre-printed letterhead drops the hospital logo and name from the header and starts the body lower down. The controlled-copy watermark prints on anything not yet published.'));
+    const printGrid = h('div', { class: 'grid' });
+
+    const lhChk = h('input', { type: 'checkbox' });
+    lhChk.checked = !!(s.print && s.print.letterhead);
+    lhChk.addEventListener('change', () => { s.print.letterhead = lhChk.checked; settingsSaver(); });
+    printGrid.appendChild(h('label', { class: 'field', style: 'margin:0;display:flex;gap:8px;align-items:center' }, lhChk, 'Print on pre-printed letterhead'));
+
+    const offInp = h('input', { type: 'number', min: '0', max: '80', value: (s.print && s.print.letterheadOffsetMm) || 35 });
+    offInp.addEventListener('input', () => { s.print.letterheadOffsetMm = Number(offInp.value) || 0; settingsSaver(); });
+    printGrid.appendChild(h('label', { class: 'field', style: 'margin:0' }, h('span', {}, 'Letterhead offset (mm)'), offInp));
+
+    const wmSel = h('select');
+    [['auto', 'Automatic — watermark until published'], ['on', 'Always'], ['off', 'Never']].forEach(([v, l]) => {
+      const o = h('option', { value: v }, l); if ((s.print || {}).watermark === v) o.selected = true; wmSel.appendChild(o);
+    });
+    wmSel.addEventListener('change', () => { s.print.watermark = wmSel.value; settingsSaver(); });
+    printGrid.appendChild(h('label', { class: 'field', style: 'margin:0' }, h('span', {}, 'Controlled-copy watermark'), wmSel));
+    f.appendChild(printGrid);
+
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Logos'));
     f.appendChild(h('p', { class: 'small' }, 'PNG or JPG. The hospital logo sits top-left, the accreditation logo top-right, both capped at 1.5 cm in print.'));
     const logos = h('div', { class: 'grid' });
@@ -1231,9 +1280,21 @@ const SECTION_DRAW = {
             const f = inp.files[0]; if (!f) return;
             try {
               const payload = JSON.parse(await f.text());
-              const ok = confirm('Replace everything on this device with the backup? Cancel merges instead.');
-              const n = await importAll(payload, ok ? 'replace' : 'merge');
-              toast(`Restored ${n} documents`);
+              const bad = validateBackup(payload);
+              if (bad) { alert(bad); return; }
+              const ok = confirm('Replace everything on this device with the backup?\n\nOK = replace.  Cancel = merge into what is here.');
+              let mode = ok ? 'replace' : 'merge';
+              if (!ok) {
+                const here = await listDocs();
+                const clashes = findIdCollisions(payload.docs || [], here);
+                if (clashes.length) {
+                  const fix = confirm(clashes.length + ' incoming document(s) share a document number with one already here, for example ' +
+                    clashes[0].documentId + '.\n\nOK = renumber the incoming ones.  Cancel = keep both, with the same number.');
+                  if (fix) mode = 'renumber';
+                }
+              }
+              const r = await importAll(payload, mode);
+              toast('Restored ' + r.imported + ' document(s)' + (r.renumbered ? ', ' + r.renumbered + ' renumbered' : '') + (r.skipped ? ', ' + r.skipped + ' skipped' : ''));
               renderSettings(document.getElementById('app'));
             } catch (e) { alert('Could not restore: ' + e.message); }
           });
@@ -1938,6 +1999,38 @@ function nextStates(doc) {
   return STATE_NEXT[docState(doc)] || [];
 }
 
+/* ---------------------------------------------------------------- id clashes */
+// Two offline machines will both issue HOSP-QM-001. On import, that is a real
+// clash and the app says so rather than quietly holding two documents with one
+// number.
+function findIdCollisions(incoming, existing) {
+  const byId = new Map();
+  (existing || []).forEach(d => { if (d && d.meta && d.meta.document_id) byId.set(d.meta.document_id, d); });
+  const clashes = [];
+  (incoming || []).forEach(d => {
+    const id = d && d.meta && d.meta.document_id;
+    if (!id) return;
+    const other = byId.get(id);
+    if (other && other.id !== d.id) clashes.push({ documentId: id, existing: other, incoming: d });
+  });
+  return clashes;
+}
+
+// Give an incoming document a number that is free, keeping the same prefix.
+function renumber(doc, taken, seq) {
+  const id = (doc.meta && doc.meta.document_id) || 'HOSP-DOC-001';
+  const parts = id.split('-');
+  const tail = parts.pop();
+  const prefix = parts.join('-');
+  const n = String(seq || 1).padStart(tail.length, '0');
+  let candidate = prefix + '-' + n;
+  let i = 1;
+  while (taken.has(candidate)) { i++; candidate = prefix + '-' + String(i).padStart(tail.length, '0'); }
+  taken.add(candidate);
+  doc.meta.document_id = candidate;
+  return candidate;
+}
+
 /* ---------------------------------------------------------------- ids & docs */
 function makeDocId(settings, code, n) {
   const short = (((settings.hospital && settings.hospital.shortName) || 'HOSP')
@@ -2252,6 +2345,7 @@ function boot() {
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
+    findIdCollisions, renumber,
     buildPrintAllHTML, boot
   };
 });

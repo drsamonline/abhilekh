@@ -2,11 +2,15 @@
 
 ## 0.9.0 — 2026-11-30
 
-(second build of the day)
+(third build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
 - **Build stamp guarded** — a test now asserts the version in the app, the page, `PAGES.json` and the changelog all agree. The stamp had been stuck at 0.2.0 since v0.2 and nobody noticed.
+- **Print on letterhead** — the hospital logo and name drop out of the header and the body starts lower, for hospitals printing on pre-printed stationery. Offset is configurable.
+- **Controlled-copy watermark** — printed on anything not yet published, and it clears itself the moment the document is published.
+- **Document-number clashes** — importing a backup that shares a number with a document already here now says so and offers to renumber the incoming one.
+- **10 more Homoeopathy templates** — training calendar, attendance and effectiveness, orientation, personal file, record retrieval, ICD coding, indicator sheet, quality calendar, BMW register, hospital statistics. 48 in that pack.
 
 ### Fixed
 

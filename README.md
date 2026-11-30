@@ -29,12 +29,14 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Reminders | `.ics` calendar for review dates and licences |
 | Archive | `print-all.html` — the whole set in one print job |
 | Compare | block-level diff against any earlier version |
+| Print options | letterhead offset, controlled-copy watermark |
+| Import safety | document-number clash detection with renumbering |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 208 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 194 templates, 205 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 219 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 204 templates, 215 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

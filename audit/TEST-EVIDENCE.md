@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-208 passed, 0 failed
+219 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+204 templates, 215 A4 pages inspected
+  206 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -115,6 +124,18 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Letterhead and watermark, verified in a browser
+
+| Check | Result |
+|---|---|
+| Letterhead mode adds its class | yes |
+| Logo and hospital name hidden | `visibility: hidden` |
+| Offset applied | `--lh-offset: 35mm`, body 222 mm tall (839 px) |
+| Watermark on a draft | yes |
+| Watermark after publishing | **cleared** |
+
+The first run of this check reported the watermark still present after publishing. That was my test navigating to the same hash, so the view never re-rendered — not an app fault. Re-run with a reload, it clears as designed.
 
 ## print-all, verified as a file
 

@@ -68,6 +68,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D56 | Workflow | Compare screen: block-level diff against any earlier version | browser run |
 | D57 | Storage | Backup reminder on the home screen after seven days, or never | 6 assertions |
 | D58 | Quality | Build stamp guarded against drift by a test | 4 assertions |
+| D59 | Print | Print-on-letterhead offset, logo and name dropped, body pushed down | browser run |
+| D60 | Print | Controlled-copy watermark, automatic until the document is published | browser run |
+| D61 | Storage | Document-number clash detection on import, with renumbering | 10 assertions |
+| D62 | Content | 10 more Homoeopathy templates, 48 total | pack lint |
 
 ---
 
@@ -75,18 +79,15 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L06 | Remaining ~52 Homoeopathy templates | 38 of ~90 built | L | — |
+| L06 | Remaining ~42 Homoeopathy templates | 48 of ~90 built | L | — |
 | L07 | Hindi and bilingual output | needs Devanagari font bundling and a translation pass | L | L08 |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
-| L17 | Document ID collision detection on import | local counter only | S | — |
 | L18 | Encryption at rest with a passphrase | Web Crypto planned, not built | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
-| L20 | Print-on-letterhead offset mode | designed, not built | S | — |
-| L21 | Controlled-copy watermark | designed, not built | S | — |
 | L22 | Admin template editor | packs are edited as JSON in the repo | L | — |
 | L23 | Full-text search across documents | not started | M | — |
 | L24 | CI running the suite | no workflow file | S | — |
@@ -122,7 +123,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E14 | Acute vs chronic case record variants | the acute record is shorter and currently shares one template | S | P1 |
 | E15 | Follow-up that computes direction of cure from the previous entry | reduces a judgement to a prompt | M | P2 |
 | E16 | Paediatric and geriatric consent variants with guardian fields | legal requirement in practice | S | P1 |
-| E17 | MLC register and certificate | the brief omits it entirely | M | P1 |
+| ~~E17~~ | ~~MLC register and certificate~~ — **done in 0.7.0** | — | — | — |
 | E18 | Birth and death registers (RBD Act) | statutory | M | P1 |
 | E19 | Death summary and mortuary record | statutory | S | P1 |
 | E20 | Prescription audit format with sampling rules | NABH MOM expects it | M | P2 |
@@ -138,8 +139,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E25 | Auto table of contents with page numbers | documents over six pages need it | L | P2 |
 | E26 | Widow/orphan control inside long paragraphs | print quality | S | P2 |
 | E27 | Landscape page support for wide registers | registers exceed portrait width | M | P2 |
-| E28 | Letterhead offset mode (top margin override) | hospitals print on pre-printed stationery | S | P1 |
-| E29 | Controlled-copy watermark, cleared only when Published | stops uncontrolled copies circulating | S | P1 |
+| ~~E28~~ | ~~Letterhead offset mode~~ — **done in 0.9.0b** | — | — | — |
+| ~~E29~~ | ~~Controlled-copy watermark~~ — **done in 0.9.0b**, automatic until published | — | — | — |
 | E30 | Page numbering styles per document type (`i, ii` for front matter) | minor conformance | S | P2 |
 | ~~E31~~ | ~~Deterministic layout tests~~ — **done in 0.3.0** (`tests/layout-tests.js`, 55 templates) | — | — | — |
 | E32 | Print stylesheet test at 100 % scale across browsers | fidelity differs | M | P2 |
@@ -218,7 +219,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E70 | Quota detection with a clear message before a save fails | silent loss | S | P1 |
 | E71 | Full-text index across documents (client-side) | 90 documents is past scrolling | M | P1 |
 | E72 | Attachment store (scanned licences, certificates) | the licence register points at paper | M | P2 |
-| E73 | Cross-device move as a single signed bundle | two PCs will drift | S | P2 |
+| E73 | Cross-device move — clash detection **done**; a signed bundle is not | two PCs will drift | S | P2 |
 | E74 | Storage health panel (size used, last backup, record counts) | makes the risk visible | S | P2 |
 
 ### 3.11 Access and audit
@@ -276,9 +277,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 58 |
-| Left | 16 |
-| Enhancements | 103 — 10 shipped, 3 partial, 90 open |
+| Done | 62 |
+| Left | 14 |
+| Enhancements | 103 — 13 shipped, 4 partial, 86 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

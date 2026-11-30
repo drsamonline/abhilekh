@@ -4497,6 +4497,910 @@
      "text": "Evidence: appraisal for every employee for the last year, signed by both."
     }
    ]
+  },
+  {
+   "id": "training-calendar",
+   "code": "TRN-CAL",
+   "title": "Training Calendar",
+   "category": "Register",
+   "chapter": "Training",
+   "summary": "What is planned for the year, for whom, and who teaches it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Calendar"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Topic",
+      "Audience",
+      "Trainer",
+      "Mandatory",
+      "Done"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Mandatory topics"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Infection control and hand hygiene.",
+      "Fire and evacuation.",
+      "Patient rights and consent.",
+      "Incident reporting.",
+      "Biomedical waste segregation.",
+      "Code blue and basic life support."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: calendar for the year, mandatory topics covered, attendance sheets on file."
+    }
+   ]
+  },
+  {
+   "id": "training-attendance",
+   "code": "TRN-ATT",
+   "title": "Training Attendance and Effectiveness",
+   "category": "Register",
+   "chapter": "Training",
+   "summary": "Who attended, what they scored, and whether practice changed.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Attendance"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Topic",
+      "Name",
+      "Designation",
+      "Pre-test",
+      "Post-test",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Effectiveness"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Topic",
+      "Method of evaluation",
+      "Result",
+      "Action taken"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Note"
+    },
+    {
+     "type": "p",
+     "text": "A pre and post score shows knowledge moved. It does not show practice moved; the effectiveness row is where that is recorded, by observation or audit.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: attendance sheets for the year, scores recorded, at least one effectiveness evaluation with an action."
+    }
+   ]
+  },
+  {
+   "id": "orientation",
+   "code": "TRN-ORI",
+   "title": "Orientation Checklist for a New Joiner",
+   "category": "HR File",
+   "chapter": "Training",
+   "summary": "What a new person is shown before working unsupervised.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Details"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "Designation",
+       ""
+      ],
+      [
+       "Department",
+       ""
+      ],
+      [
+       "Joining date",
+       ""
+      ],
+      [
+       "Oriented by",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Checklist"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Item",
+      "Done",
+      "Date",
+      "Signed by"
+     ],
+     "rows": [
+      [
+       "Hospital tour and facilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Fire exits and evacuation",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Infection control and hand hygiene",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Patient rights and consent",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Incident and ADR reporting",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Records and documentation",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Job-specific training",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Supervised practice completed",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: checklist complete and signed before independent practice, kept in the personal file."
+    }
+   ]
+  },
+  {
+   "id": "hr-personal-file",
+   "code": "HR-PF",
+   "title": "Personal File Checklist",
+   "category": "HR File",
+   "chapter": "HR",
+   "summary": "What every staff file must contain.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Employee"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "Designation",
+       ""
+      ],
+      [
+       "Department",
+       ""
+      ],
+      [
+       "Employee code",
+       ""
+      ],
+      [
+       "Date of joining",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Contents"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Document",
+      "Present",
+      "Verified by",
+      "Date"
+     ],
+     "rows": [
+      [
+       "Application and CV",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Qualification certificates",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Council registration, current",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Appointment order",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Job description signed",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Joining report",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Orientation checklist",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Attendance and leave record",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Appraisal",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Training record",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Health record",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: file complete for every employee, registration current, appraisal for the last year."
+    }
+   ]
+  },
+  {
+   "id": "mrd-retrieval",
+   "code": "MRD-RTV",
+   "title": "SOP — Record Retrieval and Confidentiality",
+   "category": "SOP",
+   "chapter": "MRD",
+   "summary": "Who may pull a record, how it is tracked, and what leaves the department.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Request"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Requester",
+       ""
+      ],
+      [
+       "Purpose",
+       ""
+      ],
+      [
+       "Record",
+       ""
+      ],
+      [
+       "Authorised by",
+       ""
+      ],
+      [
+       "Date out",
+       ""
+      ],
+      [
+       "Due back",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Rules"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Records leave only against a signed request.",
+      "The signing-out register is completed before the record leaves.",
+      "Photocopies are made by MRD staff, not by the requester.",
+      "Court and insurance requests are routed through the head of the institution."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: signing-out register complete, no record out beyond the due date, copies accounted for."
+    }
+   ]
+  },
+  {
+   "id": "icd-coding",
+   "code": "MRD-ICD",
+   "title": "ICD Coding Record",
+   "category": "Register",
+   "chapter": "MRD",
+   "summary": "The diagnosis code for each discharge, and who assigned it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Record"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "IPD no.",
+      "Discharge date",
+      "Principal diagnosis",
+      "ICD code",
+      "Secondary diagnosis",
+      "Code",
+      "Coded by",
+      "Checked by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Quality"
+    },
+    {
+     "type": "p",
+     "text": "A sample is checked monthly against the case record; disagreements are resolved with the treating practitioner and recorded.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: coding complete for discharged patients, monthly check recorded, agreement rate tracked."
+    }
+   ]
+  },
+  {
+   "id": "kpi-sheet",
+   "code": "QS-KPI",
+   "title": "Quality Indicator Tracking Sheet",
+   "category": "Register",
+   "chapter": "Quality",
+   "summary": "Monthly indicator data with target, variance and action.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Indicators"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Indicator",
+      "Target",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Analysis"
+    },
+    {
+     "type": "p",
+     "text": "Where a target is missed for two consecutive months, the reason and the action are recorded against the indicator and reported to the quality committee.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: twelve months of data, variance explained, action recorded where missed."
+    }
+   ]
+  },
+  {
+   "id": "quality-calendar",
+   "code": "QS-CAL",
+   "title": "Annual Quality Calendar",
+   "category": "Policy",
+   "chapter": "Quality",
+   "summary": "The year at a glance: audits, committee meetings, reviews and drills.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Calendar"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Activity",
+      "Owner",
+      "Output"
+     ],
+     "rows": [
+      [
+       "April",
+       "",
+       "",
+       ""
+      ],
+      [
+       "May",
+       "",
+       "",
+       ""
+      ],
+      [
+       "June",
+       "",
+       "",
+       ""
+      ],
+      [
+       "July",
+       "",
+       "",
+       ""
+      ],
+      [
+       "August",
+       "",
+       "",
+       ""
+      ],
+      [
+       "September",
+       "",
+       "",
+       ""
+      ],
+      [
+       "October",
+       "",
+       "",
+       ""
+      ],
+      [
+       "November",
+       "",
+       "",
+       ""
+      ],
+      [
+       "December",
+       "",
+       "",
+       ""
+      ],
+      [
+       "January",
+       "",
+       "",
+       ""
+      ],
+      [
+       "February",
+       "",
+       "",
+       ""
+      ],
+      [
+       "March",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: calendar approved and displayed, activities held at the stated frequency."
+    }
+   ]
+  },
+  {
+   "id": "bmw-register",
+   "code": "IPC-BMW",
+   "title": "Biomedical Waste Register",
+   "category": "Register",
+   "chapter": "Infection Control",
+   "summary": "Segregation and handover to the common facility.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Authorisation"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Authorisation number",
+       ""
+      ],
+      [
+       "Valid to",
+       ""
+      ],
+      [
+       "Common facility",
+       ""
+      ],
+      [
+       "Nodal officer",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Category",
+      "Weight (kg)",
+      "Handed to",
+      "Vehicle no.",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: authorisation valid, register reconciled to the facility's receipts, staff trained this year."
+    }
+   ]
+  },
+  {
+   "id": "hospital-stats",
+   "code": "NCH-STAT",
+   "title": "Hospital Statistics for the Teaching Requirement",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "The numbers the council asks for: beds, occupancy, out-patients, teaching load.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Monthly figures"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Sanctioned beds",
+      "Functional beds",
+      "Admissions",
+      "Discharges",
+      "Bed occupancy %",
+      "OPD new",
+      "OPD follow-up",
+      "Deaths"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Teaching load"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Department",
+      "Teaching beds",
+      "Faculty",
+      "Students posted",
+      "OPD sessions"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Reconciliation"
+    },
+    {
+     "type": "p",
+     "text": "Figures are reconciled monthly to the admission register, the discharge register and the death register before submission.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: monthly figures reconciled to the registers, signed by the medical superintendent, retained for the period the council asks for."
+    }
+   ]
   }
  ]
 };

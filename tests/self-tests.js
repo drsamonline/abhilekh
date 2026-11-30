@@ -388,6 +388,36 @@ async function main() {
   var changelog = read("CHANGELOG.md");
   ok("the changelog has an entry for this version", changelog.indexOf("## " + pagesJson.version) > 0);
 
+  section("document id clashes");
+  var existingDocs = [
+    { id: "a", meta: { document_id: "MHMCH-QM-001" } },
+    { id: "b", meta: { document_id: "MHMCH-QM-002" } }
+  ];
+  var incoming = [
+    { id: "x", meta: { document_id: "MHMCH-QM-001" } },
+    { id: "y", meta: { document_id: "MHMCH-QM-009" } }
+  ];
+  var clashes = A.findIdCollisions(incoming, existingDocs);
+  eq("one clash is found", clashes.length, 1);
+  eq("the clashing number is named", clashes[0].documentId, "MHMCH-QM-001");
+  eq("a document re-imported over itself is not a clash",
+    A.findIdCollisions([{ id: "a", meta: { document_id: "MHMCH-QM-001" } }], existingDocs).length, 0);
+  ok("a document with no number is skipped", A.findIdCollisions([{ id: "z", meta: {} }], existingDocs).length === 0);
+
+  var taken = new Set(["MHMCH-QM-001", "MHMCH-QM-002", "MHMCH-QM-003"]);
+  var victim = { meta: { document_id: "MHMCH-QM-001" } };
+  var newId = A.renumber(victim, taken, 1);
+  ok("renumbering picks a free number", !["MHMCH-QM-001", "MHMCH-QM-002", "MHMCH-QM-003"].includes(newId), newId);
+  eq("the prefix is kept", newId.split("-").slice(0, 2).join("-"), "MHMCH-QM");
+  eq("the width is kept", newId.split("-").pop().length, 3);
+  eq("the document is updated", victim.meta.document_id, newId);
+
+  section("print settings");
+  var ps = A.DEFAULT_SETTINGS.print;
+  ok("print settings have a default", !!ps);
+  eq("letterhead is off by default", ps.letterhead, false);
+  eq("the watermark defaults to automatic", ps.watermark, "auto");
+
   section("version diff");
   var dA = A.diffText("The hospital admits patients.", "The hospital admits adult patients.");
   ok("an insertion is reported as a change", !dA.same);
