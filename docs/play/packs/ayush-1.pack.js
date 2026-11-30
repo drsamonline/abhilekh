@@ -3376,7 +3376,59 @@
     }
    ]
   }
- ]
+ ],
+ "chapterStats": {
+  "AAC": {
+   "standards": 10,
+   "elements": 52,
+   "core": 6
+  },
+  "COP": {
+   "standards": 12,
+   "elements": 62,
+   "core": 10
+  },
+  "MOM": {
+   "standards": 9,
+   "elements": 52,
+   "core": 8
+  },
+  "PRE": {
+   "standards": 8,
+   "elements": 49,
+   "core": 11
+  },
+  "IPC": {
+   "standards": 8,
+   "elements": 40,
+   "core": 11
+  },
+  "PSQ": {
+   "standards": 7,
+   "elements": 41,
+   "core": 5
+  },
+  "ROM": {
+   "standards": 6,
+   "elements": 36,
+   "core": 4
+  },
+  "FMS": {
+   "standards": 7,
+   "elements": 43,
+   "core": 11
+  },
+  "HRM": {
+   "standards": 12,
+   "elements": 70,
+   "core": 10
+  },
+  "IMS": {
+   "standards": 7,
+   "elements": 45,
+   "core": 9
+  }
+ }
 };
   if (typeof module !== "undefined" && module.exports) module.exports = PACK;
   if (root) { root.ABHILEKH_PACKS = (root.ABHILEKH_PACKS || []).concat([PACK]); }

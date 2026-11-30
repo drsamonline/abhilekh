@@ -3467,6 +3467,1036 @@
      "text": "Evidence: audit frequency met, findings closed, improvement visible against the previous audit."
     }
    ]
+  },
+  {
+   "id": "acute-case",
+   "code": "CLN-ACU",
+   "title": "Acute Case Record",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "The short record for an acute episode, without the full chronic work-up.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "OPD number",
+       ""
+      ],
+      [
+       "Name, age, sex",
+       ""
+      ],
+      [
+       "Date and time",
+       ""
+      ],
+      [
+       "Seen by",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Acute complaint"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Complaint",
+      "Onset",
+      "Character",
+      "Modalities",
+      "Concomitants"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Examination"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Parameter",
+      "Observation"
+     ],
+     "rows": [
+      [
+       "General condition",
+       ""
+      ],
+      [
+       "Temperature, pulse, BP, respiration",
+       ""
+      ],
+      [
+       "Systemic examination",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "4. Prescription"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Remedy",
+      "Potency",
+      "Dose",
+      "Repetition",
+      "Advice"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "5. Review"
+    },
+    {
+     "type": "p",
+     "text": "Record the response at the stated interval and whether the patient needs admission or referral.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: acute records for a sample week, with the review recorded and referral used where indicated."
+    }
+   ]
+  },
+  {
+   "id": "mlc",
+   "code": "CLN-MLC",
+   "title": "Medico-legal Case Register and Certificate",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "What makes a case medico-legal, who is informed, and what is preserved.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. What makes it medico-legal"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Any injury or condition suggesting assault, poisoning or criminal abortion.",
+      "Road traffic accident.",
+      "Burns and suspected self-harm.",
+      "Unnatural death or brought dead.",
+      "Cases where the police, a court or a magistrate asks for a record."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "2. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date and time",
+      "Patient",
+      "Hospital no.",
+      "Nature",
+      "Police informed",
+      "Officer and station",
+      "MLC number"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Certificate"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Patient",
+       ""
+      ],
+      [
+       "Date and time of examination",
+       ""
+      ],
+      [
+       "Injuries with type, size and site",
+       ""
+      ],
+      [
+       "Probable age of injury",
+       ""
+      ],
+      [
+       "Opinion",
+       ""
+      ],
+      [
+       "Examined by",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "4. Preservation"
+    },
+    {
+     "type": "p",
+     "text": "Samples, clothing and documents are preserved as required and handed over against a receipt. Records are never altered after the fact; corrections are made by a dated addendum.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: MLC register, certificates signed, police intimation recorded, addenda used instead of overwriting."
+    }
+   ]
+  },
+  {
+   "id": "birth-register",
+   "code": "CLN-BIR",
+   "title": "Birth Register",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "Notification of a birth, as the Registration of Births and Deaths Act requires.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date and time of birth",
+      "Mother's name",
+      "Sex",
+      "Weight",
+      "Place",
+      "Attendant",
+      "Registration number",
+      "Notified on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Notification"
+    },
+    {
+     "type": "p",
+     "text": "Every birth is notified to the local registrar within the period the Act allows, and the parents are told how to obtain the certificate.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register current, notifications filed inside the statutory period, receipts kept."
+    }
+   ]
+  },
+  {
+   "id": "death-summary",
+   "code": "CLN-DTH",
+   "title": "Death Summary and Death Register",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "The clinical summary and the statutory notification of a death.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Summary"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Patient and hospital number",
+       ""
+      ],
+      [
+       "Date and time of death",
+       ""
+      ],
+      [
+       "Admission diagnosis",
+       ""
+      ],
+      [
+       "Course in hospital",
+       ""
+      ],
+      [
+       "Cause of death, immediate and underlying",
+       ""
+      ],
+      [
+       "Interval between onset and death",
+       ""
+      ],
+      [
+       "Certified by",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date and time",
+      "Patient",
+      "Age / sex",
+      "Cause",
+      "Medico-legal",
+      "Notified on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: summaries signed by the treating practitioner, register reconciled to case records, medico-legal deaths flagged."
+    }
+   ]
+  },
+  {
+   "id": "restraint",
+   "code": "CLN-RST",
+   "title": "Restraint Use Record",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "Restraint is a clinical decision, recorded, monitored and reviewed.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Decision"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Patient",
+       ""
+      ],
+      [
+       "Reason",
+       ""
+      ],
+      [
+       "Alternatives tried",
+       ""
+      ],
+      [
+       "Ordered by",
+       ""
+      ],
+      [
+       "Start time",
+       ""
+      ],
+      [
+       "Planned review",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Monitoring"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Time",
+      "Observation",
+      "Patient response",
+      "Staff",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Release"
+    },
+    {
+     "type": "p",
+     "text": "Restraint is released at the earliest safe moment, the reason is recorded, and the episode is reviewed at the clinical audit.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: restraint records with monitoring at the stated interval, review recorded, alternatives documented."
+    }
+   ]
+  },
+  {
+   "id": "paediatric-consent",
+   "code": "CLN-PED",
+   "title": "Consent for a Minor",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "Who consents for a child, and what is explained to the guardian.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Child's name and age",
+       ""
+      ],
+      [
+       "OPD / IPD number",
+       ""
+      ],
+      [
+       "Guardian name and relation",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Explanation"
+    },
+    {
+     "type": "p",
+     "text": "The condition, the treatment proposed, the expected benefit, the alternatives and the risks were explained to the guardian in a language they understand.",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. Consent"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Guardian name",
+      "Relation",
+      "Signature",
+      "Date and time",
+      "Witness"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: guardian consent in the paediatric record, relation recorded, witness where the guardian cannot read."
+    }
+   ]
+  },
+  {
+   "id": "code-blue",
+   "code": "CLN-CB",
+   "title": "Code Blue Register",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "Every resuscitation, what was done and what was learned.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date",
+      "Time called",
+      "Ward",
+      "Time team arrived",
+      "Outcome",
+      "Reviewed on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Review"
+    },
+    {
+     "type": "p",
+     "text": "Every event is reviewed within the stated time, with the timeline reconstructed from the record and the crash cart log.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register complete, at least one event reviewed with a debrief note."
+    }
+   ]
+  },
+  {
+   "id": "ambulance",
+   "code": "CLN-AMB",
+   "title": "Ambulance and Transport Record",
+   "category": "Register",
+   "chapter": "Clinical",
+   "summary": "Vehicle, crew, equipment and the patient carried.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Vehicle"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Registration",
+       ""
+      ],
+      [
+       "Type",
+       ""
+      ],
+      [
+       "Equipment check date",
+       ""
+      ],
+      [
+       "Oxygen",
+       ""
+      ],
+      [
+       "Driver and EMT",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Trip register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Patient",
+      "From",
+      "To",
+      "Crew",
+      "Oxygen given",
+      "Time out",
+      "Time in"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: equipment check current, trip register complete, crew trained in basic life support."
+    }
+   ]
+  },
+  {
+   "id": "posh",
+   "code": "GOV-POSH",
+   "title": "Committee File — Prevention of Sexual Harassment",
+   "category": "Committee Record",
+   "chapter": "Governance",
+   "summary": "The internal committee the 2013 Act requires, and what it must keep.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Constitution"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Name",
+      "Designation",
+      "Role in committee",
+      "Signature"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "Presiding officer",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "Member",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "Member",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       "External member",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. What the committee does"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Receives complaints in writing within the limitation period.",
+      "Completes inquiry within the statutory timeline.",
+      "Maintains confidentiality.",
+      "Submits the annual report to the employer and the district officer."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. Case register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Date received",
+      "Nature (no names)",
+      "Inquiry closed on",
+      "Outcome",
+      "Reported on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: committee constituted with an external member, annual report filed, register kept without identifying details."
+    }
+   ]
+  },
+  {
+   "id": "mr-retention",
+   "code": "MRD-RET",
+   "title": "Record Retention and Destruction Policy",
+   "category": "Policy",
+   "chapter": "MRD",
+   "summary": "How long each record is kept, and how it is destroyed.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Retention"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Record type",
+      "Retention",
+      "Authority for the period"
+     ],
+     "rows": [
+      [
+       "Adult in-patient",
+       "",
+       ""
+      ],
+      [
+       "Paediatric in-patient",
+       ""
+      ],
+      [
+       "Medico-legal",
+       ""
+      ],
+      [
+       "Out-patient",
+       ""
+      ],
+      [
+       "Registers",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Destruction"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Record range",
+      "Count",
+      "Method",
+      "Authorised by",
+      "Witness"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: policy approved, destruction register signed by two persons, no medico-legal record destroyed."
+    }
+   ]
+  },
+  {
+   "id": "mrd-filing",
+   "code": "MRD-FIL",
+   "title": "Filing, Assembly and Deficiency SOP",
+   "category": "SOP",
+   "chapter": "MRD",
+   "summary": "How a discharged record becomes a filed record.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Assembly order"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Identification and consent.",
+      "Admission record and initial assessment.",
+      "Progress notes in date order.",
+      "Investigations.",
+      "Medication chart.",
+      "Discharge summary."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "2. Deficiency check"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Deficiency",
+      "Cases",
+      "Returned to",
+      "Returned on",
+      "Closed on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: filing backlog inside target, deficiency list closed, sample record assembled in the stated order."
+    }
+   ]
+  },
+  {
+   "id": "appraisal-hom",
+   "code": "HR-APP",
+   "title": "Staff Performance Appraisal",
+   "category": "HR File",
+   "chapter": "HR",
+   "summary": "Annual appraisal with a development plan.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Employee"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "Designation",
+       ""
+      ],
+      [
+       "Department",
+       ""
+      ],
+      [
+       "Period",
+       ""
+      ],
+      [
+       "Appraiser",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Assessment"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Area",
+      "Rating",
+      "Comment"
+     ],
+     "rows": [
+      [
+       "Clinical or technical competence",
+       "",
+       ""
+      ],
+      [
+       "Case documentation",
+       "",
+       ""
+      ],
+      [
+       "Teamwork",
+       "",
+       ""
+      ],
+      [
+       "Attendance",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Development plan"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Need",
+      "Action",
+      "By when"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: appraisal for every employee for the last year, signed by both."
+    }
+   ]
   }
  ]
 };

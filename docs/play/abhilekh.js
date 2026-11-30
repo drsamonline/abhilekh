@@ -1267,6 +1267,86 @@ async function renderSet(main) {
   paint();
 }
 
+// ------------------------------------------------------------------ coverage
+async function renderCoverage(main) {
+  const [packs, docs] = await Promise.all([loadPacks(), listDocs()]);
+  let pack = packs.find(p => p.chapterStats) || packs[0];
+  main.innerHTML = '';
+  main.appendChild(h('h1', {}, 'Coverage'));
+  main.appendChild(h('p', { class: 'small' }, 'What the standard asks for in each chapter, against what you have written. This is the gap list, not a score.'));
+
+  const bar = h('div', { class: 'filters' });
+  const sel = h('select', { style: 'min-width:280px' });
+  packs.forEach(pk => sel.appendChild(h('option', { value: pk.id }, pk.name + (pk.chapterStats ? '' : ' — no chapter counts'))));
+  sel.value = pack.id;
+  bar.appendChild(sel);
+  main.appendChild(bar);
+
+  const body = h('div');
+  main.appendChild(body);
+
+  const draw = () => {
+    body.innerHTML = '';
+    const mine = docs.filter(d => d.packId === pack.id);
+
+    if (!pack.chapterStats) {
+      body.appendChild(h('div', { class: 'card' },
+        h('p', { style: 'margin:0' }, pack.note || ''),
+        h('p', { class: 'small', style: 'margin:10px 0 0' },
+          'This standard is not organised into chapters with element counts, so there is no per-chapter gap to show. ' +
+          mine.length + ' document' + (mine.length === 1 ? '' : 's') + ' from this pack are in the library, ' +
+          mine.filter(d => d.state === 'final').length + ' of them finalised.')));
+      return;
+    }
+
+    const chapters = Object.keys(pack.chapterStats);
+    const totalElements = chapters.reduce((n, c) => n + pack.chapterStats[c].elements, 0);
+    const totalCore = chapters.reduce((n, c) => n + (pack.chapterStats[c].core || 0), 0);
+    const madeElements = new Set();
+    mine.forEach(d => {
+      const t = pack.templates.find(x => x.id === d.templateId);
+      (t && t.elements || []).forEach(e => madeElements.add(e));
+    });
+
+    const summary = h('div', { class: 'grid', style: 'margin-bottom:14px' });
+    [[String(totalElements), 'elements in the standard'], [String(totalCore), 'of them Core'],
+     [String(pack.templates.length), 'templates available'],
+     [String(mine.length), 'documents written'],
+     [String(madeElements.size), 'elements with a document']]
+      .forEach(([n, l]) => summary.appendChild(h('div', { class: 'card tight' },
+        h('div', { style: 'font-size:1.5rem;font-weight:700;line-height:1.1' }, n),
+        h('div', { class: 'small' }, l))));
+    body.appendChild(summary);
+
+    const t = h('table', { class: 'tbl' });
+    const thead = h('thead'); const hr = h('tr');
+    ['Chapter', 'Elements', 'Core', 'Templates', 'Written', 'Finalised', 'Coverage'].forEach(c => hr.appendChild(h('th', {}, c)));
+    thead.appendChild(hr); t.appendChild(thead);
+    const tb = h('tbody');
+    chapters.forEach(c => {
+      const st = pack.chapterStats[c];
+      const tpls = pack.templates.filter(x => x.chapter === c).length;
+      const written = mine.filter(d => d.chapter === c).length;
+      const fin = mine.filter(d => d.chapter === c && d.state === 'final').length;
+      const pct = Math.min(100, Math.round((written / Math.max(1, tpls)) * 100));
+      const tr = h('tr');
+      [c, String(st.elements), String(st.core || ''), String(tpls), String(written), String(fin), pct + '%'].forEach(v => tr.appendChild(h('td', {}, v)));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    const wrap = h('div', { class: 'card' });
+    wrap.appendChild(t);
+    if (pack.statsNote) wrap.appendChild(h('p', { class: 'small', style: 'margin:10px 0 0' }, pack.statsNote));
+    body.appendChild(wrap);
+
+    body.appendChild(h('p', { class: 'small' },
+      'Elements with a document counts the objective element codes the templates carry, not the number of elements satisfied. A document can serve several elements, and no document proves compliance on its own — the evidence column inside each template does.'));
+  };
+
+  sel.addEventListener('change', () => { pack = packs.find(p => p.id === sel.value) || packs[0]; draw(); });
+  draw();
+}
+
 // ------------------------------------------------------------------ document editor
 async function renderDoc(main, id) {
   const [doc, s] = await Promise.all([getDoc(id), getSettings()]);
@@ -1687,6 +1767,7 @@ function boot() {
       if (parts[0] === 'settings') { setNav('settings'); await renderSettings(app); }
       else if (parts[0] === 'library') { setNav('library'); await renderLibrary(app); }
       else if (parts[0] === 'set') { setNav('set'); await renderSet(app); }
+      else if (parts[0] === 'coverage') { setNav('coverage'); await renderCoverage(app); }
       else if (parts[0] === 'doc' && parts[1]) { setNav(''); await renderDoc(app, parts[1]); }
       else if (parts[0] === 'preview' && parts[1]) { setNav(''); await renderPreviewView(app, parts[1]); }
       else { setNav('home'); await renderHome(app); }

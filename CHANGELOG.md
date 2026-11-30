@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 — 2026-11-30
+
+Coverage, and Homoeopathy depth.
+
+- **Coverage screen** — per chapter: elements in the standard, how many are Core, templates available, documents written, documents finalised, and a coverage percentage. Works for the packs that publish chapter counts; the others say plainly that they do not have them.
+- **Per-chapter counts** — NABH 6th Edition and AYUSH 1st Edition now carry their element and core counts. The NABH table sums to 638 against a stated 639; the pack records that discrepancy rather than quietly fixing it.
+- **12 more Homoeopathy templates** — acute case record, medico-legal register and certificate, birth register, death summary and register, restraint record, consent for a minor, code blue register, ambulance record, POSH committee file, record retention, filing SOP, appraisal. 38 templates in that pack.
+- **194 templates** across six standards, 205 A4 pages inspected.
+
+### Fixed
+
+- Nothing. Both suites green.
+
 ## 0.6.0 — 2026-11-29
 
 The two Entry Level packs. All six standards in the register are now built.

@@ -169,9 +169,30 @@ async function main() {
   var allIds3 = SIX.reduce((acc, p) => acc.concat(p.templates.map(t => t.id)), []);
   eq("every template id is unique across all six packs", new Set(allIds3).size, allIds3.length);
   var grand = SIX.reduce((n, p) => n + p.templates.length, 0);
-  ok("the six packs total 180 or more templates", grand >= 180, "got " + grand);
+  ok("the six packs total 190 or more templates", grand >= 190, "got " + grand);
   ok("six distinct standards ship", new Set(SIX.map(p => p.id)).size === 6);
   ok("no pack is empty", SIX.every(p => p.templates.length >= 15));
+
+  section("coverage data");
+  ok("the NABH pack carries per-chapter counts", !!NABH.chapterStats && Object.keys(NABH.chapterStats).length === 10);
+  ok("the AYUSH pack carries per-chapter counts", !!AYUSH.chapterStats && Object.keys(AYUSH.chapterStats).length === 10);
+  var nabhTotal = Object.keys(NABH.chapterStats).reduce((n, c) => n + NABH.chapterStats[c].elements, 0);
+  ok("the NABH chapter counts sum to 638, as the standard's own table does", nabhTotal === 638, "got " + nabhTotal);
+  var nabhCore = Object.keys(NABH.chapterStats).reduce((n, c) => n + NABH.chapterStats[c].core, 0);
+  eq("the NABH core counts sum to 105", nabhCore, 105);
+  var ayushTotal = Object.keys(AYUSH.chapterStats).reduce((n, c) => n + AYUSH.chapterStats[c].elements, 0);
+  eq("the AYUSH chapter counts sum to 490", ayushTotal, 490);
+  ok("the NABH pack says where the 638 comes from", /stated total of 639/.test(NABH.statsNote || ""));
+  ok("packs without chapter counts do not invent them",
+    !PACK.chapterStats && !SHCO.chapterStats && !ENTRY.chapterStats && !AENTRY.chapterStats);
+
+  section("pack :: Homoeopathy depth");
+  ok("the Homoeopathy pack has 35 or more templates", PACK.templates.length >= 35, "got " + PACK.templates.length);
+  ok("it carries a medico-legal register", PACK.templates.some(t => /medico-legal/i.test(t.title)));
+  ok("it carries a birth register", PACK.templates.some(t => /birth register/i.test(t.title)));
+  ok("it carries a death summary and register", PACK.templates.some(t => /death/i.test(t.title)));
+  ok("it carries restraint use", PACK.templates.some(t => /restraint/i.test(t.title)));
+  ok("it carries the POSH committee", PACK.templates.some(t => /sexual harassment/i.test(t.title)));
 
   /* ---------------------------------------------------------------- repeaters */
   section("repeaters");

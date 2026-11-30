@@ -4297,7 +4297,60 @@
     }
    ]
   }
- ]
+ ],
+ "chapterStats": {
+  "AAC": {
+   "standards": 13,
+   "elements": 87,
+   "core": 6
+  },
+  "COP": {
+   "standards": 20,
+   "elements": 135,
+   "core": 13
+  },
+  "MOM": {
+   "standards": 11,
+   "elements": 68,
+   "core": 13
+  },
+  "PRE": {
+   "standards": 8,
+   "elements": 52,
+   "core": 12
+  },
+  "IPC": {
+   "standards": 8,
+   "elements": 49,
+   "core": 13
+  },
+  "PSQ": {
+   "standards": 7,
+   "elements": 46,
+   "core": 8
+  },
+  "ROM": {
+   "standards": 6,
+   "elements": 37,
+   "core": 4
+  },
+  "FMS": {
+   "standards": 7,
+   "elements": 43,
+   "core": 11
+  },
+  "HRM": {
+   "standards": 13,
+   "elements": 76,
+   "core": 16
+  },
+  "IMS": {
+   "standards": 7,
+   "elements": 45,
+   "core": 9
+  }
+ },
+ "statsNote": "Per-chapter counts are from the standard's own summary table. That table sums to 638 elements against a stated total of 639; the difference is in the source, not in this count."
 };
   if (typeof module !== "undefined" && module.exports) module.exports = PACK;
   if (root) { root.ABHILEKH_PACKS = (root.ABHILEKH_PACKS || []).concat([PACK]); }
