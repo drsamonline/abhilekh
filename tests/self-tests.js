@@ -502,6 +502,30 @@ async function main() {
   ok("a key-and-value table is not mistaken for actions", !A.looksLikeActions(["Field", "Entry"]));
   eq("a type with no action table compiles to nothing", A.compileActions([m1], "other", "p").count, 0);
 
+  section("repertorisation");
+  var repText = "Fear of death | ACON 3, ARS 2, PULS 1\nRestless at night | ARS 3, ACON 1\n# a comment line\nThirstless | PULS 2, ARS 1";
+  var rub = A.parseRubrics(repText);
+  eq("three rubrics are parsed, the comment ignored", rub.length, 3);
+  eq("the rubric text is kept", rub[0].rubric, "Fear of death");
+  eq("grades are read", rub[0].remedies.ACON, 3);
+  eq("a two-remedy rubric parses", rub[2].remedies.PULS, 2);
+  eq("tab separated input parses", A.parseRubrics("Anxiety\tARS 3, ACON 2").length, 1);
+  eq("a line with no remedies is dropped", A.parseRubrics("Just words").length, 0);
+  eq("grades outside 1 to 3 are ignored", Object.keys(A.parseRubrics("X | ARS 9").length ? A.parseRubrics("X | ARS 9")[0].remedies : {}).length, 0);
+
+  var scored = A.scoreRepertorisation(rub);
+  eq("the top remedy is the one with the highest total", scored[0].remedy, "ARS");
+  eq("its score is the sum of grades", scored[0].total, 6);
+  eq("its coverage is three rubrics", scored[0].coverage, 3);
+  eq("breadth is a percentage of the rubrics", scored[0].breadth, 100);
+  eq("a remedy in one rubric has less breadth", scored.find(r => r.remedy === "PULS").breadth, 67);
+  ok("ranking is stable on ties (alphabetical)", (function () {
+    var tie = A.scoreRepertorisation([{ rubric: "x", remedies: { BELL: 2, ARN: 2 } }]);
+    return tie[0].remedy === "ARN";
+  })());
+  eq("no rubrics scores nothing", A.scoreRepertorisation([]).length, 0);
+  eq("remedy names are normalised", A.normaliseRemedy("  nat mur "), "NAT MUR");
+
   section("template overrides");
   var basePacks = [{ id: "p1", name: "P", templates: [
     { id: "t1", code: "T1", title: "One", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "a" }] },

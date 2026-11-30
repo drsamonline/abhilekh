@@ -2279,6 +2279,87 @@ async function renderDoc(main, id) {
   blocksCard.appendChild(blocksWrap);
   left.appendChild(blocksCard);
 
+  // the repertorisation panel, shown only where the document has such a table
+  const repTable = (doc.blocks || []).find(b => b.type === 'table' && (b.cols || []).some(c => /^rubric$/i.test(String(c).trim())));
+  if (repTable) {
+    const repCard = h('div', { class: 'card' });
+    repCard.appendChild(h('h2', {}, 'Repertorise'));
+    repCard.appendChild(h('p', { class: 'small' }, 'Paste rubrics from your own repertory, one per line, as "rubric text | REM 3, REM 2". Grades run 1 to 3. Nothing is fetched; no rubric text ships with the app.'));
+
+    let rubrics = [];
+    const listBox = h('div');
+    const rankBox = h('div');
+    const ta = h('textarea', { placeholder: 'Fear of death | ACON 3, ARS 2\nRestless at night | ARS 3, ACON 1', style: 'min-height:90px;font-family:ui-monospace,monospace;font-size:.85rem' });
+    const btn = h('button', { class: 'btn sm primary', onclick: () => {
+      const parsed = parseRubrics(ta.value);
+      if (!parsed.length) { alert('No rubrics recognised. Each line needs a rubric and at least one remedy with a grade.'); return; }
+      rubrics = rubrics.concat(parsed);
+      paint();
+    } }, 'Add rubrics');
+
+    const paint = () => {
+      listBox.innerHTML = '';
+      if (!rubrics.length) { listBox.appendChild(h('p', { class: 'small' }, 'No rubrics yet.')); rankBox.innerHTML = ''; return; }
+      const t = h('table', { class: 'tbl' });
+      const thead = h('thead'); const hr = h('tr');
+      ['Rubric', 'Remedies', ''].forEach(x => hr.appendChild(h('th', {}, x)));
+      thead.appendChild(hr); t.appendChild(thead);
+      const tb = h('tbody');
+      rubrics.forEach((r, i) => {
+        const tr = h('tr');
+        tr.appendChild(h('td', {}, r.rubric));
+        tr.appendChild(h('td', {}, Object.keys(r.remedies).map(k => k + ' ' + r.remedies[k]).join(', ')));
+        const td = h('td', {});
+        td.appendChild(h('button', { class: 'btn sm', onclick: () => { rubrics.splice(i, 1); paint(); } }, '×'));
+        tr.appendChild(td);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      listBox.appendChild(t);
+
+      const scored = scoreRepertorisation(rubrics);
+      rankBox.innerHTML = '';
+      const rt = h('table', { class: 'tbl' });
+      const rhead = h('thead'); const rhr = h('tr');
+      ['Remedy', 'Score', 'In rubrics', 'Breadth', ''].forEach(x => rhr.appendChild(h('th', {}, x)));
+      rhead.appendChild(rhr); rt.appendChild(rhead);
+      const rtb = h('tbody');
+      scored.slice(0, 10).forEach(row => {
+        const tr = h('tr');
+        tr.appendChild(h('td', { style: 'font-weight:600' }, row.remedy));
+        tr.appendChild(h('td', {}, String(row.total)));
+        tr.appendChild(h('td', {}, row.coverage + ' of ' + row.of));
+        tr.appendChild(h('td', {}, row.breadth + '%'));
+        const td = h('td', {});
+        td.appendChild(h('button', { class: 'btn sm', onclick: () => {
+          const top = scored.slice(0, 3);
+          repTable.rows = [0, 1, 2].map(i => {
+            const r = rubrics[i];
+            if (!r) return ['', '', '', '', ''];
+            const ordered = top.map(t2 => t2.remedy + ' ' + (r.remedies[t2.remedy] || ''));
+            return [r.rubric, String(Math.max.apply(null, Object.values(r.remedies))), ordered[0] || '', ordered[1] || '', ordered[2] || ''];
+          });
+          save();
+          drawBlocks();
+          toast('Top three written into the case record table');
+        } }, 'Use top 3 in the table'));
+        tr.appendChild(td);
+        rtb.appendChild(tr);
+      });
+      rt.appendChild(rtb);
+      rankBox.appendChild(h('h3', {}, 'Ranking'));
+      rankBox.appendChild(rt);
+      rankBox.appendChild(h('p', { class: 'small' }, 'Score is the sum of grades. Breadth is how many of your rubrics the remedy appears in — a remedy strong in one rubric is not the same as one that runs through all of them.'));
+    };
+
+    repCard.appendChild(ta);
+    repCard.appendChild(h('div', { class: 'row', style: 'margin:8px 0 14px' }, btn));
+    repCard.appendChild(listBox);
+    repCard.appendChild(rankBox);
+    left.appendChild(repCard);
+    paint();
+  }
+
   // ---- metadata
   const metaCard = h('div', { class: 'card' });
   metaCard.appendChild(h('h2', {}, 'Document control'));
@@ -2508,6 +2589,67 @@ const UI = {
 let UI_LANG = 'en';
 function setUiLang(lang) { UI_LANG = lang === 'hi' ? 'hi' : 'en'; }
 function t(key) { return (UI[UI_LANG] && UI[UI_LANG][key]) || UI.en[key] || key; }
+
+/* ---------------------------------------------------------------- repertory */
+// The case record has a repertorisation table and no engine behind it. This is the
+// engine. No rubric data ships with the app: the repertory texts worth using are
+// public domain but the compilations in this estate are GPL or attribution-bound,
+// so the doctor brings their own text and pastes it in. See data/SOURCE.md.
+function normaliseRemedy(name) {
+  return String(name || '').trim().toUpperCase().replace(/\s+/g, ' ').slice(0, 24);
+}
+
+// Accepts lines of the form:  rubric text | ARN 3, BELL 2, PULS 1
+// or tab separated, or comma separated between remedies. Grades are 1–3.
+function parseRubrics(text) {
+  const out = [];
+  String(text || '').split(/\r?\n/).forEach(line => {
+    const raw = line.trim();
+    if (!raw || raw.startsWith('#')) return;
+    const parts = raw.split(/\s*[|\t]\s*/);
+    if (parts.length < 2) return;
+    const rubric = parts[0].trim();
+    const remedies = {};
+    parts.slice(1).join(',').split(',').forEach(chunk => {
+      const m = chunk.trim().match(/^([A-Za-z][A-Za-z .'\-]*?)\s*[:\s]\s*([1-3])$/);
+      if (!m) return;
+      const key = normaliseRemedy(m[1]);
+      if (key) remedies[key] = Math.max(remedies[key] || 0, Number(m[2]));
+    });
+    if (rubric && Object.keys(remedies).length) out.push({ rubric, remedies });
+  });
+  return out;
+}
+
+// Grade-weighted scoring: a remedy scores the grade it holds in each rubric, and
+// coverage counts how many of the chosen rubrics it appears in. Ties are broken by
+// coverage, then alphabetically, so the order is stable and explainable.
+function scoreRepertorisation(rubrics) {
+  const byRemedy = new Map();
+  const list = (rubrics || []).filter(r => r && r.remedies);
+  list.forEach(r => {
+    Object.keys(r.remedies).forEach(rem => {
+      const g = Number(r.remedies[rem]) || 0;
+      if (!g) return;
+      if (!byRemedy.has(rem)) byRemedy.set(rem, { remedy: rem, total: 0, coverage: 0, grades: [] });
+      const row = byRemedy.get(rem);
+      row.total += g;
+      row.coverage += 1;
+      row.grades.push(g);
+    });
+  });
+  const rows = [...byRemedy.values()].map(r => ({
+    remedy: r.remedy,
+    total: r.total,
+    coverage: r.coverage,
+    of: list.length,
+    top: Math.max.apply(null, r.grades),
+    // a remedy that is strong in few rubrics is not the same as one that is broad
+    breadth: list.length ? Math.round((r.coverage / list.length) * 100) : 0
+  }));
+  rows.sort((a, b) => b.total - a.total || b.coverage - a.coverage || a.remedy.localeCompare(b.remedy));
+  return rows;
+}
 
 /* ---------------------------------------------------------------- search */
 // Search across what is actually written, not just titles: metadata, paragraphs,
@@ -3179,6 +3321,7 @@ async function startApp(app) {
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
+    parseRubrics, scoreRepertorisation, normaliseRemedy,
     getOverrides, saveOverrides, saveTemplateOverride, clearTemplateOverride, applyOverrides, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot

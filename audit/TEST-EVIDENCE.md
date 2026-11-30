@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-295 passed, 0 failed
+310 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+246 templates, 260 A4 pages inspected
+  248 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -205,6 +214,17 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Repertorisation, verified in a browser
+
+| Check | Result |
+|---|---|
+| Panel appears on the OPC case record | yes |
+| Two rubrics pasted and added | 2 rows |
+| Ranking | ARS 5, 2 of 2 rubrics, 100% breadth; ACON 4, 2 of 2, 100% |
+| Console errors | 0 |
+
+No rubric data ships. The estate's repertory compilations are GPL-3.0 (`Repertorium-Publicum`) or attribution-bound, and neither can be folded into this repository's PolyForm licence. The engine takes the doctor's own text; `data/SOURCE.md` records why.
 
 ## Template editor, verified in a browser
 

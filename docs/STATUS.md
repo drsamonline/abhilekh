@@ -90,7 +90,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D78 | Content | 10 more Homoeopathy templates, 66 total | pack lint |
 | D79 | Admin | Template editor: edit, add, reorder and duplicate document types without touching code | 8 assertions + browser run |
 | D80 | Admin | Overrides stored locally, applied over the shipped pack, resettable | browser run |
-| D81 | Content | 24 more Homoeopathy templates — **the pack reaches its 90-template target** | pack lint |
+| D81 | Content | 24 more Homoeopathy templates — the pack reaches its 90-template target | pack lint |
+| D82 | Clinical | Repertorisation engine: paste rubrics, grade 1–3, grade-weighted ranking with breadth | 14 assertions + browser run |
+| D83 | Clinical | Panel in the case record that writes the top three into the repertorisation table | browser run |
 
 ---
 
@@ -100,7 +102,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 |---|---|---|---|---|
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
-| L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
+| L11 | A bundled repertory | the engine is built; no rubric data ships, because the estate's compilations are GPL or attribution-bound | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
@@ -131,8 +133,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E11 | Repertorisation engine with grade weighting | the case record has the table and no engine | L | P1 |
-| E12 | Repertory source switch (Kent-derived, Boericke) | two traditions, both public domain | M | P2 |
+| ~~E11~~ | ~~Repertorisation engine with grade weighting~~ — **done in 0.9.0m**; data must be pasted | — | — | — |
+| E12 | A bundled public-domain repertory with a source switch | the text is public domain; the estate's compilations are not usable here | M | P1 |
 | E13 | Remedy relationship graph beside the prescription | Boericke/Clarke/Hering already in the estate | M | P2 |
 | E14 | Acute vs chronic case record variants | the acute record is shorter and currently shares one template | S | P1 |
 | E15 | Follow-up that computes direction of cure from the previous entry | reduces a judgement to a prompt | M | P2 |
@@ -291,9 +293,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 81 |
+| Done | 83 |
 | Left | 9 |
-| Enhancements | 103 — 22 shipped, 5 partial, 76 open |
+| Enhancements | 103 — 23 shipped, 5 partial, 75 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

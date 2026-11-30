@@ -20,6 +20,18 @@ Written for this repository. The clinical formats follow the classical homoeopat
 
 `docs/play/web-kit.js` and `docs/play/export-kit.js` are the author's own, taken from `drsamonline/app-paperwork` under the same licence.
 
+## Repertory data — deliberately not bundled
+
+The repertorisation engine ships with no rubrics. The candidate sources in this estate are:
+
+| Source | Licence | Usable here |
+|---|---|---|
+| `Repertorium-Publicum` (Kent-derived, 2008) | GPL-3.0 | **no** — GPL is incompatible with this repository's PolyForm licence |
+| `boericke-repertory` (Boericke 1927) | free to use with attribution | possible, with an attribution block |
+| `remedy-relationship-explorer` | PolyForm Noncommercial | possible, same licence as this repo |
+
+The underlying texts are public domain; the compilations are not. Until a dataset with a compatible licence is chosen, the engine takes rubrics pasted by the doctor from a repertory they hold.
+
 ## Queued data
 
 If the repertorisation kit lands, its rubrics will come from `Repertorium-Publicum` (Kent-derived, 2008) and its remedy relationships from Boericke 1927, Clarke 1900 and Hering 1879 — all public domain. When that happens this file will record the edition, the source file and the fetch date, and the licence of the data will be checked before it ships.

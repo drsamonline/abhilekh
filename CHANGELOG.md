@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(twelfth build of the day)
+(thirteenth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -23,6 +23,7 @@
 - **Compile actions** — the action-taken report the brief asks for, read out of the action tables already sitting in committee minutes. Columns are recognised by their headers, so it works for minutes written before this feature existed.
 - **10 more Homoeopathy templates** — patient feedback survey, complaint reply letter, referral-in register, lecture schedule, student attendance, internal assessment, faculty leave, infection surveillance, drug recall, photography consent. 66 in that pack.
 - **24 more Homoeopathy templates, reaching the 90-template target** — NCH compliance checklist, department inventory, annual submission file, PG research, publications, library, student leave; chronic case record, patient leaflet, discharge medication instructions, referral reply; prescription audit, narcotic register, temperature log; wound care, catheter care; mortality review, audit plan; statutory calendar, distribution list, obsolete archive; training needs, immunisation, equipment inventory.
+- **Repertorisation** — the case record's repertorisation table now has an engine: paste rubrics from your own repertory as `rubric | REM 3, REM 2`, and it scores remedies by grade, reports how many rubrics each appears in, and writes the top three into the table. No rubric data ships: the estate's compilations are GPL-3.0 or attribution-bound, so shipping them would break this repository's licence.
 - **Template editor** — under Settings → Templates: edit a document type's title, code, category, chapter, summary and every block; add, remove and reorder blocks; add a new type by duplicating one. Changes are stored as local overrides applied over the shipped pack, and Reset puts the shipped version back.
 
 ### Fixed
