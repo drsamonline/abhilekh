@@ -7023,6 +7023,2020 @@
      "text": "Evidence: consent on file for every image kept, purpose recorded, withdrawal honoured and the image removed."
     }
    ]
+  },
+  {
+   "id": "nch-checklist",
+   "code": "NCH-CHK",
+   "title": "NCH Compliance Checklist",
+   "category": "Checklist",
+   "chapter": "Teaching",
+   "summary": "The regulation walked clause by clause, with where the evidence sits.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Institution"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "College",
+       ""
+      ],
+      [
+       "Seats sanctioned",
+       ""
+      ],
+      [
+       "Year of establishment",
+       ""
+      ],
+      [
+       "Last assessment grade",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Checklist"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Requirement",
+      "Schedule",
+      "Complied",
+      "Evidence held at",
+      "Gap"
+     ],
+     "rows": [
+      [
+       "1",
+       "Land and built-up area",
+       "First",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "Lecture halls and laboratories",
+       "First",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "Library with the required titles",
+       "First",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "Teaching staff strength",
+       "Third",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "Non-teaching staff strength",
+       "Third",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "Attached hospital beds",
+       "Second",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "Hospital staff and equipment",
+       "Second",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "Biometric attendance",
+       "First",
+       "",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "Skill laboratory",
+       "Second",
+       "",
+       "",
+       ""
+      ],
+      [
+       "10",
+       "Emergency equipment",
+       "Second",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Relaxations relied upon"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Order",
+      "Date",
+      "Applies to",
+      "Valid for"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: checklist current, gaps with a dated plan, relaxation orders on file."
+    }
+   ]
+  },
+  {
+   "id": "dept-inventory",
+   "code": "NCH-INV",
+   "title": "Department Staff and Equipment Inventory",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "What each department must hold, against what it holds.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Staff"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Department",
+      "Required (schedule)",
+      "Available",
+      "Shortfall",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Equipment"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Department",
+      "Item",
+      "Required",
+      "Available",
+      "Working",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: inventory reconciled to the schedule, non-working equipment marked and replaced."
+    }
+   ]
+  },
+  {
+   "id": "nch-submission",
+   "code": "NCH-SUB",
+   "title": "Annual Assessment and Rating Submission File",
+   "category": "Manual",
+   "chapter": "Teaching",
+   "summary": "What goes to the board each year, in the order it is asked for.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Index"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Document",
+      "Reference",
+      "Attached"
+     ],
+     "rows": [
+      [
+       "1",
+       "Application form",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "Affiliation certificate",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "Staff list with qualifications",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "Hospital statistics",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "Infrastructure statement",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "Equipment list",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "Fee receipt",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Declarations"
+    },
+    {
+     "type": "p",
+     "text": "The head of institution certifies that the information submitted is true, and that any change in staff or infrastructure will be reported within the period the regulation allows.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: submission file complete and dated, acknowledgements kept, changes reported in time."
+    }
+   ]
+  },
+  {
+   "id": "pg-research",
+   "code": "NCH-PGR",
+   "title": "Postgraduate Dissertation and Research Record",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "Every PG student, their topic, guide and progress.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Student",
+      "Guide",
+      "Topic",
+      "Registration date",
+      "Protocol approved",
+      "Progress",
+      "Submitted on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Ethics"
+    },
+    {
+     "type": "p",
+     "text": "Every protocol goes to the ethics committee before data collection, and the approval number is recorded here.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register complete, ethics approval before collection, guides assigned and signed."
+    }
+   ]
+  },
+  {
+   "id": "publications",
+   "code": "NCH-PUB",
+   "title": "Faculty Publication Record",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "What the faculty published, where, and with what affiliation.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Record"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Faculty",
+      "Title",
+      "Journal",
+      "Year",
+      "Indexed",
+      "Affiliation shown",
+      "Copy filed"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: record current, copies filed, affiliation naming the college verified."
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "code": "NCH-LIB",
+   "title": "Library Record",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "Titles, additions, usage and the periodicals actually received.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Stock"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Category",
+      "Titles required",
+      "Titles held",
+      "Addition this year",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "Homoeopathy",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Anatomy and physiology",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Pathology",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Journals",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Usage"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Issues",
+      "New members",
+      "Lost books",
+      "Fine collected"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: accession register, issue register, periodicals filed, required titles present."
+    }
+   ]
+  },
+  {
+   "id": "student-leave",
+   "code": "NCH-SLV",
+   "title": "Student Leave Record",
+   "category": "Register",
+   "chapter": "Teaching",
+   "summary": "Leave taken, approved by whom, and the effect on attendance.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Register"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Roll number",
+      "Name",
+      "From",
+      "To",
+      "Days",
+      "Reason",
+      "Approved by",
+      "Attendance after"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: leave approved in writing, attendance recalculated, shortfall flagged."
+    }
+   ]
+  },
+  {
+   "id": "chronic-case",
+   "code": "CLN-CHR",
+   "title": "Chronic Disease Case Record",
+   "category": "Form",
+   "chapter": "Clinical",
+   "summary": "The long-form record for a chronic case, kept across visits.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "OPD number",
+       ""
+      ],
+      [
+       "Name, age, sex",
+       ""
+      ],
+      [
+       "Occupation",
+       ""
+      ],
+      [
+       "First visit",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. History"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Category",
+      "Detail"
+     ],
+     "rows": [
+      [
+       "Chief complaint and duration",
+       ""
+      ],
+      [
+       "History of present illness",
+       ""
+      ],
+      [
+       "Past history and treatment taken",
+       ""
+      ],
+      [
+       "Family history",
+       ""
+      ],
+      [
+       "Personal history",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Totality"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Mental generals",
+      "Physical generals",
+      "Particulars"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "4. Analysis"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Constitution",
+       ""
+      ],
+      [
+       "Miasm",
+       ""
+      ],
+      [
+       "Repertorisation summary",
+       ""
+      ],
+      [
+       "Remedy and potency",
+       ""
+      ],
+      [
+       "Basis for the choice",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "5. Plan"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Phase",
+      "Remedy",
+      "Potency",
+      "Duration",
+      "Review on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: chronic records complete, totality recorded before the prescription, reviews documented."
+    }
+   ]
+  },
+  {
+   "id": "patient-leaflet",
+   "code": "CLN-LFT",
+   "title": "Patient Information Leaflet — Using Your Medicine",
+   "category": "Letter",
+   "chapter": "Clinical",
+   "summary": "What the patient takes home, in words they can follow.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Your medicine"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Remedy",
+       ""
+      ],
+      [
+       "Potency",
+       ""
+      ],
+      [
+       "How many pills or drops",
+       ""
+      ],
+      [
+       "How many times a day",
+       ""
+      ],
+      [
+       "For how many days",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. How to take it"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Place the pills under the tongue and let them dissolve.",
+      "Do not take them with food, tea or coffee; leave fifteen minutes either side.",
+      "Keep the bottle closed and away from strong smells, heat and direct sunlight.",
+      "Do not touch the pills with your fingers; tip them into the cap."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. What to expect"
+    },
+    {
+     "type": "p",
+     "text": "In the first few days your symptoms may worsen briefly before they improve. This is expected and usually passes. If it is severe, or if you develop something new, contact us.",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "4. When to come back"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Situation",
+      "What to do"
+     ],
+     "rows": [
+      [
+       "Follow-up date",
+       ""
+      ],
+      [
+       "Symptoms much worse",
+       ""
+      ],
+      [
+       "New symptoms",
+       ""
+      ],
+      [
+       "Emergency",
+       "Go to the nearest hospital"
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: leaflet given with the medicine, language of the patient, follow-up date filled in."
+    }
+   ]
+  },
+  {
+   "id": "discharge-meds",
+   "code": "CLN-DMI",
+   "title": "Discharge Medication Instructions",
+   "category": "Letter",
+   "chapter": "Clinical",
+   "summary": "The medicine list the patient leaves with, in plain language.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Patient"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Name",
+       ""
+      ],
+      [
+       "IPD number",
+       ""
+      ],
+      [
+       "Discharge date",
+       ""
+      ],
+      [
+       "Consultant",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Medicines"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Medicine",
+      "Potency / dose",
+      "When",
+      "How long",
+      "Notes"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Instructions"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Take the medicine at the times written above.",
+      "Do not stop early because you feel better.",
+      "Bring this sheet and your case file to the follow-up.",
+      "If you cannot get the medicine, contact the pharmacy before stopping."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: instructions given in writing at discharge, patient able to repeat the schedule."
+    }
+   ]
+  },
+  {
+   "id": "referral-reply",
+   "code": "CLN-RRL",
+   "title": "Reply to a Referring Practitioner",
+   "category": "Letter",
+   "chapter": "Clinical",
+   "summary": "The written opinion the referring doctor is owed.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Reference"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Patient",
+       ""
+      ],
+      [
+       "Referred by",
+       ""
+      ],
+      [
+       "Date received",
+       ""
+      ],
+      [
+       "Date of reply",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Opinion"
+    },
+    {
+     "type": "p",
+     "text": "Dear Doctor,\n\nThank you for referring this patient, whom we saw on [date].\n\nFindings: [assessment].\n\nTreatment given: [remedy, potency, plan].\n\nOur advice to the patient: [follow-up, investigations].\n\nWe have asked them to return to you for continued care / we will continue to follow them up and will write again.\n\nWith regards,\n{treating_practitioner}",
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "3. Enclosure"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Item",
+      "Attached"
+     ],
+     "rows": [
+      [
+       "Discharge summary or case note",
+       ""
+      ],
+      [
+       "Investigation reports",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: replies sent where an opinion was requested, copy filed with the record."
+    }
+   ]
+  },
+  {
+   "id": "prescription-audit",
+   "code": "PHR-AUD",
+   "title": "Prescription Audit Format",
+   "category": "Audit Tool",
+   "chapter": "Pharmacy",
+   "summary": "A sample of prescriptions scored against the rules.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Sample"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Month",
+      "Prescriptions sampled",
+      "Auditor"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Criteria"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Criterion",
+      "Met",
+      "Not met",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "1",
+       "Patient identification on the prescription",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "Date and signature",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "Remedy and potency legible",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "Dose and repetition stated",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "No prohibited abbreviations",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "Follow-up date given",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Action"
+    },
+    {
+     "type": "p",
+     "text": "Record the compliance percentage, the commonest failure and the feedback given to the prescribers.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: audits at the stated frequency, results shared with prescribers, compliance trending up."
+    }
+   ]
+  },
+  {
+   "id": "narcotic-register",
+   "code": "PHR-NAR",
+   "title": "Narcotic and Controlled Drug Register",
+   "category": "Register",
+   "chapter": "Pharmacy",
+   "summary": "Double-locked stock, counted and signed for.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Stock"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Drug",
+      "Strength",
+      "Opening balance",
+      "Received",
+      "Issued",
+      "Closing balance",
+      "Checked by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Issue"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Patient",
+      "Hospital no.",
+      "Prescriber",
+      "Quantity",
+      "Balance",
+      "Issued by",
+      "Witness"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Control"
+    },
+    {
+     "type": "p",
+     "text": "The cupboard is opened only in the presence of two authorised persons, and the balance is verified at every shift change.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: register balanced daily, two signatures on every entry, stock matches the register on inspection."
+    }
+   ]
+  },
+  {
+   "id": "temp-log",
+   "code": "PHR-TMP",
+   "title": "Temperature and Humidity Log",
+   "category": "Register",
+   "chapter": "Pharmacy",
+   "summary": "The daily reading that keeps the stock usable.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Log"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Time",
+      "Room temperature (°C)",
+      "Humidity (%)",
+      "Within range",
+      "Action if not",
+      "Recorded by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Range"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Store",
+      "Temperature range",
+      "Humidity range",
+      "Source of the range"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: log complete for the period, out-of-range readings with the action taken."
+    }
+   ]
+  },
+  {
+   "id": "wound-care",
+   "code": "NUR-WND",
+   "title": "Wound Care Record",
+   "category": "Form",
+   "chapter": "Nursing",
+   "summary": "The wound described the same way every time, so change can be seen.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Wound"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Site",
+       ""
+      ],
+      [
+       "Type",
+       ""
+      ],
+      [
+       "Size (cm)",
+       ""
+      ],
+      [
+       "Depth",
+       ""
+      ],
+      [
+       "Discharge",
+       ""
+      ],
+      [
+       "Odour",
+       ""
+      ],
+      [
+       "Surrounding skin",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Care"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Dressing used",
+      "Cleaning agent",
+      "Done by",
+      "Patient tolerance"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Progress"
+    },
+    {
+     "type": "p",
+     "text": "Record whether the wound is improving, static or deteriorating, with the measurement that shows it.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: measurements recorded at each dressing, progress stated, deterioration escalated."
+    }
+   ]
+  },
+  {
+   "id": "catheter-care",
+   "code": "NUR-CAT",
+   "title": "Catheter and Device Care Record",
+   "category": "Form",
+   "chapter": "Nursing",
+   "summary": "Insertion, daily check and the reason it is still there.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Insertion"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Field",
+      "Entry"
+     ],
+     "rows": [
+      [
+       "Date and time",
+       ""
+      ],
+      [
+       "Type and size",
+       ""
+      ],
+      [
+       "Inserted by",
+       ""
+      ],
+      [
+       "Indication",
+       ""
+      ],
+      [
+       "Consent",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Daily check"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Site condition",
+      "Urine character",
+      "Bag below bladder",
+      "Still needed",
+      "Nurse"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "3. Removal"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Reason",
+      "Post-removal check",
+      "By"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: indication recorded, daily checks signed, device removed as soon as it is not needed."
+    }
+   ]
+  },
+  {
+   "id": "mortality-review",
+   "code": "QS-MOR",
+   "title": "Mortality Review Minutes",
+   "category": "Committee Record",
+   "chapter": "Quality",
+   "summary": "Every death reviewed, with what was avoidable and what changes.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Deaths reviewed"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "IPD no.",
+      "Date",
+      "Diagnosis",
+      "Reviewed on",
+      "Avoidable",
+      "Action"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Discussion"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Case",
+      "Issue identified",
+      "Change agreed",
+      "Owner",
+      "Target"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: every death reviewed within the stated time, avoidability recorded, changes tracked."
+    }
+   ]
+  },
+  {
+   "id": "audit-plan",
+   "code": "QS-APL",
+   "title": "Clinical Audit Plan",
+   "category": "Policy",
+   "chapter": "Quality",
+   "summary": "What will be audited this year, against which criteria.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Plan"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Quarter",
+      "Topic",
+      "Criteria source",
+      "Sample",
+      "Auditor",
+      "Re-audit"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. How topics are chosen"
+    },
+    {
+     "type": "p",
+     "text": "Topics come from the indicators that are missing target, from incidents, and from the standards the institution is assessed against.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: plan approved, audits held as planned, at least one re-audit showing improvement."
+    }
+   ]
+  },
+  {
+   "id": "statutory-calendar",
+   "code": "GOV-STA",
+   "title": "Statutory Return Calendar",
+   "category": "Policy",
+   "chapter": "Governance",
+   "summary": "Every return, its due date, and who files it.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Calendar"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Return",
+      "Authority",
+      "Due",
+      "Owner",
+      "Filed on",
+      "Acknowledgement"
+     ],
+     "rows": [
+      [
+       "Clinical Establishments renewal",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Biomedical waste annual report",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Fire NOC renewal",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "NCH annual submission",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Income tax and GST",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Lift and boiler inspection",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: calendar current, every return filed on time with the acknowledgement kept."
+    }
+   ]
+  },
+  {
+   "id": "distribution-list",
+   "code": "GOV-DST",
+   "title": "Controlled Document Distribution List",
+   "category": "Register",
+   "chapter": "Governance",
+   "summary": "Who holds a copy of each controlled document, and which version.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Distribution"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Document ID",
+      "Version",
+      "Issued to",
+      "Department",
+      "Copy number",
+      "Issued on",
+      "Returned on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Withdrawal"
+    },
+    {
+     "type": "p",
+     "text": "When a version is superseded, every copy on this list is collected and replaced, and the return is recorded.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: distribution list matches the copies in circulation, superseded copies collected."
+    }
+   ]
+  },
+  {
+   "id": "obsolete-archive",
+   "code": "GOV-OBS",
+   "title": "Obsolete Document Archive Register",
+   "category": "Register",
+   "chapter": "Governance",
+   "summary": "Superseded documents kept for reference, and why they are kept.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Archive"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Document ID",
+      "Version",
+      "Superseded on",
+      "Superseded by",
+      "Reason kept",
+      "Location",
+      "Destroyed on"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: archive register complete, superseded copies marked, destruction authorised and witnessed."
+    }
+   ]
+  },
+  {
+   "id": "training-needs",
+   "code": "TRN-NED",
+   "title": "Training Needs Analysis",
+   "category": "Policy",
+   "chapter": "Training",
+   "summary": "Where the gaps are, before the calendar is written.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Sources"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Incidents and their root causes.",
+      "Audit findings.",
+      "Appraisal outcomes.",
+      "New staff and new equipment.",
+      "Changes in the standards or the law."
+     ],
+     "exemplar": true
+    },
+    {
+     "type": "h2",
+     "text": "2. Analysis"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Need",
+      "Source",
+      "Who",
+      "Priority",
+      "Planned action"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: analysis recorded before the calendar, needs traced to sources, priority justified."
+    }
+   ]
+  },
+  {
+   "id": "immunisation",
+   "code": "HR-IMM",
+   "title": "Staff Immunisation Record",
+   "category": "HR File",
+   "chapter": "HR",
+   "summary": "Who is protected against what, and when the next dose is due.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Record"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Name",
+      "Designation",
+      "Hepatitis B (dates)",
+      "Tetanus (date)",
+      "Other",
+      "Next due",
+      "Remark"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Post-exposure"
+    },
+    {
+     "type": "p",
+     "text": "A staff member exposed to blood or body fluid is offered post-exposure prophylaxis within the stated time and followed up until closed.",
+     "exemplar": true
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: record complete for clinical staff, boosters current, post-exposure follow-up documented."
+    }
+   ]
+  },
+  {
+   "id": "equipment-inventory",
+   "code": "FMS-INV",
+   "title": "Equipment Inventory",
+   "category": "Register",
+   "chapter": "Facility",
+   "summary": "Every device the hospital owns, where it is and whether it works.",
+   "blocks": [
+    {
+     "type": "h2",
+     "text": "1. Inventory"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Sr.",
+      "Equipment",
+      "Make and model",
+      "Asset no.",
+      "Location",
+      "Purchased on",
+      "Warranty to",
+      "Status"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "h2",
+     "text": "2. Disposal"
+    },
+    {
+     "type": "table",
+     "cols": [
+      "Date",
+      "Equipment",
+      "Reason",
+      "Method",
+      "Authorised by"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "evidence",
+     "text": "Evidence: inventory matches the ward round, nothing in use that is condemned, disposal authorised."
+    }
+   ]
   }
  ]
 };

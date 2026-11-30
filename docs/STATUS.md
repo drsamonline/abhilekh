@@ -90,6 +90,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D78 | Content | 10 more Homoeopathy templates, 66 total | pack lint |
 | D79 | Admin | Template editor: edit, add, reorder and duplicate document types without touching code | 8 assertions + browser run |
 | D80 | Admin | Overrides stored locally, applied over the shipped pack, resettable | browser run |
+| D81 | Content | 24 more Homoeopathy templates — **the pack reaches its 90-template target** | pack lint |
 
 ---
 
@@ -97,7 +98,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
-| L06 | Remaining ~24 Homoeopathy templates | 66 of ~90 built | L | — |
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
@@ -291,7 +291,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 80 |
+| Done | 81 |
 | Left | 9 |
 | Enhancements | 103 — 22 shipped, 5 partial, 76 open |
 | Enhancements at P0 | 10 — 3 shipped |
