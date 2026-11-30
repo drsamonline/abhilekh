@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.9.4 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.9.5 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -116,6 +116,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D104 | Language | AYUSH 1st Edition charter, consent (incl. therapy consent) and grievance translated | PDF render |
 | D105 | Language | Both Entry Level packs translated — **every pack now has a bilingual patient set** | coverage screen |
 | D106 | Print | The header names the document's own standard, not the hospital profile | PDF render |
+| D107 | Workflow | Create the whole set for a pack in one action, Core-only or all, idempotent | 8 assertions + browser run |
 
 ---
 
@@ -315,9 +316,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 106 |
+| Done | 107 |
 | Left | 7 |
-| Enhancements | 103 — 32 shipped, 5 partial, 66 open |
+| Enhancements | 103 — 33 shipped, 5 partial, 65 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

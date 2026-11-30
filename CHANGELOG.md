@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.5 — 2026-11-30
+
+- **Create the whole set.** Starting from nothing, a hospital needs ninety documents, not ninety clicks. The library and the coverage screen now offer one action that creates a draft for every template in the pack — all of them or only the Core ones — and skips any that already exist, so running it twice does not duplicate the library. 17 documents for the AYUSH Entry Level pack took 0.7 s; a second run created none and skipped 17.
+
 ## 0.9.4 — 2026-11-30
 
 - **Every pack now has a bilingual patient set.** AYUSH 1st Edition (charter, consent including therapy consent, grievance) and both Entry Level packs translated into Hindi and Marathi, joining Homoeopathy, SHCO and NABH 6.

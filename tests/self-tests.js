@@ -543,6 +543,20 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("create the whole set");
+  var bulkRes = await A.createPackDocuments(AENTRY, settings({}), {});
+  eq("one document per template", bulkRes.made, AENTRY.templates.length);
+  eq("nothing skipped on a fresh library", bulkRes.skipped, 0);
+  var again = await A.createPackDocuments(AENTRY, settings({}), {});
+  eq("running it twice creates nothing", again.made, 0);
+  eq("and reports what it skipped", again.skipped, AENTRY.templates.length);
+  var lib = await A.listDocs();
+  eq("the library holds exactly one per template", lib.length, AENTRY.templates.length);
+  eq("every document number is unique", new Set(lib.map(d => d.meta.document_id)).size, lib.length);
+  ok("every document starts as a draft", lib.every(d => d.state === "draft"));
+  var core = await A.createPackDocuments(NABH, settings({}), { coreOnly: true });
+  eq("core-only creates just the Core templates", core.made, NABH.templates.filter(t => t.core).length);
+
   section("header label");
   ok("a pack carries a short label", !!NABH.short);
   ok("the label names the standard, not the hospital", /NABH/.test(NABH.short) || /NABH/.test(NABH.name));

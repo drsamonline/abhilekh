@@ -1398,6 +1398,19 @@ function templateEditor(s) {
   const packSel = h('select', { style: 'min-width:240px' });
   const tplSel = h('select', { style: 'min-width:240px;margin-left:8px' });
   const body = h('div');
+  const bulk = h('button', { class: 'btn primary', style: 'margin-left:auto', onclick: async () => {
+    const missing = pack.templates.filter(t => !docs.some(d => d.packId === pack.id && d.templateId === t.id));
+    if (!missing.length) { alert('Every document in this pack already exists.'); return; }
+    const coreOnly = confirm('Create ' + missing.length + ' document' + (missing.length === 1 ? '' : 's') + ' for "' + pack.name + '"?\n\nOK = all of them.\nCancel = only the Core ones.');
+    const list = coreOnly ? missing : missing.filter(t => t.core);
+    const n = coreOnly ? missing.length : list.length;
+    if (!n) { alert('No Core documents are missing.'); return; }
+    if (!confirm('This will create ' + n + ' draft document' + (n === 1 ? '' : 's') + '. Continue?')) return;
+    const r = await createPackDocuments(pack, s, { coreOnly });
+    toast('Created ' + r.made + ', skipped ' + r.skipped);
+    location.hash = '#/';
+  } }, 'Create the whole set');
+
   const bar = h('div', { class: 'filters' });
 
   const load = async () => {
@@ -2190,17 +2203,31 @@ async function renderSet(main) {
 
 // ------------------------------------------------------------------ coverage
 async function renderCoverage(main) {
-  const [packs, docs] = await Promise.all([loadPacks(), listDocs()]);
+  const [packs, docs, s] = await Promise.all([loadPacks(), listDocs(), getSettings()]);
   let pack = packs.find(p => p.chapterStats) || packs[0];
   main.innerHTML = '';
   main.appendChild(h('h1', {}, 'Coverage'));
   main.appendChild(h('p', { class: 'small' }, 'What the standard asks for in each chapter, against what you have written. This is the gap list, not a score.'));
+
+  const bulk = h('button', { class: 'btn primary', style: 'margin-left:auto', onclick: async () => {
+    const missing = pack.templates.filter(t => !docs.some(d => d.packId === pack.id && d.templateId === t.id));
+    if (!missing.length) { alert('Every document in this pack already exists.'); return; }
+    const coreOnly = confirm('Create ' + missing.length + ' document' + (missing.length === 1 ? '' : 's') + ' for "' + pack.name + '"?\n\nOK = all of them.\nCancel = only the Core ones.');
+    const list = coreOnly ? missing : missing.filter(t => t.core);
+    const n = coreOnly ? missing.length : list.length;
+    if (!n) { alert('No Core documents are missing.'); return; }
+    if (!confirm('This will create ' + n + ' draft document' + (n === 1 ? '' : 's') + '. Continue?')) return;
+    const r = await createPackDocuments(pack, s, { coreOnly });
+    toast('Created ' + r.made + ', skipped ' + r.skipped);
+    location.hash = '#/';
+  } }, 'Create the whole set');
 
   const bar = h('div', { class: 'filters' });
   const sel = h('select', { style: 'min-width:280px' });
   packs.forEach(pk => sel.appendChild(h('option', { value: pk.id }, pk.name + (pk.chapterStats ? '' : ' — no chapter counts'))));
   sel.value = pack.id;
   bar.appendChild(sel);
+  bar.appendChild(bulk);
   main.appendChild(bar);
 
   // ---- translation coverage, shown for every pack
@@ -3180,6 +3207,32 @@ function compileActions(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- bulk create */
+// Starting from nothing, a hospital needs ninety documents, not ninety clicks. This
+// creates one document per template in a pack, skipping any that already exist, so
+// running it twice does not duplicate the library.
+async function createPackDocuments(pack, settings, opts) {
+  const options = opts || {};
+  const existing = await listDocs();
+  const have = new Set(existing.map(d => d.packId + '::' + d.templateId));
+  const wanted = (pack.templates || []).filter(t => (options.coreOnly ? t.core : true));
+  const made = [];
+  const skipped = [];
+
+  for (const t of wanted) {
+    const key = pack.id + '::' + t.id;
+    if (have.has(key)) { skipped.push(t.title); continue; }
+    const seq = existing.filter(d => d.templateId === t.id).length + made.filter(d => d.templateId === t.id).length + 1;
+    const doc = shapeDoc(t, settings, seq, pack.id);
+    if (options.department) doc.meta.department = options.department;
+    await putDoc(doc);
+    made.push(doc);
+  }
+
+  await audit('create.bulk', pack.id, made.length + ' documents created, ' + skipped.length + ' already present');
+  return { made: made.length, skipped: skipped.length, ids: made.map(d => d.id) };
+}
+
 /* ---------------------------------------------------------------- duplicate */
 // To revise an approved document you make a new version, not an edit. The new one
 // starts in draft, carries the old one's text, and records what it supersedes.
@@ -3760,7 +3813,7 @@ async function startApp(app) {
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
-    findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
+    findIdCollisions, renumber, duplicateDoc, createPackDocuments, graceLeft, GRACE_DAYS, deriveKey,
     ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
