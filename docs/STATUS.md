@@ -95,6 +95,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D83 | Clinical | Panel in the case record that writes the top three into the repertorisation table | browser run |
 | D84 | Clinical | Boericke 1927 bundled: 5,415 rubrics, 1,461 remedies, loaded on demand | 12 assertions + browser run |
 | D85 | Clinical | Repertory search by word and chapter, add with a grade, ranking updates live | browser run |
+| D86 | Language | Marathi as a document language, five modes: English, Hindi, Marathi, and two bilingual | 9 assertions + PDF |
 
 ---
 
@@ -103,7 +104,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
-| L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
+| L08 | Marathi for the remaining templates | the mode and three patient-facing documents are done | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
@@ -225,7 +226,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ~~E64~~ | ~~Hindi UI strings~~ — **done in 0.9.0f** for navigation and states; the rest of the chrome is English | — | — | — |
 | ~~E65~~ | ~~Bilingual document layout~~ — **done in 0.9.0e** | — | — | — |
 | E66 | Clinical glossary so terms are translated consistently | machine translation drifts; the charter was translated by hand-check | M | P1 |
-| E67 | Marathi and Gujarati packs | regional reality | M | P2 |
+| E67 | Marathi — **done in 0.9.0o** for three patient-facing documents; Gujarati not started | regional reality | M | P2 |
 
 ### 3.10 Storage, data and backup
 
@@ -294,9 +295,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 85 |
+| Done | 86 |
 | Left | 8 |
-| Enhancements | 103 — 24 shipped, 5 partial, 74 open |
+| Enhancements | 103 — 25 shipped, 5 partial, 73 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

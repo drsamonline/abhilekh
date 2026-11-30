@@ -526,6 +526,33 @@ async function main() {
   eq("no rubrics scores nothing", A.scoreRepertorisation([]).length, 0);
   eq("remedy names are normalised", A.normaliseRemedy("  nat mur "), "NAT MUR");
 
+  section("marathi");
+  var charter2 = SHCO.templates.find(t => t.id === "shco-rights");
+  ok("the charter carries Marathi", charter2.blocks.some(b => b.items_mr && b.items_mr.length));
+  ok("the Marathi is Devanagari", /[\u0900-\u097F]/.test(JSON.stringify(charter2.blocks.filter(b => b.items_mr))));
+  var consent2 = PACK.templates.find(t => t.id === "consent-general");
+  ok("the consent form carries Marathi", consent2.blocks.some(b => b.text_mr));
+  var lama2 = PACK.templates.find(t => t.id === "lama-dama");
+  ok("the LAMA record carries Marathi", lama2.blocks.some(b => b.text_mr));
+
+  var sBothMr = settings({ language: "both-mr" });
+  var rMr = A.buildDocNodes(A.shapeDoc(charter2, sBothMr, 1, "shco-3rd"), sBothMr);
+  var hiNodes = rMr.nodes.filter(n => n.className === "hi");
+  ok("bilingual Marathi emits second-language nodes", hiNodes.length > 0);
+  ok("the second language is Marathi, not Hindi",
+    hiNodes.some(n => /अधिकार|सन्मान|रुग्ण/.test(n.textContent || "")));
+
+  var sMr = settings({ language: "mr" });
+  var rMrOnly = A.buildDocNodes(A.shapeDoc(charter2, sMr, 1, "shco-3rd"), sMr);
+  ok("Marathi only emits Marathi", rMrOnly.nodes.some(n => /[\u0900-\u097F]/.test(n.textContent || "")));
+  ok("Marathi only is shorter than bilingual", rMrOnly.nodes.length < rMr.nodes.length);
+
+  var sHiAgain = settings({ language: "hi" });
+  var rHiAgain = A.buildDocNodes(A.shapeDoc(charter2, sHiAgain, 1, "shco-3rd"), sHiAgain);
+  ok("Hindi mode still emits Hindi, not Marathi",
+    rHiAgain.nodes.some(n => /अधिकार/.test(n.textContent || "")) &&
+    !rHiAgain.nodes.some(n => /सन्मान/.test(n.textContent || "")));
+
   section("bundled repertory");
   var REPO = require(path.join(ROOT, "docs", "play", "packs", "repertory-boericke.pack.js"));
   ok("the pack has rubrics", REPO.rubrics.length > 5000, "got " + REPO.rubrics.length);

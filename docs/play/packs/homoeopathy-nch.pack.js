@@ -1531,7 +1531,8 @@
     {
      "type": "h2",
      "text": "1. Patient",
-     "text_hi": "1. मरीज"
+     "text_hi": "1. मरीज",
+     "text_mr": "1. रुग्ण"
     },
     {
      "type": "table",
@@ -1557,7 +1558,8 @@
     {
      "type": "h2",
      "text": "2. What has been explained",
-     "text_hi": "2. क्या समझाया गया है"
+     "text_hi": "2. क्या समझाया गया है",
+     "text_mr": "2. काय स्पष्ट केले गेले आहे"
     },
     {
      "type": "p",
@@ -1568,13 +1570,15 @@
     {
      "type": "h2",
      "text": "3. Consent",
-     "text_hi": "3. सहमति"
+     "text_hi": "3. सहमति",
+     "text_mr": "3. संमती"
     },
     {
      "type": "p",
      "text": "I have understood the explanation and give my consent for the treatment proposed, and for the sharing of my records with those involved in my care.",
      "exemplar": true,
-     "text_hi": "मैंने स्पष्टीकरण समझ लिया है और प्रस्तावित उपचार के लिए, तथा अपनी देखभाल में शामिल लोगों के साथ अपने रिकॉर्ड साझा करने के लिए अपनी सहमति देता हूँ।"
+     "text_hi": "मैंने स्पष्टीकरण समझ लिया है और प्रस्तावित उपचार के लिए, तथा अपनी देखभाल में शामिल लोगों के साथ अपने रिकॉर्ड साझा करने के लिए अपनी सहमति देता हूँ।",
+     "text_mr": "मला दिलेले स्पष्टीकरण समजले आहे आणि प्रस्तावित उपचारांसाठी, तसेच माझ्या काळजीमध्ये सामील असलेल्यांसोबत माझ्या नोंदी शेअर करण्यासाठी मी माझी संमती देत आहे."
     },
     {
      "type": "table",
@@ -1624,7 +1628,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_mr": ""
     },
     {
      "type": "table",
@@ -1650,7 +1655,8 @@
     {
      "type": "h2",
      "text": "2. Risks explained",
-     "text_hi": "2. जोखिम समझाए गए"
+     "text_hi": "2. जोखिम समझाए गए",
+     "text_mr": "1. स्पष्ट केलेले धोके"
     },
     {
      "type": "p",
@@ -1661,13 +1667,15 @@
     {
      "type": "h2",
      "text": "3. Statement",
-     "text_hi": "3. बयान"
+     "text_hi": "3. बयान",
+     "text_mr": "3. निवेदन"
     },
     {
      "type": "p",
      "text": "I am leaving against medical advice of my own accord and take responsibility for the decision.",
      "exemplar": true,
-     "text_hi": "मैं अपनी मर्जी से चिकित्सीय सलाह के खिलाफ जा रहा हूँ और इस निर्णय की जिम्मेदारी लेता हूँ।"
+     "text_hi": "मैं अपनी मर्जी से चिकित्सीय सलाह के खिलाफ जा रहा हूँ और इस निर्णय की जिम्मेदारी लेता हूँ।",
+     "text_mr": "मी स्वतःच्या इच्छेने वैद्यकीय सल्ल्याच्या विरुद्ध जात आहे आणि या निर्णयाची जबाबदारी घेत आहे."
     },
     {
      "type": "table",

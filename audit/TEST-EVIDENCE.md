@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-310 passed, 0 failed
+334 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+246 templates, 260 A4 pages inspected
+  248 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite

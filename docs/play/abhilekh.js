@@ -268,7 +268,7 @@ function normaliseSettings(v) {
   out.licences = out.licences || [];
   out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
   out.print = Object.assign({ letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }, out.print || {});
-  out.language = ['en', 'both', 'hi'].includes(out.language) ? out.language : 'en';
+  out.language = ['en', 'both', 'hi', 'mr', 'both-mr'].includes(out.language) ? out.language : 'en';
   return out;
 }
 
@@ -629,7 +629,9 @@ function buildDocNodes(doc, settings) {
   // English primary, Hindi beneath, or Hindi alone. A block without Hindi falls
   // back to English and says so, rather than printing a silent gap.
   const lang = (settings && settings.language) || 'en';
-  const hi = (b, key) => b[key + '_hi'] || '';
+  // which second language is in play: Hindi by default, Marathi when asked for
+  const second = (lang === 'mr' || lang === 'both-mr') ? 'mr' : 'hi';
+  const hi = (b, key) => b[key + '_' + second] || b[key + '_hi'] || '';
   const missingHi = new Set();
 
   const tx = (s) => {
@@ -643,7 +645,7 @@ function buildDocNodes(doc, settings) {
       const en = tx(b.text);
       const hn = tx(hi(b, 'text'));
       if (!en.trim() && !hn.trim()) continue;
-      if (lang === 'hi' && hn.trim()) {
+      if ((lang === 'hi' || lang === 'mr') && hn.trim()) {
         const h = el('h2', 'hi', hn); h.dataset.keep = 'next'; nodes.push(h);
         continue;
       }
@@ -651,18 +653,18 @@ function buildDocNodes(doc, settings) {
       const h = el('h2', '', en);
       h.dataset.keep = 'next';
       nodes.push(h);
-      if (lang === 'both' && hn.trim()) nodes.push(el('h2', 'hi', hn));
+      if ((lang === 'both' || lang === 'both-mr') && hn.trim()) nodes.push(el('h2', 'hi', hn));
     } else if (b.type === 'p') {
       const en = tx(b.text);
       const hn = tx(hi(b, 'text'));
-      if (lang === 'hi' && hn.trim()) { nodes.push(el('p', 'hi', hn)); continue; }
+      if ((lang === 'hi' || lang === 'mr') && hn.trim()) { nodes.push(el('p', 'hi', hn)); continue; }
       if (!en.trim()) continue;
       nodes.push(el('p', '', en));
-      if (lang === 'both' && hn.trim()) nodes.push(el('p', 'hi', hn));
+      if ((lang === 'both' || lang === 'both-mr') && hn.trim()) nodes.push(el('p', 'hi', hn));
     } else if (b.type === 'list') {
       const itemsEn = (b.items || []).map(i => tx(i)).filter(i => i.trim());
-      const itemsHi = (b.items_hi || []).map(i => tx(i)).filter(i => i.trim());
-      if (lang === 'hi' && itemsHi.length) {
+      const itemsHi = (b['items_' + second] || b.items_hi || []).map(i => tx(i)).filter(i => i.trim());
+      if ((lang === 'hi' || lang === 'mr') && itemsHi.length) {
         const ul = el('ul', 'hi');
         itemsHi.forEach(i => ul.appendChild(el('li', '', i)));
         nodes.push(ul);
@@ -672,7 +674,7 @@ function buildDocNodes(doc, settings) {
       const ul = el('ul');
       itemsEn.forEach(i => ul.appendChild(el('li', '', i)));
       nodes.push(ul);
-      if (lang === 'both' && itemsHi.length) {
+      if ((lang === 'both' || lang === 'both-mr') && itemsHi.length) {
         const ul2 = el('ul', 'hi');
         itemsHi.forEach(i => ul2.appendChild(el('li', '', i)));
         nodes.push(ul2);
@@ -714,7 +716,7 @@ function buildDocNodes(doc, settings) {
   if (lang !== 'en') {
     (doc.blocks || []).forEach((b, i) => {
       if (b.type === 'table') return;
-      const hasHi = (b.text_hi && String(b.text_hi).trim()) || (b.items_hi && b.items_hi.length);
+      const hasHi = (b['text_' + second] && String(b['text_' + second]).trim()) || (b['items_' + second] && b['items_' + second].length);
       const hasEn = (b.text && String(b.text).trim()) || (b.items && b.items.length);
       if (hasEn && !hasHi) missingHi.add(i);
     });
@@ -1460,7 +1462,11 @@ const SECTION_DRAW = {
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Language'));
     const langSel = h('select');
-    [['en', 'English only'], ['both', 'Bilingual — English, then Hindi beneath'], ['hi', 'Hindi only']].forEach(([v, l]) => {
+    [['en', 'English only'],
+     ['both', 'Bilingual — English, then Hindi beneath'],
+     ['hi', 'Hindi only'],
+     ['both-mr', 'Bilingual — English, then Marathi beneath'],
+     ['mr', 'Marathi only']].forEach(([v, l]) => {
       const o = h('option', { value: v }, l); if ((s.language || 'en') === v) o.selected = true; langSel.appendChild(o);
     });
     langSel.addEventListener('change', () => { s.language = langSel.value; settingsSaver(); });
@@ -1478,7 +1484,7 @@ const SECTION_DRAW = {
     });
     f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Screen language'), uiSel));
     f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Only the navigation and the document states are translated so far. The rest of the screen stays English.'));
-    f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Hindi is provided where the text has been translated — the patient rights charter today. Anything untranslated falls back to English and is listed under the export checks.'));
+    f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Hindi and Marathi are provided where the text has been translated — the patient rights charter, the consent form and the LAMA record. Anything untranslated falls back to English and is listed under the export checks.'));
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Printing'));
     f.appendChild(h('p', { class: 'small' }, 'Print on pre-printed letterhead drops the hospital logo and name from the header and starts the body lower down. The controlled-copy watermark prints on anything not yet published.'));
@@ -2499,7 +2505,8 @@ function validate(doc, s) {
 
   if ((s.language || 'en') !== 'en') {
     const bh = buildDocNodes(doc, s).missingHi || [];
-    out.push({ ok: bh.length === 0, label: bh.length ? `${bh.length} block(s) have no Hindi yet` : 'Hindi present for every block' });
+    const nm = (s.language === 'mr' || s.language === 'both-mr') ? 'Marathi' : 'Hindi';
+    out.push({ ok: bh.length === 0, label: bh.length ? `${bh.length} block(s) have no ${nm} yet` : `${nm} present for every block` });
   }
 
   const hasContent = (doc.blocks || []).some(b => (b.text && b.text.trim()) || (b.items && b.items.length) || (b.type === 'table'));

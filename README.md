@@ -37,13 +37,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
-| Language | English / bilingual / Hindi, Devanagari bundled offline, screen-language switch |
+| Language | English / Hindi / Marathi, bilingual either way, Devanagari bundled offline |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 325 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 334 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -85,7 +85,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
 - The bundled repertory is Boericke 1927, public domain, digitised from homeoint.org and compiled by Dr Momin; the attribution sits in `data/SOURCE.md`.
-- Hindi is translated for the patient rights charter, the consent form and the LAMA record. Everything else falls back to English and the export gate lists it.
+- Hindi and Marathi are translated for the patient rights charter, the consent form and the LAMA record. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
 ## Licence
