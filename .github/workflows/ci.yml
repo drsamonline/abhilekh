@@ -20,14 +20,19 @@ jobs:
         run: |
           node -e "
           const A = require('./docs/play/abhilekh.js');
-          const packs = require('fs').readdirSync('docs/play/packs').filter(f => f.endsWith('.pack.js'));
-          let bad = 0;
+          const fs = require('fs');
+          const packs = fs.readdirSync('docs/play/packs').filter(f => f.endsWith('.pack.js'));
+          let bad = 0, checked = 0;
           for (const f of packs) {
+            const src = fs.readFileSync('docs/play/packs/' + f, 'utf8');
+            if (!src.includes('var PACK = ')) { console.log(f + ': dataset, not a standard pack — skipped'); continue; }
             const p = require('./docs/play/packs/' + f);
             const errs = A.validatePack(p);
+            checked++;
             if (errs.length) { bad++; console.error(f + ': ' + errs.join('; ')); }
             else console.log(f + ': ok (' + p.templates.length + ' templates)');
           }
+          console.log(checked + ' standard packs checked');
           process.exit(bad ? 1 : 0);
           "
       - name: every script the page names exists

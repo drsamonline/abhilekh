@@ -14,6 +14,9 @@ packs_dir = root / "docs/play/packs"
 packs = []
 for f in sorted(packs_dir.glob("*.pack.js")):
     src = f.read_text()
+    # only the standard packs carry `var PACK =`; the repertory pack is a dataset
+    if "var PACK = " not in src:
+        continue
     start = src.index("var PACK = ") + len("var PACK = ")
     end = src.index(";\n  if (typeof module")
     p = json.loads(src[start:end])
