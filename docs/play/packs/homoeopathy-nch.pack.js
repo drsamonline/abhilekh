@@ -7802,7 +7802,9 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Your medicine"
+     "text": "1. Your medicine",
+     "text_hi": "1. आपकी दवा",
+     "text_mr": "1. तुमचे औषध"
     },
     {
      "type": "table",
@@ -7835,7 +7837,9 @@
     },
     {
      "type": "h2",
-     "text": "2. How to take it"
+     "text": "2. How to take it",
+     "text_hi": "2. इसे कैसे लें",
+     "text_mr": "2. ते कसे घ्यावे"
     },
     {
      "type": "list",
@@ -7845,20 +7849,38 @@
       "Keep the bottle closed and away from strong smells, heat and direct sunlight.",
       "Do not touch the pills with your fingers; tip them into the cap."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "गोलियों को जीभ के नीचे रखें और उन्हें घुलने दें।",
+      "इन्हें खाने, चाय या कॉफी के साथ न लें; दोनों तरफ से 15 मिनट का अंतर रखें।",
+      "बोतल को बंद रखें और तेज़ गंध, गर्मी और सीधी धूप से दूर रखें।",
+      "गोलियों को अपनी उंगलियों से न छुएं; उन्हें ढक्कन में डाल दें।"
+     ],
+     "items_mr": [
+      "गोळ्या जिभेखाली ठेवा आणि त्या विरघळू द्या.",
+      "त्या अन्न, चहा किंवा कॉफीसोबत घेऊ नका; १५ मिनिटे आधी आणि नंतर काहीही खाऊ नका.",
+      "बाटली बंद ठेवा आणि तीव्र वास, उष्णता आणि थेट सूर्यप्रकाशापासून दूर ठेवा.",
+      "गोळ्यांना बोटांनी स्पर्श करू नका; त्या टोपात ओता."
+     ]
     },
     {
      "type": "h2",
-     "text": "3. What to expect"
+     "text": "3. What to expect",
+     "text_hi": "3. क्या उम्मीद करें",
+     "text_mr": "3. काय अपेक्षा करावी"
     },
     {
      "type": "p",
      "text": "In the first few days your symptoms may worsen briefly before they improve. This is expected and usually passes. If it is severe, or if you develop something new, contact us.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "शुरुआती कुछ दिनों में आपके लक्षण बेहतर होने से पहले थोड़े समय के लिए बिगड़ सकते हैं। यह सामान्य है और आमतौर पर ठीक हो जाता है। यदि यह गंभीर है, या आपको कोई नई समस्या महसूस होती है, तो हमसे संपर्क करें।",
+     "text_mr": "पहिल्या काही दिवसांत तुमची लक्षणे सुधारण्यापूर्वी थोड्या काळासाठी वाढू शकतात. हे अपेक्षित आहे आणि सहसा निघून जाते. जर ते तीव्र असेल, किंवा तुम्हाला काही नवीन लक्षणे दिसली, तर आमच्याशी संपर्क साधा."
     },
     {
      "type": "h2",
-     "text": "4. When to come back"
+     "text": "4. When to come back",
+     "text_hi": "4. कब वापस आएं",
+     "text_mr": "4. कधी परत यावे"
     },
     {
      "type": "table",
@@ -7901,7 +7923,9 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़",
+     "text_mr": "1. रुग्ण"
     },
     {
      "type": "table",
@@ -7930,7 +7954,9 @@
     },
     {
      "type": "h2",
-     "text": "2. Medicines"
+     "text": "2. Medicines",
+     "text_hi": "2. दवाएं",
+     "text_mr": "2. औषधे"
     },
     {
      "type": "table",
@@ -7960,7 +7986,9 @@
     },
     {
      "type": "h2",
-     "text": "3. Instructions"
+     "text": "3. Instructions",
+     "text_hi": "3. निर्देश",
+     "text_mr": "3. सूचना"
     },
     {
      "type": "list",
@@ -7970,7 +7998,19 @@
       "Bring this sheet and your case file to the follow-up.",
       "If you cannot get the medicine, contact the pharmacy before stopping."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "ऊपर लिखे समय पर दवा लें।",
+      "बेहतर महसूस होने पर भी इसे बीच में न छोड़ें।",
+      "फॉलो-अप के लिए इस शीट और अपनी केस फाइल को साथ लाएं।",
+      "यदि आपको दवा नहीं मिल पाती है, तो इसे छोड़ने से पहले फार्मेसी से संपर्क करें।"
+     ],
+     "items_mr": [
+      "वरील वेळेनुसार औषध घ्या.",
+      "तुम्हाला बरे वाटत असल्यामुळे लवकर थांबवू नका.",
+      "फॉलो-अपसाठी ही चिठ्ठी आणि तुमची केस फाईल सोबत आणा.",
+      "जर तुम्हाला औषध मिळत नसेल, तर थांबवण्यापूर्वी फार्मसीशी संपर्क साधा."
+     ]
     },
     {
      "type": "evidence",

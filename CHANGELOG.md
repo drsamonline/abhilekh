@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(fifteenth build of the day)
+(sixteenth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -23,6 +23,8 @@
 - **Compile actions** — the action-taken report the brief asks for, read out of the action tables already sitting in committee minutes. Columns are recognised by their headers, so it works for minutes written before this feature existed.
 - **10 more Homoeopathy templates** — patient feedback survey, complaint reply letter, referral-in register, lecture schedule, student attendance, internal assessment, faculty leave, infection surveillance, drug recall, photography consent. 66 in that pack.
 - **24 more Homoeopathy templates, reaching the 90-template target** — NCH compliance checklist, department inventory, annual submission file, PG research, publications, library, student leave; chronic case record, patient leaflet, discharge medication instructions, referral reply; prescription audit, narcotic register, temperature log; wound care, catheter care; mortality review, audit plan; statutory calendar, distribution list, obsolete archive; training needs, immunisation, equipment inventory.
+- **Patient leaflet and discharge instructions translated** into Hindi and Marathi — the two sheets a patient actually takes home.
+- **Translation coverage** on the Coverage screen: blocks translated per pack, counted rather than estimated. The Homoeopathy pack stands at 19 of 436 blocks in Hindi.
 - **Marathi** — a fifth document language alongside English, Hindi and the two bilingual modes. The same Devanagari font serves it, and the patient rights charter, the consent form and the LAMA record are translated.
 - **Boericke's Clinical Repertory bundled** — 5,415 rubrics and 1,461 remedies from the 1927 text, digitised from homeoint.org, compiled by Dr Momin and reused with attribution. 604 KB, loaded only when someone opens a repertorisation panel.
 - **Repertory search** — by word and chapter, with the heading kept on every rubric because the source stores a two-level tree and "of death" alone would never be found.

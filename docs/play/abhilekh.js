@@ -2051,6 +2051,31 @@ async function renderCoverage(main) {
   bar.appendChild(sel);
   main.appendChild(bar);
 
+  // ---- translation coverage, shown for every pack
+  const tstats = translationStats(packs);
+  const tCard = h('div', { class: 'card' });
+  tCard.appendChild(h('h2', {}, 'Translation coverage'));
+  tCard.appendChild(h('p', { class: 'small' }, 'Counted from the blocks in each pack. Tables are not translated yet, so they are left out of the denominator.'));
+  const tTable = h('table', { class: 'tbl' });
+  const tHead = h('thead'); const tHr = h('tr');
+  ['Pack', 'Templates', 'Blocks', 'Hindi', 'Marathi', 'Documents with Hindi'].forEach(x => tHr.appendChild(h('th', {}, x)));
+  tHead.appendChild(tHr); tTable.appendChild(tHead);
+  const tBody = h('tbody');
+  tstats.forEach(r => {
+    const tr = h('tr');
+    tr.appendChild(h('td', {}, r.name));
+    tr.appendChild(h('td', {}, String(r.templates)));
+    tr.appendChild(h('td', {}, String(r.blocks)));
+    tr.appendChild(h('td', {}, r.hi + ' · ' + r.hiPct + '%'));
+    tr.appendChild(h('td', {}, r.mr + ' · ' + r.mrPct + '%'));
+    tr.appendChild(h('td', {}, r.docsHi + ' of ' + r.templates));
+    tBody.appendChild(tr);
+  });
+  tTable.appendChild(tBody);
+  tCard.appendChild(tTable);
+  main.appendChild(tCard);
+
+
   const body = h('div');
   main.appendChild(body);
 
@@ -2715,6 +2740,39 @@ function scoreRepertorisation(rubrics) {
   }));
   rows.sort((a, b) => b.total - a.total || b.coverage - a.coverage || a.remedy.localeCompare(b.remedy));
   return rows;
+}
+
+/* ---------------------------------------------------------------- translations */
+// What is translated and what is not, counted rather than estimated, so the
+// remaining work is a number somebody can plan against.
+function translationStats(packs) {
+  const out = [];
+  (packs || []).forEach(pk => {
+    let blocks = 0, hi = 0, mr = 0, docsHi = 0, docsMr = 0;
+    (pk.templates || []).forEach(t => {
+      let anyHi = false, anyMr = false;
+      (t.blocks || []).forEach(b => {
+        if (b.type === 'table') return;                    // tables are not translated yet
+        const hasEn = (b.text && String(b.text).trim()) || (b.items && b.items.length);
+        if (!hasEn) return;
+        blocks++;
+        const h = (b.text_hi && String(b.text_hi).trim()) || (b.items_hi && b.items_hi.length);
+        const m = (b.text_mr && String(b.text_mr).trim()) || (b.items_mr && b.items_mr.length);
+        if (h) { hi++; anyHi = true; }
+        if (m) { mr++; anyMr = true; }
+      });
+      if (anyHi) docsHi++;
+      if (anyMr) docsMr++;
+    });
+    out.push({
+      id: pk.id, name: pk.name, templates: (pk.templates || []).length,
+      blocks, hi, mr,
+      docsHi, docsMr,
+      hiPct: blocks ? Math.round((hi / blocks) * 100) : 0,
+      mrPct: blocks ? Math.round((mr / blocks) * 100) : 0
+    });
+  });
+  return out;
 }
 
 /* ---------------------------------------------------------------- repertory data */
@@ -3440,7 +3498,7 @@ async function startApp(app) {
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
-    loadRepertory, searchRepertory, rubricToCase,
+    loadRepertory, searchRepertory, rubricToCase, translationStats,
     getOverrides, saveOverrides, saveTemplateOverride, clearTemplateOverride, applyOverrides, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot

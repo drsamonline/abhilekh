@@ -37,13 +37,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
-| Language | English / Hindi / Marathi, bilingual either way, Devanagari bundled offline |
+| Language | English / Hindi / Marathi, bilingual either way; coverage counted per pack |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 334 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 345 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

@@ -96,6 +96,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D84 | Clinical | Boericke 1927 bundled: 5,415 rubrics, 1,461 remedies, loaded on demand | 12 assertions + browser run |
 | D85 | Clinical | Repertory search by word and chapter, add with a grade, ranking updates live | browser run |
 | D86 | Language | Marathi as a document language, five modes: English, Hindi, Marathi, and two bilingual | 9 assertions + PDF |
+| D87 | Language | Patient leaflet and discharge instructions translated into Hindi and Marathi | PDF render |
+| D88 | Analysis | Translation coverage counted per pack, so the remaining work is a number | 10 assertions + browser run |
 
 ---
 
@@ -295,9 +297,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 86 |
+| Done | 88 |
 | Left | 8 |
-| Enhancements | 103 — 25 shipped, 5 partial, 73 open |
+| Enhancements | 103 — 26 shipped, 5 partial, 72 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

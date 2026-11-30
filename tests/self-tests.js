@@ -526,6 +526,21 @@ async function main() {
   eq("no rubrics scores nothing", A.scoreRepertorisation([]).length, 0);
   eq("remedy names are normalised", A.normaliseRemedy("  nat mur "), "NAT MUR");
 
+  section("translation stats");
+  var ts = A.translationStats([PACK, SHCO]);
+  eq("one row per pack", ts.length, 2);
+  ok("blocks are counted", ts[0].blocks > 100, "got " + ts[0].blocks);
+  ok("Hindi is counted", ts[0].hi > 0);
+  ok("Marathi is counted", ts[0].mr > 0);
+  ok("Hindi covers more than Marathi so far", ts[0].hi >= ts[0].mr);
+  ok("the percentage is a share of the blocks", ts[0].hiPct === Math.round((ts[0].hi / ts[0].blocks) * 100));
+  ok("documents with Hindi are counted", ts[0].docsHi > 0 && ts[0].docsHi <= ts[0].templates);
+  eq("a pack with no translation counts zero", A.translationStats([{ id: "x", name: "X", templates: [{ id: "a", blocks: [{ type: "p", text: "hello" }] }] }])[0].hi, 0);
+  eq("tables are left out of the denominator",
+    A.translationStats([{ id: "x", name: "X", templates: [{ id: "a", blocks: [{ type: "table", cols: ["a"], rows: [["b"]] }] }] }])[0].blocks, 0);
+  ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
+  ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
+
   section("marathi");
   var charter2 = SHCO.templates.find(t => t.id === "shco-rights");
   ok("the charter carries Marathi", charter2.blocks.some(b => b.items_mr && b.items_mr.length));
