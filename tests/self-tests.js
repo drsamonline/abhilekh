@@ -541,6 +541,18 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("roles");
+  eq("four roles exist", Object.keys(A.ROLE_PERMS).length, 4);
+  ok("an admin can do everything", ["read","edit","transition","publish","settings","delete","export"].every(p => A.ROLE_PERMS.admin.includes(p)));
+  ok("a viewer cannot edit", !A.ROLE_PERMS.viewer.includes("edit"));
+  ok("a viewer cannot change settings", !A.ROLE_PERMS.viewer.includes("settings"));
+  ok("a department head can edit but not publish", A.ROLE_PERMS.dept_head.includes("edit") && !A.ROLE_PERMS.dept_head.includes("publish"));
+  ok("a quality manager can publish", A.ROLE_PERMS.qm.includes("publish"));
+  eq("an unknown role falls back to viewer", A.permsFor("nonsense").join(","), A.ROLE_PERMS.viewer.join(","));
+  eq("role labels are human", A.roleLabel("dept_head"), "Department Head");
+  ok("with no session everything is allowed (single-user mode)", A.can("settings"));
+  eq("no session means no user", A.currentUser(), null);
+
   section("repertory sources");
   eq("one graded source ships", A.REP_SOURCES.length, 1);
   eq("the shipped source is graded", A.REP_SOURCES[0].graded, true);

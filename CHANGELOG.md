@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.1 — 2026-11-30
+
+The hosted build could get stuck on an old version, and the app had no idea who was using it.
+
+- **Service worker split** — network-first for html, js and css; cache-first only for fonts and icons. The first version was cache-first for everything under a fixed cache name, so anyone who opened the site once kept that build for good. That is why the online demo looked like it had fewer options than the desktop app: it was an older build. The page now reloads itself when a new worker takes over.
+- **Four roles** — Admin, Quality Manager, Department Head, Viewer. A Viewer cannot edit or open settings; a Department Head cannot publish. With no users added the app stays in single-user mode and asks nothing.
+- **Users with optional PIN** — sign-in screen, name and role in the header, sign out, every change recorded against the name in the audit log.
+
+### Honest limit
+
+The role gate is local. It stops a viewer editing by accident and records who did what; it does not stop someone with the machine and the developer tools. Said so on the Users screen and in the README.
+
 ## 0.9.0 — 2026-11-30
 
 (final build of the day)

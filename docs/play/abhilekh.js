@@ -254,6 +254,7 @@ const DEFAULT_SETTINGS = {
   people: [], departments: [], committees: [], licences: [],
   numbering: { prefix: '', counters: {} },
   actingAs: { name: '', role: '' },
+  users: [],
   print: { letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' },
   language: 'en'
 };
@@ -267,6 +268,7 @@ function normaliseSettings(v) {
   out.committees = (out.committees || []).map(c => Object.assign({ members: [] }, c, { members: Array.isArray(c.members) ? c.members : [] }));
   out.licences = out.licences || [];
   out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
+  out.users = Array.isArray(out.users) ? out.users : [];
   out.print = Object.assign({ letterhead: false, letterheadOffsetMm: 35, watermark: 'auto' }, out.print || {});
   out.language = ['en', 'both', 'hi', 'mr', 'both-mr'].includes(out.language) ? out.language : 'en';
   return out;
@@ -387,6 +389,78 @@ async function verifyChain(entries) {
   }
   return { ok: true, count: all.length };
 }
+
+/* ---------------------------------------------------------------- people & roles */
+// The brief asks for four roles. There is no server, so this is honest about what
+// it is: a local gate that keeps a viewer from editing and records who did what.
+// It is not a defence against someone with the machine and the developer tools —
+// that is stated in the README and in Settings → Users.
+const ROLE_PERMS = {
+  admin: ['read', 'edit', 'transition', 'publish', 'settings', 'delete', 'export'],
+  qm: ['read', 'edit', 'transition', 'publish', 'export'],
+  dept_head: ['read', 'edit', 'transition', 'export'],
+  viewer: ['read', 'export']
+};
+
+const ROLE_LABEL = { admin: 'Admin', qm: 'Quality Manager', dept_head: 'Department Head', viewer: 'Viewer' };
+
+let SESSION = null;   // { id, name, role }
+
+function permsFor(role) { return ROLE_PERMS[role] || ROLE_PERMS.viewer; }
+function can(perm) {
+  if (!SESSION) return true;                     // no users set up: single-user mode
+  return permsFor(SESSION.role).indexOf(perm) !== -1;
+}
+function roleLabel(role) { return ROLE_LABEL[role] || role; }
+
+async function hashPin(pin, salt) {
+  const enc = new TextEncoder();
+  const data = enc.encode(salt + ':' + String(pin));
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return b64FromBytes(buf);
+}
+
+async function addUser(user) {
+  const s = await getSettings();
+  s.users = s.users || [];
+  const salt = newSalt().slice(0, 12);
+  const rec = {
+    id: uid(),
+    name: String(user.name || '').trim(),
+    role: ROLE_PERMS[user.role] ? user.role : 'viewer',
+    department: user.department || '',
+    salt,
+    pin: user.pin ? await hashPin(user.pin, salt) : ''
+  };
+  s.users.push(rec);
+  await saveSettings(s);
+  await audit('user.add', rec.id, rec.name + ' as ' + roleLabel(rec.role));
+  return rec;
+}
+
+async function removeUser(id) {
+  const s = await getSettings();
+  s.users = (s.users || []).filter(u => u.id !== id);
+  await saveSettings(s);
+  await audit('user.remove', id, '');
+}
+
+async function signIn(name, pin) {
+  const s = await getSettings();
+  const user = (s.users || []).find(u => u.name.toLowerCase() === String(name || '').trim().toLowerCase());
+  if (!user) throw new Error('No user with that name.');
+  if (user.pin) {
+    const ok = await hashPin(pin || '', user.salt);
+    if (ok !== user.pin) throw new Error('That PIN does not match.');
+  }
+  SESSION = { id: user.id, name: user.name, role: user.role, department: user.department || '' };
+  setActor(user.name);
+  await audit('sign.in', user.id, user.name + ' (' + roleLabel(user.role) + ')');
+  return SESSION;
+}
+
+function signOut() { SESSION = null; setActor(''); }
+function currentUser() { return SESSION; }
 
 /* ---------------------------------------------------------------- overrides */
 // The admin editor writes overrides rather than editing the shipped packs, so an
@@ -1251,13 +1325,20 @@ async function renderDiff(main, id) {
 // ------------------------------------------------------------------ settings
 async function renderSettings(main) {
   const s = await getSettings();
+  if (!can('settings')) {
+    main.innerHTML = '';
+    main.appendChild(h('div', { class: 'card empty' },
+      h('h2', {}, 'Settings'),
+      h('p', {}, 'Your role is ' + roleLabel(SESSION ? SESSION.role : 'viewer') + '. Master settings are kept by an Admin.')));
+    return;
+  }
   main.innerHTML = '';
   main.appendChild(h('h1', {}, 'Master settings'));
   main.appendChild(h('p', { class: 'small' }, 'Fill once. Every document, signature block and register pulls from here.'));
 
   const tabs = h('div', { class: 'filters' });
   const body = h('div');
-  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Templates', 'Data'];
+  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Templates', 'Data'];
   let active = 'Hospital';
   const draw = () => {
     tabs.innerHTML = '';
@@ -1667,6 +1748,45 @@ const SECTION_DRAW = {
     });
     card.appendChild(list);
     card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:10px', onclick: () => { s.licences.push({ id: uid(), type: '', number: '', authority: '', expiry: '', owner: '' }); settingsSaver(); renderSettings(document.getElementById('app')); } }, '+ Add licence'));
+    return card;
+  },
+
+  Users(s) {
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, 'Users and roles'));
+    card.appendChild(h('p', { class: 'small' }, 'Admin keeps settings and users; Quality Manager creates, reviews and publishes; Department Head creates and reviews; Viewer reads and exports. With no users added the app runs in single-user mode and asks for nothing.'));
+    card.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, 'This is a local gate, not a server. It stops a viewer editing by accident and records who did what. It does not stop someone with this computer and the developer tools.'));
+
+    const list = h('div', { class: 'stack' });
+    (s.users || []).forEach(u => {
+      const row = h('div', { class: 'card tight' });
+      row.appendChild(h('div', { class: 'row between' },
+        h('div', {}, h('strong', {}, u.name), h('div', { class: 'small' }, roleLabel(u.role) + (u.department ? ' · ' + u.department : '') + (u.pin ? ' · PIN set' : ' · no PIN'))),
+        h('button', { class: 'btn sm danger', onclick: async () => {
+          if (!confirm('Remove ' + u.name + '?')) return;
+          await removeUser(u.id);
+          renderSettings(document.getElementById('app'));
+        } }, 'Remove')));
+      list.appendChild(row);
+    });
+    if (!(s.users || []).length) list.appendChild(h('p', { class: 'small' }, 'No users yet — single-user mode.'));
+    card.appendChild(list);
+
+    const f = h('div', { class: 'grid', style: 'margin-top:12px' });
+    const nm = h('input', { type: 'text', placeholder: 'Full name' });
+    const roleSel = h('select');
+    Object.keys(ROLE_LABEL).forEach(r => roleSel.appendChild(h('option', { value: r }, ROLE_LABEL[r])));
+    const pin = h('input', { type: 'password', placeholder: 'PIN (optional)' });
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Name'), nm));
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Role'), roleSel));
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'PIN'), pin));
+    card.appendChild(f);
+    card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:8px', onclick: async () => {
+      if (!nm.value.trim()) { alert('A name is required.'); return; }
+      await addUser({ name: nm.value, role: roleSel.value, pin: pin.value });
+      toast('User added');
+      renderSettings(document.getElementById('app'));
+    } }, 'Add user'));
     return card;
   },
 
@@ -2186,6 +2306,7 @@ async function renderDoc(main, id) {
       h('button', {
         class: 'btn sm',
         onclick: async () => {
+          if (!can('edit')) { alert('Your role cannot create documents.'); return; }
           if (!confirm('Create a new draft version of this document? The text is copied and the version number goes up.')) return;
           const copy = await duplicateDoc(doc, s);
           toast('New draft: ' + copy.meta.document_id + ' v' + copy.meta.version);
@@ -3468,18 +3589,46 @@ function renderLock(app) {
   app.appendChild(card);
 }
 
+function renderSignIn(app, settings) {
+  app.innerHTML = '';
+  const card = h('div', { class: 'card', style: 'max-width:460px;margin:60px auto' });
+  card.appendChild(h('h2', {}, 'Who is using this?'));
+  card.appendChild(h('p', { class: 'small' }, 'Every change is recorded against a name. Your role decides what you can do.'));
+  const sel = h('select');
+  sel.appendChild(h('option', { value: '' }, 'Choose your name'));
+  (settings.users || []).forEach(u => sel.appendChild(h('option', { value: u.name }, u.name + ' — ' + roleLabel(u.role))));
+  const pin = h('input', { type: 'password', placeholder: 'PIN, if you set one', autocomplete: 'off' });
+  const err = h('div', { class: 'small', style: 'color:var(--warn);min-height:20px;margin-top:6px' }, '');
+  const go = async () => {
+    err.textContent = '';
+    try {
+      await signIn(sel.value || (sel.options[1] && sel.options[1].value) || '', pin.value);
+      location.reload();
+    } catch (e) { err.textContent = e.message; }
+  };
+  pin.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Name'), sel));
+  card.appendChild(h('label', { class: 'field' }, h('span', {}, 'PIN'), pin));
+  card.appendChild(err);
+  card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:8px', onclick: go }, 'Sign in'));
+  app.appendChild(card);
+}
+
 async function boot() {
   if (typeof document === 'undefined') return;
   const app = document.getElementById('app');
   const meta = await encMeta();
   if (meta && !SKEY) { renderLock(app); return; }
+
+  const st = await getSettings();
+  if ((st.users || []).length && !SESSION) { renderSignIn(app, st); return; }
   await startApp(app);
 }
 
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.0';
+  const VERSION = '0.9.1';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -3524,6 +3673,18 @@ async function startApp(app) {
     }
   });
 
+  const who = document.getElementById('who');
+  if (who) {
+    if (SESSION) {
+      who.textContent = SESSION.name + ' · ' + roleLabel(SESSION.role);
+      who.style.display = '';
+      who.title = 'Signed in. Click to sign out.';
+      who.onclick = () => { if (confirm('Sign out?')) { signOut(); location.reload(); } };
+    } else {
+      who.style.display = 'none';
+    }
+  }
+
   getSettings().then(st => {
     setActor((st.actingAs || {}).name);
     setUiLang(st.uiLang || 'en');
@@ -3531,7 +3692,21 @@ async function startApp(app) {
   }).catch(() => {});
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // updateViaCache: none so the worker file itself is never served from the HTTP
+    // cache; a new worker takes over at once and the page reloads into the new build.
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+        .then(reg => {
+          let reloaded = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (reloaded) return;
+            reloaded = true;
+            location.reload();
+          });
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    });
   }
 
   route();
@@ -3548,6 +3723,7 @@ async function startApp(app) {
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
+    ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
     loadRepertory, searchRepertory, rubricToCase, translationStats, REP_SOURCES,
