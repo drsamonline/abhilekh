@@ -1,7 +1,7 @@
 {
   "repo": "abhilekh",
   "version": "0.9.0",
-  "saved_at": "2026-11-30T06:25:43Z",
+  "saved_at": "2026-11-30T06:29:22Z",
   "demo": "https://drsamonline.github.io/abhilekh/",
   "pages_pending": "Pages must be set to branch main, folder /docs",
   "standards": [
@@ -157,14 +157,14 @@
     "core_templates": 106
   },
   "work": {
-    "done_items": 74,
-    "left_items": 13,
+    "done_items": 76,
+    "left_items": 12,
     "enhancements_total": 103,
-    "enhancements_shipped": 19,
-    "enhancements_open": 84
+    "enhancements_shipped": 20,
+    "enhancements_open": 83
   },
   "tests": {
-    "assertions": 256,
+    "assertions": 276,
     "failed": 0,
     "suite": "tests/self-tests.js",
     "layout": "tests/layout-tests.js"

@@ -427,6 +427,56 @@ async function main() {
 
   eq("an unknown language falls back to English", A.getSettings && true, true);
 
+  section("search");
+  function fixture(id, title, cat, meta, blocks) {
+    return { id: id, title: title, category: cat, chapter: "X", code: "X", state: "draft",
+             meta: meta, blocks: blocks };
+  }
+  var a1 = fixture("d1", "Incident Reporting Form", "Form",
+    { document_id: "MHMCH-INC-001", document_owner: "Dr A Sharma", prepared_by: "Dr A Sharma" },
+    [{ type: "p", text: "Needle stick injury in the dressing room." }]);
+  var a2 = fixture("d2", "Quality Manual", "Manual",
+    { document_id: "MHMCH-QM-001", document_owner: "", prepared_by: "" },
+    [{ type: "table", cols: ["Item", "Value"], rows: [["Hand hygiene compliance", "82%"]] }]);
+  var pool = [a1, a2];
+
+  var rq = A.searchDocs(pool, "needle");
+  eq("a body word finds the document", rq.hits.length, 1);
+  eq("the right document is found", rq.hits[0].doc.id, "d1");
+  ok("a snippet is returned", rq.hits[0].snippet.indexOf("needle") >= 0);
+  eq("the scanned count is reported", rq.scanned, 2);
+
+  eq("a table cell is searchable", A.searchDocs(pool, "82%").hits.length, 1);
+  eq("an owner name is searchable", A.searchDocs(pool, "Sharma").hits.length, 1);
+  eq("a title match outranks a body match", A.searchDocs(pool, "manual").hits[0].doc.id, "d2");
+  eq("two terms must both match", A.searchDocs(pool, "needle manual").hits.length, 0);
+  eq("two terms that do both match are found", A.searchDocs(pool, "needle injury").hits.length, 1);
+  eq("an empty query returns nothing", A.searchDocs(pool, "  ").hits.length, 0);
+  eq("an empty query still counts the pool", A.searchDocs(pool, "").scanned, 2);
+  eq("a miss returns no hits", A.searchDocs(pool, "zzzznothing").hits.length, 0);
+  eq("search is case-insensitive", A.searchDocs(pool, "NEEDLE").hits.length, 1);
+
+  section("register compilation");
+  var form1 = JSON.parse(JSON.stringify(clean));
+  form1.id = "f1"; form1.templateId = "incident-form"; form1.packId = "p";
+  form1.meta.document_id = "X-INC-001"; form1.meta.issue_date = "2026-11-01";
+  form1.blocks = [{ type: "table", cols: ["Date", "Location", "What happened"], rows: [["01/11/2026", "Ward 2", "Fall"], ["", "", ""]] }];
+  var form2 = JSON.parse(JSON.stringify(form1));
+  form2.id = "f2"; form2.meta.document_id = "X-INC-002";
+  form2.blocks = [{ type: "table", cols: ["Date", "Location", "What happened"], rows: [["", "", ""], ["02/11/2026", "OT", "Needle stick"]] }];
+  var form3 = JSON.parse(JSON.stringify(form1));
+  form3.id = "f3"; form3.meta.document_id = "X-INC-003";
+  form3.blocks = [{ type: "table", cols: ["Date", "Location", "What happened"], rows: [["", "", ""]] }];
+
+  var reg = A.compileRegister([form1, form2, form3], "incident-form", "p");
+  eq("an untouched form adds no row", reg.count, 2);
+  eq("every form of the type is counted", reg.considered, 3);
+  ok("the register keeps the form's columns", reg.cols.includes("What happened"));
+  ok("the register adds the source document id", reg.cols[0] === "Document ID");
+  eq("the first row comes from the first form", reg.rows[0][2], "01/11/2026");
+  eq("the second row skips the blank row", reg.rows[1][4], "Needle stick");
+  eq("a type with no documents compiles to nothing", A.compileRegister([], "nope", "p").count, 0);
+
   section("new version");
   var dupSrc = JSON.parse(JSON.stringify(clean));
   dupSrc.state = "published";

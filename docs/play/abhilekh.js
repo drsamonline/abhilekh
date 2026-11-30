@@ -1041,6 +1041,32 @@ async function renderHome(main) {
         h('div', {}, h('strong', {}, l.type || 'Licence'), ` — ${l.number || ''} · expires ${fmtDate(l.expiry)}`)))));
   }
 
+  const searchInput = h('input', { type: 'text', placeholder: 'Search everything written — titles, people, table cells…', style: 'margin-bottom:10px' });
+  const searchOut = h('div');
+  main.appendChild(searchInput);
+  main.appendChild(searchOut);
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    searchOut.innerHTML = '';
+    if (!q) return;
+    const r = searchDocs(docs, q);
+    if (!r.hits.length) {
+      searchOut.appendChild(h('div', { class: 'card' }, h('p', { class: 'small', style: 'margin:0' },
+        'Nothing matches in ' + r.scanned + ' document' + (r.scanned === 1 ? '' : 's') + '.')));
+      return;
+    }
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('div', { class: 'small', style: 'margin-bottom:8px' }, r.hits.length + ' of ' + r.scanned + ' documents match'));
+    r.hits.slice(0, 25).forEach(hit => {
+      card.appendChild(h('a', { class: 'check', href: `#/doc/${hit.doc.id}`, style: 'text-decoration:none;color:inherit;display:flex' },
+        h('div', { style: 'min-width:0' },
+          h('div', { style: 'font-weight:600' }, hit.doc.title),
+          h('div', { class: 'small' }, (hit.doc.meta.document_id || '') + ' · ' + hit.snippet))));
+    });
+    searchOut.appendChild(card);
+  });
+
   main.appendChild(h('div', { class: 'row between', style: 'margin:20px 0 10px' },
     h('h2', { style: 'margin:0' }, 'Recent documents'),
     h('div', { class: 'row' },
@@ -1671,6 +1697,49 @@ async function renderSet(main) {
   }, 'Print selected'));
   bar.appendChild(h('button', {
     class: 'btn',
+    onclick: async () => {
+      const withTables = docs.filter(d => (d.blocks || []).some(b => b.type === 'table'));
+      if (!withTables.length) return toast('No document with a table yet');
+      const names = [...new Set(withTables.map(d => d.title))];
+      const pick = prompt('Compile a register from which document type?\n\n' + names.slice(0, 20).map((n, i) => (i + 1) + '. ' + n).join('\n') + '\n\nType a number.', '1');
+      const idx = Number(pick) - 1;
+      if (isNaN(idx) || idx < 0 || idx >= names.length) return;
+      const title = names[idx];
+      const sample = withTables.find(d => d.title === title);
+      const reg = compileRegister(docs, sample.templateId, sample.packId);
+      if (!reg.count) return alert('None of the ' + reg.considered + ' documents of that type have a filled row yet.');
+      if (!confirm('Create a register with ' + reg.count + ' row(s) from ' + reg.considered + ' document(s)?')) return;
+
+      const newDoc = {
+        id: uid(),
+        packId: sample.packId,
+        templateId: 'register-' + sample.templateId,
+        title: 'Register — ' + title,
+        code: 'REG',
+        category: 'Register',
+        chapter: sample.chapter,
+        state: 'draft',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        meta: Object.assign({}, sample.meta, {
+          document_id: makeDocId(s, 'REG', docs.filter(d => d.code === 'REG').length + 1),
+          version: '1.0',
+          issue_date: new Date().toISOString().slice(0, 10),
+          review_date: new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10)
+        }),
+        blocks: [
+          { type: 'h2', text: '1. Register' },
+          { type: 'p', text: 'Compiled from ' + reg.count + ' of ' + reg.considered + ' documents of type "' + title + '" on ' + new Date().toLocaleDateString('en-IN') + '. The register is a copy: correcting it does not correct the source document.' },
+          { type: 'table', cols: reg.cols, rows: reg.rows }
+        ]
+      };
+      await putDoc(newDoc);
+      await audit('compile', newDoc.id, reg.count + ' rows from ' + title);
+      location.hash = '#/doc/' + newDoc.id;
+    }
+  }, 'Compile a register'));
+  bar.appendChild(h('button', {
+    class: 'btn',
     onclick: () => {
       const list = docs.filter(d => chosen.has(d.id));
       if (!list.length) return toast('Nothing selected');
@@ -2182,6 +2251,102 @@ const UI = {
 let UI_LANG = 'en';
 function setUiLang(lang) { UI_LANG = lang === 'hi' ? 'hi' : 'en'; }
 function t(key) { return (UI[UI_LANG] && UI[UI_LANG][key]) || UI.en[key] || key; }
+
+/* ---------------------------------------------------------------- search */
+// Search across what is actually written, not just titles: metadata, paragraphs,
+// list items and table cells. Client-side, no index to maintain, and it says how
+// many documents it looked at so an empty result is not mistaken for "nothing here".
+function docHaystack(doc) {
+  const parts = [doc.title, doc.category, doc.chapter, doc.code];
+  const m = doc.meta || {};
+  ['document_id', 'document_owner', 'prepared_by', 'reviewed_by', 'approved_by', 'committee', 'supersedes']
+    .forEach(k => { if (m[k]) parts.push(String(m[k])); });
+  (doc.blocks || []).forEach(b => {
+    if (b.text) parts.push(b.text);
+    if (b.text_hi) parts.push(b.text_hi);
+    if (Array.isArray(b.items)) b.items.forEach(i => parts.push(i));
+    if (Array.isArray(b.items_hi)) b.items_hi.forEach(i => parts.push(i));
+    if (Array.isArray(b.cols)) b.cols.forEach(c => parts.push(String(c)));
+    if (Array.isArray(b.rows)) b.rows.forEach(r => (r || []).forEach(c => parts.push(String(c))));
+  });
+  return parts.join(' \n ');
+}
+
+function searchDocs(docs, query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return { query: '', hits: [], scanned: (docs || []).length };
+  const terms = q.split(/\s+/).filter(Boolean);
+  const hits = [];
+  (docs || []).forEach(doc => {
+    const hay = docHaystack(doc).toLowerCase();
+    const title = String(doc.title || '').toLowerCase();
+    if (!terms.every(t => hay.includes(t))) return;
+    let score = 0;
+    if (hay.includes(q)) score += 20;            // the whole phrase, as typed
+    terms.forEach(t => { if (title.includes(t)) score += 5; });
+    score += terms.filter(t => hay.includes(t)).length;
+    // a short snippet around the first term that is not in the title
+    const at = Math.max(0, hay.indexOf(terms[0]));
+    const snippet = hay.slice(Math.max(0, at - 40), at + 120).replace(/\s+/g, ' ').trim();
+    hits.push({ doc, score, snippet });
+  });
+  hits.sort((a, b) => b.score - a.score || (b.doc.updatedAt || 0) - (a.doc.updatedAt || 0));
+  return { query: q, hits, scanned: (docs || []).length };
+}
+
+/* ---------------------------------------------------------------- registers */
+// A register is not a new kind of document: it is the rows already written in the
+// forms of one type, gathered in one place. This reads them rather than asking
+// anyone to type them twice.
+function compileRegister(docs, templateId, packId) {
+  const same = (docs || []).filter(d => d.templateId === templateId && (!packId || d.packId === packId));
+  if (!same.length) return { cols: [], rows: [], count: 0, considered: 0 };
+
+  const tables = d => (d.blocks || []).filter(b => b.type === 'table' && Array.isArray(b.cols) && b.cols.length);
+  const filled = t => (t.rows || []).some(r => (r || []).some(c => String(c == null ? '' : c).trim()));
+
+  // Which table did people actually fill? Count, per table position, how many
+  // documents have a filled row there, and take the winner. A form can carry a
+  // key-and-value block and a list; the list is the one that becomes a register.
+  const scores = [];
+  same.forEach(d => {
+    tables(d).forEach((t, i) => {
+      if (!scores[i]) scores[i] = { filled: 0, cols: t.cols.slice() };
+      if (filled(t)) scores[i].filled++;
+    });
+  });
+  let best = -1, bestScore = 0;
+  scores.forEach((sc, i) => {
+    if (!sc) return;
+    if (sc.filled > bestScore || (sc.filled === bestScore && sc.cols.length > (scores[best] ? scores[best].cols.length : 0))) {
+      best = i; bestScore = sc.filled;
+    }
+  });
+  if (best < 0) return { cols: [], rows: [], count: 0, considered: same.length };
+
+  const cols = scores[best].cols;
+  const rows = [];
+  same.forEach(d => {
+    const t = tables(d)[best];
+    if (!t) return;
+    const cells = (t.rows || []).find(r => (r || []).some(c => String(c == null ? '' : c).trim()));
+    if (!cells) return;
+    const row = cols.map((_, i) => String(cells[i] == null ? '' : cells[i]).trim());
+    if (!row.some(Boolean)) return;
+    rows.push(row);
+  });
+
+  return {
+    cols: ['Document ID', 'Issued'].concat(cols),
+    rows: rows.map((r, i) => {
+      const d = same[i] || {};
+      return [(d.meta && d.meta.document_id) || '', (d.meta && d.meta.issue_date) || ''].concat(r);
+    }),
+    count: rows.length,
+    considered: same.length,
+    tableIndex: best
+  };
+}
 
 /* ---------------------------------------------------------------- duplicate */
 // To revise an approved document you make a new version, not an edit. The new one
@@ -2703,7 +2868,8 @@ async function startApp(app) {
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
-    findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
+    findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
+    searchDocs, compileRegister, docHaystack, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot
   };

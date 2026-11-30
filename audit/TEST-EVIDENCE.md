@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-256 passed, 0 failed
+276 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+212 templates, 223 A4 pages inspected
+  214 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -160,6 +169,22 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Search and registers, verified in a browser
+
+| Check | Result |
+|---|---|
+| Three incident forms seeded with filled rows | 3 |
+| Search "Ward 2" from the home screen | 3 of 3 documents match |
+| Compile a register from those forms | 3 rows, 3 documents considered |
+| Columns | Document ID, Issued, then the form's own columns |
+| Source document ID on each row | present |
+| Console errors | 0 |
+
+Two behaviours worth naming, because both look like bugs and are not:
+
+- **"Ward 2" matching three documents.** The search is AND over words, so "ward" and "2" both appear in every form. The exact phrase now ranks first; the count is honest.
+- **The register first picked a two-column key-and-value table.** It now scores each table by how many documents have a filled row there and takes the winner, which is the list people actually fill.
 
 ## New version and grace, verified in a browser
 

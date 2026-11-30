@@ -84,6 +84,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D72 | Workflow | New version: duplicates a document into a draft with the version bumped and `supersedes` set | browser run |
 | D73 | Workflow | 30-day grace: a superseded document still prints until the window closes | 7 assertions |
 | D74 | Content | 8 more Homoeopathy templates, 56 total | pack lint |
+| D75 | Search | Full-text search across titles, people, paragraphs and table cells, on the home screen | 12 assertions + browser run |
+| D76 | Automation | Compile a register from the filled rows of one document type | 8 assertions + browser run |
 
 ---
 
@@ -95,12 +97,11 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
-| L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
+| L12 | Committee minutes → action-taken report | the register compiler covers incident-style forms; minutes need their own roll-up | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
 | L22 | Admin template editor | packs are edited as JSON in the repo | L | — |
-| L23 | Full-text search across documents | not started | M | — |
 | L24 | CI running the suite | no workflow file | S | — |
 | L25 | Release artifacts (EXE, APK) | house `app-builder` not run | M | — |
 | L26 | Pages enabled | blocked: token lacks Pages permission | — | demo |
@@ -172,7 +173,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E40 | Minutes → action-taken report roll-up | the two documents are the same data | M | P1 |
+| E40 | Minutes → action-taken report roll-up — **the compiler exists**, the minutes shape does not | the two documents are the same data | S | P1 |
 | E41 | Attendance sheet generated from committee membership | removes a manual list | S | P1 |
 | E42 | Training attendance → effectiveness evaluation linkage | NABH HRM asks for the link | M | P2 |
 | E43 | Incident register that opens a CAPA in one click | closes the loop the audit looks for | M | P1 |
@@ -228,7 +229,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ~~E68~~ | ~~Passphrase encryption at rest~~ — **done in 0.9.0d** | — | — | — |
 | ~~E69~~ | ~~Auto-backup reminder~~ — **done in 0.9.0**, seven days or never | — | — | — |
 | E70 | Quota detection with a clear message before a save fails | silent loss | S | P1 |
-| E71 | Full-text index across documents (client-side) | 90 documents is past scrolling | M | P1 |
+| ~~E71~~ | ~~Full-text search across documents~~ — **done in 0.9.0h**, no index needed at this size | — | — | — |
 | E72 | Attachment store (scanned licences, certificates) | the licence register points at paper | M | P2 |
 | E73 | Cross-device move — clash detection **done**; a signed bundle is not | two PCs will drift | S | P2 |
 | E74 | Storage health panel (size used, last backup, record counts) | makes the risk visible | S | P2 |
@@ -288,9 +289,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 74 |
-| Left | 11 |
-| Enhancements | 103 — 19 shipped, 5 partial, 79 open |
+| Done | 76 |
+| Left | 10 |
+| Enhancements | 103 — 20 shipped, 6 partial, 77 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

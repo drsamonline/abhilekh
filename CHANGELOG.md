@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(seventh build of the day)
+(eighth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -18,6 +18,8 @@
 - **New version** — a published or approved document can be duplicated into a fresh draft: text copied, version bumped, `supersedes` recorded, the original left alone. The interface had been telling people to duplicate with no way to do it.
 - **30-day grace** — a superseded document still prints for thirty days, with a banner counting them down, then stops. Obsolete is immediate.
 - **8 more Homoeopathy templates** — shift handover, intake and output, fall and pressure-ulcer risk, ward cleaning, pharmacy stock, procedure consent, mortuary handover, clinical posting log. 56 in that pack.
+- **Full-text search** — across titles, document IDs, people, paragraphs, list items and table cells, from the home screen. It reports how many documents it looked at, so an empty result is not mistaken for an empty library.
+- **Compile a register** — pick a document type and the app gathers the filled rows of one table from every document of that type into a new register, with the source document ID on each row. It picks the table people actually filled, not the widest one.
 
 ### Fixed
 
