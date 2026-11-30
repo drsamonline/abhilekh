@@ -388,6 +388,63 @@ async function verifyChain(entries) {
   return { ok: true, count: all.length };
 }
 
+/* ---------------------------------------------------------------- overrides */
+// The admin editor writes overrides rather than editing the shipped packs, so an
+// upgrade can replace a pack without wiping local changes, and "reset" always has
+// something to go back to.
+async function getOverrides() {
+  if (MEM) return mem().overrides || {};
+  try { const s = await tx('kv', 'readonly'); return (await req(s.get('packOverrides'))) || {}; }
+  catch (e) { return (mem().overrides) || {}; }
+}
+
+async function saveOverrides(all) {
+  if (MEM) { mem().overrides = all; return all; }
+  try { const s = await tx('kv', 'readwrite'); await req(s.put(plain(all), 'packOverrides')); }
+  catch (e) { mem().overrides = all; }
+  return all;
+}
+
+async function saveTemplateOverride(packId, template) {
+  const all = await getOverrides();
+  all[packId] = all[packId] || { replaced: {}, added: [] };
+  // Look at the shipped packs as loaded from the scripts, not at the module cache:
+  // the cache is empty until something asks for it, and a save must not depend on
+  // what happens to have been opened first.
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const shipped = (g.ABHILEKH_PACKS || []).find(p => p.id === packId)
+    || PACKS.find(p => p.id === packId)
+    || { templates: [] };
+  const exists = (shipped.templates || []).some(t => t.id === template.id)
+    || (all[packId].added || []).some(t => t.id === template.id);
+  if (exists) all[packId].replaced[template.id] = JSON.parse(JSON.stringify(template));
+  else {
+    all[packId].added = (all[packId].added || []).filter(t => t.id !== template.id).concat([JSON.parse(JSON.stringify(template))]);
+  }
+  return saveOverrides(all);
+}
+
+async function clearTemplateOverride(packId, templateId) {
+  const all = await getOverrides();
+  if (all[packId]) {
+    delete all[packId].replaced[templateId];
+    all[packId].added = (all[packId].added || []).filter(t => t.id !== templateId);
+  }
+  return saveOverrides(all);
+}
+
+function applyOverrides(packs, overrides) {
+  return packs.map(pk => {
+    const ov = overrides && overrides[pk.id];
+    if (!ov) return pk;
+    const replaced = ov.replaced || {};
+    const added = ov.added || [];
+    const templates = pk.templates.map(t => (replaced[t.id] ? JSON.parse(JSON.stringify(replaced[t.id])) : t));
+    added.forEach(a => { if (!templates.some(t => t.id === a.id)) templates.push(JSON.parse(JSON.stringify(a))); });
+    return Object.assign({}, pk, { templates });
+  });
+}
+
 /* ---------------------------------------------------------------- passphrase */
 async function encMeta() {
   if (ENC_META) return ENC_META;
@@ -965,6 +1022,8 @@ async function loadPacks() {
   });
   if (!PACKS.length) throw new Error('The document packs are malformed — ' + bad.join('; '));
   if (bad.length) console.warn('Skipped malformed packs:', bad.join('; '));
+  const ov = await getOverrides();
+  if (ov && Object.keys(ov).length) PACKS = applyOverrides(PACKS, ov);
   return PACKS;
 }
 
@@ -1196,7 +1255,7 @@ async function renderSettings(main) {
 
   const tabs = h('div', { class: 'filters' });
   const body = h('div');
-  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Data'];
+  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Templates', 'Data'];
   let active = 'Hospital';
   const draw = () => {
     tabs.innerHTML = '';
@@ -1213,6 +1272,156 @@ async function renderSettings(main) {
 
   settingsSaver = async () => { await saveSettings(s); setActor((s.actingAs || {}).name); };
   window.__settingsDraft = s;
+}
+
+function templateEditor(s) {
+  const card = h('div', { class: 'card' });
+  card.appendChild(h('h2', {}, 'Templates'));
+  card.appendChild(h('p', { class: 'small' }, 'Add a document type, change an outline or fix a code without touching the code. Changes are stored on this device as overrides and survive an update to the shipped pack; Reset puts the shipped version back.'));
+
+  let pack = null, template = null;
+  const packSel = h('select', { style: 'min-width:240px' });
+  const tplSel = h('select', { style: 'min-width:240px;margin-left:8px' });
+  const body = h('div');
+  const bar = h('div', { class: 'filters' });
+
+  const load = async () => {
+    const packs = await loadPacks();
+    packSel.innerHTML = '';
+    packs.forEach(pk => packSel.appendChild(h('option', { value: pk.id }, pk.name)));
+    pack = packs[0];
+    paintTemplates();
+  };
+
+  const paintTemplates = () => {
+    tplSel.innerHTML = '';
+    pack.templates.forEach(t => tplSel.appendChild(h('option', { value: t.id }, t.title + ' · ' + t.code)));
+    template = pack.templates[0];
+    paintEditor();
+  };
+
+  const paintEditor = () => {
+    body.innerHTML = '';
+    if (!template) return;
+    const ovs = h('div');
+    const f = h('div', { class: 'grid' });
+    const mk = (label, key, type = 'text') => {
+      const inp = h('input', { type, value: template[key] || '' });
+      inp.addEventListener('input', () => { template[key] = inp.value; });
+      return h('label', { class: 'field', style: 'margin:0' }, h('span', {}, label), inp);
+    };
+    f.appendChild(mk('Title', 'title'));
+    f.appendChild(mk('Code', 'code'));
+    f.appendChild(mk('Category', 'category'));
+    f.appendChild(mk('Chapter', 'chapter'));
+    body.appendChild(f);
+    const sum = h('textarea', { style: 'margin-top:10px;min-height:60px' });
+    sum.value = template.summary || '';
+    sum.addEventListener('input', () => { template.summary = sum.value; });
+    body.appendChild(h('label', { class: 'field' }, h('span', {}, 'Summary'), sum));
+
+    body.appendChild(h('h3', { style: 'margin-top:16px' }, 'Blocks'));
+    const list = h('div', { class: 'stack' });
+    (template.blocks || []).forEach((b, i) => {
+      const row = h('div', { class: 'card tight' });
+      const head = h('div', { class: 'row between' },
+        h('span', { class: 'pill' }, b.type),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn sm', onclick: () => { if (i === 0) return; const t = template.blocks; [t[i-1], t[i]] = [t[i], t[i-1]]; paintEditor(); } }, '↑'),
+          h('button', { class: 'btn sm', onclick: () => { const t = template.blocks; if (i === t.length - 1) return; [t[i+1], t[i]] = [t[i], t[i+1]]; paintEditor(); } }, '↓'),
+          h('button', { class: 'btn sm danger', onclick: () => { template.blocks.splice(i, 1); paintEditor(); } }, 'Remove')));
+      row.appendChild(head);
+      if (b.type === 'table') {
+        const colsInp = h('input', { type: 'text', value: (b.cols || []).join(' | ') });
+        colsInp.addEventListener('input', () => { b.cols = colsInp.value.split('|').map(x => x.trim()).filter(Boolean); });
+        row.appendChild(h('label', { class: 'field', style: 'margin:8px 0 0' }, h('span', {}, 'Columns, separated by |'), colsInp));
+        const rowsInp = h('textarea', { style: 'min-height:70px' });
+        rowsInp.value = (b.rows || []).map(r => (r || []).join(' | ')).join('\n');
+        rowsInp.addEventListener('input', () => {
+          b.rows = rowsInp.value.split('\n').filter(l => l.trim()).map(l => l.split('|').map(x => x.trim()));
+        });
+        row.appendChild(h('label', { class: 'field', style: 'margin:8px 0 0' }, h('span', {}, 'Rows, one per line, cells separated by |'), rowsInp));
+      } else if (b.type === 'list') {
+        const items = h('textarea', { style: 'min-height:70px' });
+        items.value = (b.items || []).join('\n');
+        items.addEventListener('input', () => { b.items = items.value.split('\n').filter(x => x.trim()); });
+        row.appendChild(h('label', { class: 'field', style: 'margin:8px 0 0' }, h('span', {}, 'Items, one per line'), items));
+      } else {
+        const txt = h('textarea', { style: 'min-height:60px' });
+        txt.value = b.text || '';
+        txt.addEventListener('input', () => { b.text = txt.value; });
+        row.appendChild(h('label', { class: 'field', style: 'margin:8px 0 0' }, h('span', {}, 'Text'), txt));
+      }
+      list.appendChild(row);
+    });
+    body.appendChild(list);
+
+    body.appendChild(h('div', { class: 'filters', style: 'margin-top:10px' },
+      h('span', { class: 'small', style: 'align-self:center' }, 'Add a block:'),
+      ['h2', 'p', 'list', 'table', 'evidence'].map(kind => h('button', {
+        class: 'btn sm',
+        onclick: () => {
+          template.blocks = template.blocks || [];
+          if (kind === 'table') template.blocks.push({ type: 'table', cols: ['Column A', 'Column B'], rows: [['', '']] });
+          else if (kind === 'list') template.blocks.push({ type: 'list', items: [''] });
+          else template.blocks.push({ type: kind, text: '' });
+          paintEditor();
+        }
+      }, kind))));
+
+    const actions = h('div', { class: 'row', style: 'margin-top:14px' });
+    actions.appendChild(h('button', {
+      class: 'btn primary',
+      onclick: async () => {
+        const errs = validatePack({ id: 'x', name: 'y', templates: [template] });
+        if (errs.length) { alert('Not saved:\n\n' + errs.join('\n')); return; }
+        await saveTemplateOverride(pack.id, template);
+        toast('Saved. Reopen the library to see it.');
+        paintEditor();
+      }
+    }, 'Save this template'));
+    actions.appendChild(h('button', {
+      class: 'btn',
+      onclick: async () => {
+        if (!confirm('Reset this template to the shipped version?')) return;
+        await clearTemplateOverride(pack.id, template.id);
+        toast('Reset');
+        location.reload();
+      }
+    }, 'Reset to shipped'));
+    actions.appendChild(h('button', {
+      class: 'btn',
+      onclick: async () => {
+        const copy = JSON.parse(JSON.stringify(template));
+        copy.id = template.id + '-copy-' + Math.random().toString(36).slice(2, 6);
+        copy.title = template.title + ' (copy)';
+        copy.code = (template.code || 'DOC') + '2';
+        await saveTemplateOverride(pack.id, copy);
+        toast('Copied. Reopen this screen to edit it.');
+      }
+    }, 'Duplicate as a new type'));
+    body.appendChild(actions);
+
+    body.appendChild(h('p', { class: 'small', style: 'margin-top:10px' },
+      'Overrides live on this device only. They travel with a backup file, and they do not change the pack in the repository.'));
+  };
+
+  packSel.addEventListener('change', async () => {
+    const packs = await loadPacks();
+    pack = packs.find(p => p.id === packSel.value) || packs[0];
+    paintTemplates();
+  });
+  tplSel.addEventListener('change', () => {
+    template = pack.templates.find(t => t.id === tplSel.value) || pack.templates[0];
+    paintEditor();
+  });
+
+  bar.appendChild(packSel);
+  bar.appendChild(tplSel);
+  card.appendChild(bar);
+  card.appendChild(body);
+  load();
+  return card;
 }
 
 const SECTION_DRAW = {
@@ -1454,6 +1663,8 @@ const SECTION_DRAW = {
     card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:10px', onclick: () => { s.licences.push({ id: uid(), type: '', number: '', authority: '', expiry: '', owner: '' }); settingsSaver(); renderSettings(document.getElementById('app')); } }, '+ Add licence'));
     return card;
   },
+
+  Templates(s) { return templateEditor(s); },
 
   Data(s) {
     const card = h('div', { class: 'card' });
@@ -2967,7 +3178,8 @@ async function startApp(app) {
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
-    searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
+    searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
+    getOverrides, saveOverrides, saveTemplateOverride, clearTemplateOverride, applyOverrides, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot
   };

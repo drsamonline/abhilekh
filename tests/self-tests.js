@@ -502,6 +502,26 @@ async function main() {
   ok("a key-and-value table is not mistaken for actions", !A.looksLikeActions(["Field", "Entry"]));
   eq("a type with no action table compiles to nothing", A.compileActions([m1], "other", "p").count, 0);
 
+  section("template overrides");
+  var basePacks = [{ id: "p1", name: "P", templates: [
+    { id: "t1", code: "T1", title: "One", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "a" }] },
+    { id: "t2", code: "T2", title: "Two", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "b" }] }
+  ] }];
+
+  var ov = { p1: { replaced: { t1: { id: "t1", code: "T1", title: "One edited", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "changed" }] } },
+                  added: [{ id: "t3", code: "T3", title: "Three", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "c" }] }] } };
+  var applied = A.applyOverrides(basePacks, ov);
+  eq("the edited template replaces the shipped one", applied[0].templates[0].title, "One edited");
+  eq("the shipped template is not mutated", basePacks[0].templates[0].title, "One");
+  eq("an added template appears", applied[0].templates.length, 3);
+  eq("the untouched template is kept", applied[0].templates[1].title, "Two");
+  ok("the applied pack is still valid", A.validatePack(applied[0]).length === 0);
+
+  eq("no overrides means the pack is untouched", A.applyOverrides(basePacks, {})[0].templates.length, 2);
+  eq("an override for another pack is ignored", A.applyOverrides(basePacks, { zzz: ov.zzz })[0].templates.length, 2);
+  ok("an added template with a duplicate id is not added twice",
+    A.applyOverrides(basePacks, { p1: { added: [{ id: "t1", title: "dupe" }] } })[0].templates.length === 2);
+
   section("new version");
   var dupSrc = JSON.parse(JSON.stringify(clean));
   dupSrc.state = "published";

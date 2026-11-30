@@ -88,6 +88,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D76 | Automation | Compile a register from the filled rows of one document type | 8 assertions + browser run |
 | D77 | Automation | Compile an action-taken report from the action tables in committee minutes | 11 assertions + browser run |
 | D78 | Content | 10 more Homoeopathy templates, 66 total | pack lint |
+| D79 | Admin | Template editor: edit, add, reorder and duplicate document types without touching code | 8 assertions + browser run |
+| D80 | Admin | Overrides stored locally, applied over the shipped pack, resettable | browser run |
 
 ---
 
@@ -102,7 +104,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
-| L22 | Admin template editor | packs are edited as JSON in the repo | L | — |
 | L24 | CI running the suite | no workflow file | S | — |
 | L25 | Release artifacts (EXE, APK) | house `app-builder` not run | M | — |
 | L26 | Pages enabled | blocked: token lacks Pages permission | — | demo |
@@ -265,10 +266,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E91 | No-code template editor with block insertion | the brief asks for it | L | P1 |
+| ~~E91~~ | ~~No-code template editor with block insertion~~ — **done in 0.9.0k** | — | — | — |
 | E92 | Token registry editor | adding a field needs a code change today | M | P1 |
 | E93 | Brand kit: letterhead, fonts, colours per hospital | multi-site use | M | P2 |
-| E94 | Template versioning and rollback | templates change too | M | P2 |
+| E94 | Template versioning and rollback — **reset to shipped exists**, a history does not | templates change too | S | P2 |
 | E95 | Import/export a template set between installs | share with a peer institution | S | P2 |
 
 ### 3.14 Engineering and release
@@ -290,9 +291,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 78 |
+| Done | 80 |
 | Left | 9 |
-| Enhancements | 103 — 21 shipped, 5 partial, 77 open |
+| Enhancements | 103 — 22 shipped, 5 partial, 76 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

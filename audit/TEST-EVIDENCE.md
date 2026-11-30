@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-287 passed, 0 failed
+295 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+222 templates, 234 A4 pages inspected
+  224 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -187,6 +196,18 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Template editor, verified in a browser
+
+| Check | Result |
+|---|---|
+| Templates tab renders | yes, Save / Reset / Duplicate present |
+| Editing a title and saving | override written for `quality-manual` in `homoeopathy-nch` |
+| Library after a reload | shows **EDITED Quality Manual** in first position |
+| Reset to shipped | title returns to **Quality Manual** |
+| Console errors | 0 |
+
+One defect found by running it: saving an override looked up the shipped pack in a module cache that is empty until something opens the library, so an edit made first was filed as a *new type* and never appeared. It now reads the packs as loaded from the scripts.
 
 ## Action roll-up, verified against the real committee template
 
