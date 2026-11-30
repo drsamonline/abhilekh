@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.7.0 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.8.0 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -56,6 +56,11 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D44 | Analysis | Per-chapter element and core counts for NABH 6 and AYUSH, with the source discrepancy recorded | 7 assertions |
 | D45 | Content | Homoeopathy depth: 12 more templates, 38 total | pack lint |
 | D46 | Content | 194 templates, 205 A4 pages | layout suite |
+| D47 | Workflow | Six states with legal transitions and an audit entry per move | 22 assertions |
+| D48 | Workflow | Publishing supersedes the previous published version automatically | browser run |
+| D49 | Workflow | Export blocked for superseded and obsolete documents | browser run |
+| D50 | Workflow | Locked editing once approved, so approval cannot be edited away | 22 assertions |
+| D51 | Reminders | `.ics` calendar with review dates and licence expiries, 30 and 90 day alarms | 7 assertions |
 
 ---
 
@@ -69,9 +74,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
-| L14 | Licence and review reminders (.ics export) | data model exists, no UI | S | — |
 | L15 | Version diff view | not started | M | — |
-| L16 | Supersession and 30-day grace | not started | M | L15 |
 | L17 | Document ID collision detection on import | local counter only | S | — |
 | L18 | Encryption at rest with a passphrase | Web Crypto planned, not built | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
@@ -154,7 +157,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | E41 | Attendance sheet generated from committee membership | removes a manual list | S | P1 |
 | E42 | Training attendance → effectiveness evaluation linkage | NABH HRM asks for the link | M | P2 |
 | E43 | Incident register that opens a CAPA in one click | closes the loop the audit looks for | M | P1 |
-| E44 | Licence register with a dashboard countdown and `.ics` export | email is impossible offline | S | P1 |
+| E44 | Licence register with `.ics` export — **done**; the on-screen countdown is not | email is impossible offline | S | P1 |
 | E45 | Register totals (how many incidents this quarter) | registers are read for counts | M | P2 |
 | E46 | Duplicate a document with a new serial | annual policies are near-copies | S | P2 |
 
@@ -162,10 +165,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E47 | Full state machine Draft → Under Review → Approved → Published → Superseded → Obsolete | only draft/final exists | M | P1 |
-| E48 | Role-gated transitions with actor recorded | the audit expects it | M | P1 |
+| ~~E47~~ | ~~Full state machine~~ — **done in 0.8.0** | — | — | — |
+| E48 | Role-gated transitions — transitions and the audit actor exist, the role gate does not | the audit expects a named approver | S | P1 |
 | E49 | Version diff before approval, block by block | the brief asks for it | M | P1 |
-| E50 | Supersession on publish, 30-day grace, then download disabled | the brief asks for it | M | P1 |
+| E50 | Supersession on publish — **done**; the 30-day grace window is not | the brief asks for both | S | P1 |
 | E51 | Unlock request that writes an audit entry | documents will need edits | S | P2 |
 | E52 | Bulk state change for a set | annual review of 90 documents | S | P2 |
 
@@ -266,9 +269,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 46 |
-| Left | 19 |
-| Enhancements | 103 — 7 shipped, 96 open |
+| Done | 51 |
+| Left | 17 |
+| Enhancements | 103 — 10 shipped, 93 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |
@@ -277,8 +280,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Order | Item | Why first |
 |---|---|---|
-| 1 | E01 four-way element categories | the coverage screen counts elements but cannot weight Core against Commitment yet |
+| 1 | L09 PDFs inside the ZIP | the archive carries JSON, not PDFs |
 | 2 | L06 the remaining Homoeopathy templates | 38 of ~90 built |
-| 3 | L09 PDFs inside the ZIP | the archive carries JSON, not PDFs |
+| 3 | E48 role gate on transitions | the state machine exists, the approver does not |
 | 4 | E11 repertorisation engine | the case record has the table and no engine |
 | 5 | E47 full workflow states | draft and final are not the six states the brief asks for |

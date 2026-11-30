@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.0 — 2026-11-30
+
+The approval workflow, and reminders that survive having no server.
+
+- **Six states** — Draft, Under review, Approved, Published, Superseded, Obsolete, with the legal transitions only. An illegal move is refused, not silently applied.
+- **Publishing supersedes** — publishing a new version of a template moves the previous published one to Superseded automatically, and records which document replaced it.
+- **Export blocked** — superseded and obsolete documents cannot be printed, in the editor or in a bulk run. The bulk job skips them and says how many it skipped.
+- **Editing locked at approval** — an approved document can no longer be edited, so the approval cannot be edited away. Duplicate to revise.
+- **`.ics` reminders** — review dates and licence expiries as a calendar file, with a 30-day alarm on documents and a 90-day alarm on licences.
+- Every transition writes an audit entry with the actor.
+
+### Fixed
+
+- An assertion of mine claimed an approved document should stay editable. It should not; the test was wrong, not the code, and it now asserts the lock.
+
 ## 0.7.0 — 2026-11-30
 
 Coverage, and Homoeopathy depth.

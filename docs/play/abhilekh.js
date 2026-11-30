@@ -761,7 +761,6 @@ async function loadPack() {
   return all[0];
 }
 
-const STATE_LABEL = { draft: 'Draft', final: 'Finalised' };
 
 // ------------------------------------------------------------------ home
 async function renderHome(main) {
@@ -813,7 +812,19 @@ async function renderHome(main) {
 
   main.appendChild(h('div', { class: 'row between', style: 'margin:20px 0 10px' },
     h('h2', { style: 'margin:0' }, 'Recent documents'),
-    h('a', { class: 'btn', href: '#/library' }, 'New from library')));
+    h('div', { class: 'row' },
+      h('button', {
+        class: 'btn sm',
+        onclick: () => {
+          try {
+            const ics = buildICS(docs, settings);
+            const g = typeof self !== 'undefined' ? self : window;
+            g.Export.save('abhilekh-reminders.ics', ics, 'text/calendar');
+            toast('Calendar file written');
+          } catch (e) { alert(e.message); }
+        }
+      }, 'Reminders (.ics)'),
+      h('a', { class: 'btn sm', href: '#/library' }, 'New from library'))));
 
   if (!docs.length) {
     main.appendChild(h('div', { class: 'card empty' },
@@ -828,7 +839,9 @@ async function renderHome(main) {
 }
 
 function docRow(d) {
-  const pill = h('span', { class: `pill ${d.state === 'final' ? 'final' : 'draft'}` }, STATE_LABEL[d.state] || 'Draft');
+  const st = docState(d);
+  const cls = st === 'published' ? 'final' : (st === 'draft' ? 'draft' : 'warn');
+  const pill = h('span', { class: `pill ${cls}` }, STATE_LABEL[st] || 'Draft');
   return h('a', { class: 'card tight row between', href: `#/doc/${d.id}`, style: 'text-decoration:none;color:inherit;margin:0' },
     h('div', { style: 'min-width:0' },
       h('div', { style: 'font-weight:600' }, d.title),
@@ -1227,9 +1240,13 @@ async function renderSet(main) {
     onclick: () => {
       const list = docs.filter(d => chosen.has(d.id));
       if (!list.length) return toast('Nothing selected');
-      const bad = list.filter(d => validate(d, s).some(i => !i.ok));
+      const blocked = list.filter(d => !canExport(d));
+      const printList = list.filter(d => canExport(d));
+      if (!printList.length) return toast('Every selected document is superseded or obsolete');
+      if (blocked.length) toast(blocked.length + ' superseded or obsolete document(s) skipped');
+      const bad = printList.filter(d => validate(d, s).some(i => !i.ok));
       if (bad.length && !confirm(bad.length + ' document(s) are not finalised. Print them anyway?')) return;
-      printMany(list, s);
+      printMany(printList, s);
     }
   }, 'Print selected'));
   bar.appendChild(h('button', {
@@ -1260,7 +1277,7 @@ async function renderSet(main) {
         cb,
         h('div', { style: 'flex:1;min-width:0' },
           h('div', { style: 'font-weight:600' }, d.title),
-          h('div', { class: 'small' }, `${d.meta.document_id} · ${d.chapter} · ${d.state === 'final' ? 'finalised' : 'draft'}`)),
+          h('div', { class: 'small' }, `${d.meta.document_id} · ${d.chapter} · ${STATE_LABEL[docState(d)]}`)),
         h('a', { class: 'btn sm', href: `#/preview/${d.id}` }, 'Preview')));
     });
   };
@@ -1359,10 +1376,36 @@ async function renderDoc(main, id) {
   head.appendChild(h('div', {},
     h('h1', { style: 'margin:0;font-size:1.25rem' }, doc.title),
     h('div', { class: 'small' }, `${doc.meta.document_id} · v${doc.meta.version} · ${doc.category}`)));
-  head.appendChild(h('div', { class: 'row' },
-    h('a', { class: 'btn sm', href: '#/' }, 'Home'),
-    h('a', { class: 'btn sm', href: `#/preview/${doc.id}` }, 'Preview'),
-    h('button', { class: 'btn sm primary', onclick: () => openFinalise(doc, s) }, 'Finalise')));
+  const stateRow = h('div', { class: 'row', style: 'margin-top:8px' });
+  const paintState = () => {
+    stateRow.innerHTML = '';
+    const st = docState(doc);
+    stateRow.appendChild(h('span', { class: `pill ${st === 'published' ? 'final' : (st === 'draft' ? 'draft' : 'warn')}` }, STATE_LABEL[st]));
+    nextStates(doc).forEach(nx => {
+      stateRow.appendChild(h('button', {
+        class: 'btn sm' + (nx === 'published' ? ' primary' : ''),
+        onclick: async () => {
+          if (nx === 'review' || nx === 'approved' || nx === 'published') {
+            const bad = validate(doc, s).filter(i => !i.ok);
+            if (bad.length) { alert('Fix these first:\n\n' + bad.map(b => '• ' + b.label).join('\n')); return; }
+          }
+          if (nx === 'published' && !confirm('Publish this document? Any published version of the same template becomes superseded.')) return;
+          if (nx === 'superseded' || nx === 'obsolete') {
+            if (!confirm('Mark this document ' + STATE_LABEL[nx].toLowerCase() + '? It can no longer be exported.')) return;
+          }
+          await setState(doc, nx);
+          toast('Moved to ' + STATE_LABEL[nx]);
+          renderDoc(document.getElementById('app'), doc.id);
+        }
+      }, '→ ' + STATE_LABEL[nx]));
+    });
+  };
+  paintState();
+  head.appendChild(h('div', {},
+    h('div', { class: 'row' },
+      h('a', { class: 'btn sm', href: '#/' }, 'Home'),
+      h('a', { class: 'btn sm', href: `#/preview/${doc.id}` }, 'Preview')),
+    stateRow));
   main.appendChild(head);
 
   const grid = h('div', { class: 'editor-grid' });
@@ -1373,8 +1416,13 @@ async function renderDoc(main, id) {
   main.appendChild(grid);
 
   // ---- blocks
+  const editable = canEdit(doc);
   const blocksCard = h('div', { class: 'card' });
   blocksCard.appendChild(h('h2', {}, 'Content'));
+  if (!editable) {
+    blocksCard.appendChild(h('div', { class: 'small', style: 'background:#fffaf4;border:1px solid #e7c7a8;border-radius:8px;padding:9px 11px;margin-bottom:10px' },
+      'This document is ' + STATE_LABEL[docState(doc)].toLowerCase() + ' and can no longer be edited. Duplicate it to make a new version.'));
+  }
   blocksCard.appendChild(h('p', { class: 'small' }, 'Click any line to edit. Marked exemplar text must be replaced or deleted before the document can be finalised.'));
   const tokenBar = h('div', { class: 'filters', style: 'margin-bottom:10px' });
   tokenBar.appendChild(h('span', { class: 'small', style: 'align-self:center' }, 'Insert:'));
@@ -1559,21 +1607,6 @@ function validate(doc, s) {
   return out;
 }
 
-function openFinalise(doc, s) {
-  const issues = validate(doc, s);
-  const bad = issues.filter(i => !i.ok);
-  if (bad.length) {
-    alert('Not ready to finalise:\n\n' + bad.map(b => '• ' + b.label).join('\n'));
-    return;
-  }
-  if (!confirm('Finalise this document? It will be marked final and locked for editing.')) return;
-  doc.state = 'final';
-  doc.finalisedAt = Date.now();
-  putDoc(doc).then(() => audit('finalise', doc.id, doc.title));
-  toast('Finalised');
-  location.hash = `#/preview/${doc.id}`;
-}
-
 // ------------------------------------------------------------------ preview
 async function renderPreviewView(main, id) {
   const [doc, s] = await Promise.all([getDoc(id), getSettings()]);
@@ -1589,8 +1622,18 @@ async function renderPreviewView(main, id) {
       h('div', { class: 'small' }, doc.title)),
     h('div', { class: 'row' },
       h('a', { class: 'btn sm', href: `#/doc/${doc.id}` }, 'Back to editor'),
-      h('button', { class: 'btn sm primary', onclick: () => { if (bad.length) { alert('Fix these first:\n\n' + bad.map(b => '• ' + b.label).join('\n')); return; } printDoc(doc, s); } }, 'Print / Save PDF')));
+      h('button', { class: 'btn sm primary', onclick: () => {
+        if (!canExport(doc)) { alert('This document is ' + STATE_LABEL[docState(doc)].toLowerCase() + ' and cannot be exported.'); return; }
+        if (bad.length) { alert('Fix these first:\n\n' + bad.map(b => '• ' + b.label).join('\n')); return; }
+        printDoc(doc, s);
+      } }, 'Print / Save PDF')));
   main.appendChild(head);
+
+  if (!canExport(doc)) {
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#d9b3a3;background:#fdf1ea' },
+      h('strong', {}, 'This document is ' + STATE_LABEL[docState(doc)].toLowerCase() + ' and cannot be exported.'),
+      h('p', { class: 'small', style: 'margin:8px 0 0' }, 'Export is blocked for superseded and obsolete documents, so an old copy cannot be printed and filed by mistake. Duplicate it to create a current version.')));
+  }
 
   if (bad.length) {
     main.appendChild(h('div', { class: 'card', style: 'border-color:#e7c7a8;background:#fffaf4' },
@@ -1612,6 +1655,75 @@ function debounce(fn, ms) {
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
+
+/* ---------------------------------------------------------------- workflow */
+// The six states the brief asks for. A document is not "done" because the text
+// is written; it is done when it has been reviewed, approved and published.
+const STATES = ['draft', 'review', 'approved', 'published', 'superseded', 'obsolete'];
+
+const STATE_LABEL = {
+  draft: 'Draft',
+  review: 'Under review',
+  approved: 'Approved',
+  published: 'Published',
+  superseded: 'Superseded',
+  obsolete: 'Obsolete',
+  final: 'Published'          // legacy value from 0.1–0.6, treated as published
+};
+
+const STATE_NEXT = {
+  draft: ['review', 'obsolete'],
+  review: ['approved', 'draft'],
+  approved: ['published', 'review'],
+  published: ['superseded', 'obsolete'],
+  superseded: ['obsolete'],
+  obsolete: [],
+  final: ['superseded', 'obsolete']
+};
+
+function docState(doc) {
+  const st = (doc && doc.state) || 'draft';
+  return st === 'final' ? 'published' : st;
+}
+
+function canExport(doc) {
+  return !['superseded', 'obsolete'].includes(docState(doc));
+}
+
+function canEdit(doc) {
+  return ['draft', 'review'].includes(docState(doc));
+}
+
+async function setState(doc, to) {
+  const from = docState(doc);
+  if (!STATES.includes(to)) throw new Error('Unknown state: ' + to);
+  if (!(STATE_NEXT[from] || []).includes(to)) throw new Error('Cannot go from ' + from + ' to ' + to);
+  doc.state = to;
+  doc.stateChangedAt = Date.now();
+  if (to === 'published') doc.publishedAt = Date.now();
+  await putDoc(doc);
+  await audit('state', doc.id, from + ' -> ' + to);
+
+  if (to === 'published') {
+    // publishing a new version supersedes the previous published one
+    const all = await listDocs();
+    for (const other of all) {
+      if (other.id === doc.id) continue;
+      if (other.templateId === doc.templateId && other.packId === doc.packId && docState(other) === 'published') {
+        other.state = 'superseded';
+        other.supersededBy = doc.id;
+        other.stateChangedAt = Date.now();
+        await putDoc(other);
+        await audit('state', other.id, 'published -> superseded by ' + doc.id);
+      }
+    }
+  }
+  return doc;
+}
+
+function nextStates(doc) {
+  return STATE_NEXT[docState(doc)] || [];
+}
 
 /* ---------------------------------------------------------------- ids & docs */
 function makeDocId(settings, code, n) {
@@ -1679,6 +1791,54 @@ function validatePack(pack) {
     });
   });
   return errors;
+}
+
+/* ---------------------------------------------------------------- reminders */
+// No server means no email. A calendar file is what actually gets looked at.
+function buildICS(docs, settings) {
+  const pad = n => String(n).padStart(2, '0');
+  const stamp = d => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+  const esc = t => String(t || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+
+  const events = [];
+  docs.forEach(d => {
+    const due = d.meta && d.meta.review_date;
+    if (!due) return;
+    const day = String(due).replace(/-/g, '');
+    events.push([
+      'BEGIN:VEVENT',
+      'UID:' + d.id + '@abhilekh',
+      'DTSTAMP:' + stamp(new Date()),
+      'DTSTART;VALUE=DATE:' + day,
+      'DTEND;VALUE=DATE:' + day,
+      'SUMMARY:' + esc('Review: ' + (d.meta.document_id || '') + ' ' + d.title),
+      'DESCRIPTION:' + esc('Document review due. Version ' + (d.meta.version || '1.0') + '. State: ' + STATE_LABEL[docState(d)] + '.'),
+      'BEGIN:VALARM', 'TRIGGER:-P30D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Review in 30 days: ' + d.title), 'END:VALARM',
+      'END:VEVENT'
+    ].join('\r\n'));
+  });
+
+  (settings.licences || []).forEach(l => {
+    if (!l.expiry) return;
+    const day = String(l.expiry).replace(/-/g, '');
+    events.push([
+      'BEGIN:VEVENT',
+      'UID:licence-' + esc(l.type) + '-' + day + '@abhilekh',
+      'DTSTAMP:' + stamp(new Date()),
+      'DTSTART;VALUE=DATE:' + day,
+      'DTEND;VALUE=DATE:' + day,
+      'SUMMARY:' + esc('Licence expires: ' + (l.type || 'Licence') + ' ' + (l.number || '')),
+      'DESCRIPTION:' + esc('Issued by ' + (l.authority || '') + '. Renewal owner: ' + (l.owner || '') + '.'),
+      'BEGIN:VALARM', 'TRIGGER:-P90D', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Licence expires in 90 days: ' + l.type), 'END:VALARM',
+      'END:VEVENT'
+    ].join('\r\n'));
+  });
+
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abhilekh//Reminders//EN',
+    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:Abhilekh reminders'
+  ].concat(events).concat(['END:VCALENDAR']).join('\r\n') + '\r\n';
 }
 
 /* ---------------------------------------------------------------- a whole set */
@@ -1804,6 +1964,7 @@ function boot() {
     auditHash, verifyChain, auditLog, audit, validateBackup,
     getSettings, saveSettings, listDocs, getDoc, putDoc, delDoc,
     exportAll, importAll, storageMode,
-    REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv, boot
+    REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
+    STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS, boot
   };
 });

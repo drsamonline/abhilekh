@@ -25,12 +25,14 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | AYUSH 1st Edition pack | 41 templates, working |
 | NABH Entry Level 2nd Edition | 19 templates, working |
 | Coverage screen | per-chapter element counts for NABH 6 and AYUSH |
+| Approval workflow | six states, supersession, export blocking |
+| Reminders | `.ics` calendar for review dates and licences |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 151 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 194 templates, 205 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 178 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 194 templates, 205 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

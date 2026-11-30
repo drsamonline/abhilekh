@@ -310,6 +310,57 @@ async function main() {
   var leaked = JSON.stringify(built.nodes.map(n => n.textContent || ""));
   ok("no raw token survives into the render", leaked.indexOf("{") === -1, leaked.slice(0, 80));
 
+  /* ---------------------------------------------------------------- workflow */
+  section("workflow");
+  eq("there are six states", A.STATES.length, 6);
+  ok("the six are the ones the brief names",
+    ["draft","review","approved","published","superseded","obsolete"].every(x => A.STATES.includes(x)));
+
+  var wf = A.shapeDoc(tpl, s, 1);
+  eq("a new document starts in draft", A.docState(wf), "draft");
+  ok("a draft may go to review", A.nextStates(wf).includes("review"));
+  ok("a draft may not jump to published", !A.nextStates(wf).includes("published"));
+  ok("a draft can be exported", A.canExport(wf));
+  ok("a draft can be edited", A.canEdit(wf));
+
+  wf.state = "review";
+  ok("a document under review can go back to draft", A.nextStates(wf).includes("draft"));
+  ok("a document under review can be approved", A.nextStates(wf).includes("approved"));
+  ok("a document under review still cannot be published directly", !A.nextStates(wf).includes("published"));
+
+  wf.state = "approved";
+  ok("an approved document can be published", A.nextStates(wf).includes("published"));
+  ok("an approved document is locked, so the approval cannot be edited away", !A.canEdit(wf));
+
+  wf.state = "published";
+  ok("a published document cannot be edited", !A.canEdit(wf));
+  ok("a published document can be exported", A.canExport(wf));
+  ok("a published document can be superseded", A.nextStates(wf).includes("superseded"));
+
+  wf.state = "superseded";
+  ok("a superseded document cannot be exported", !A.canExport(wf));
+  wf.state = "obsolete";
+  ok("an obsolete document cannot be exported", !A.canExport(wf));
+  ok("an obsolete document has nowhere to go", A.nextStates(wf).length === 0);
+
+  wf.state = "final";
+  eq("the legacy 'final' value is read as published", A.docState(wf), "published");
+
+  var threw2 = "";
+  try { await A.setState(wf, "draft"); } catch (e) { threw2 = e.message; }
+  ok("an illegal transition is refused", /Cannot go from/.test(threw2), threw2);
+
+  /* ---------------------------------------------------------------- calendar */
+  section("reminders");
+  var ics = A.buildICS([clean], settings({ licences: [{ type: "Fire NOC", number: "F/1", authority: "Fire Brigade", expiry: "2027-02-01", owner: "QM" }] }));
+  ok("the calendar has a header", ics.indexOf("BEGIN:VCALENDAR") === 0);
+  ok("the calendar closes", ics.trim().endsWith("END:VCALENDAR"));
+  ok("the document review date becomes an event", ics.indexOf("SUMMARY:Review:") > 0);
+  ok("the licence expiry becomes an event", ics.indexOf("SUMMARY:Licence expires: Fire NOC") > 0);
+  ok("the review event warns 30 days ahead", ics.indexOf("TRIGGER:-P30D") > 0);
+  ok("the licence event warns 90 days ahead", ics.indexOf("TRIGGER:-P90D") > 0);
+  eq("one document and one licence make two events", (ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+
   /* ---------------------------------------------------------------- audit chain */
   section("audit chain");
   var e1 = { at: 1, action: "create", target: "a", detail: "", actor: "u", prev: "0".repeat(64) };
