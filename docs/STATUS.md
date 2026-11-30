@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.9.1 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.9.2 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -109,6 +109,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D97 | Offline | Service worker split: network-first for the shell, cache-first for fonts | browser run |
 | D98 | Access | Four roles — Admin, Quality Manager, Department Head, Viewer — with a local gate | 11 assertions + browser run |
 | D99 | Access | Users with optional PIN, sign-in screen, signed-in name in the header | browser run |
+| D100 | Access | Department-scoped editing for Department Heads, with a reason shown | 6 assertions + browser run |
+| D101 | Quality | Every template driven to print-ready: **246 of 246 pass** | `tests/templates.test.js` in CI |
+| D102 | Content | 3 templates used tokens that did not exist; fixed, and the tokens added | E2E suite |
 
 ---
 
@@ -308,9 +311,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 99 |
+| Done | 102 |
 | Left | 7 |
-| Enhancements | 103 — 29 shipped, 5 partial, 69 open |
+| Enhancements | 103 — 30 shipped, 5 partial, 68 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

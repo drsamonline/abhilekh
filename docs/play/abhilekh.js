@@ -70,6 +70,9 @@ function buildTokenMap(settings, doc) {
   const cm = (settings.committees || []).find(c => c.name && c.name === m.committee) || {};
 
   return {
+    department: (m.department || ''),
+    grievance_officer: ((settings.people || []).find(p => p.role === 'quality_manager') || {}).name || '',
+    treating_practitioner: ((settings.people || []).find(p => p.role === 'superintendent') || {}).name || '',
     committee_name: cm.name || '',
     committee_chair: cm.chair || '',
     committee_secretary: cm.secretary || '',
@@ -410,6 +413,25 @@ function permsFor(role) { return ROLE_PERMS[role] || ROLE_PERMS.viewer; }
 function can(perm) {
   if (!SESSION) return true;                     // no users set up: single-user mode
   return permsFor(SESSION.role).indexOf(perm) !== -1;
+}
+
+// A department head may only change documents belonging to their own department.
+// A document with no department set belongs to nobody in particular, so it is left
+// open rather than silently locked away from everyone.
+function canEditDoc(doc) {
+  if (!can('edit')) return false;
+  if (!SESSION || SESSION.role !== 'dept_head') return true;
+  const mine = String(SESSION.department || '').trim().toLowerCase();
+  if (!mine) return true;                        // a head with no department is unscoped
+  const theirs = String((doc.meta && doc.meta.department) || '').trim().toLowerCase();
+  if (!theirs) return true;
+  return mine === theirs;
+}
+
+function docLockReason(doc) {
+  if (!can('edit')) return 'Your role is ' + roleLabel(SESSION ? SESSION.role : 'viewer') + '; it cannot edit documents.';
+  if (!canEditDoc(doc)) return 'This document belongs to ' + ((doc.meta && doc.meta.department) || 'another department') + '; you are in ' + (SESSION.department || 'no department') + '.';
+  return '';
 }
 function roleLabel(role) { return ROLE_LABEL[role] || role; }
 
@@ -2306,7 +2328,7 @@ async function renderDoc(main, id) {
       h('button', {
         class: 'btn sm',
         onclick: async () => {
-          if (!can('edit')) { alert('Your role cannot create documents.'); return; }
+          if (!canEditDoc(doc)) { alert(docLockReason(doc)); return; }
           if (!confirm('Create a new draft version of this document? The text is copied and the version number goes up.')) return;
           const copy = await duplicateDoc(doc, s);
           toast('New draft: ' + copy.meta.document_id + ' v' + copy.meta.version);
@@ -3327,6 +3349,10 @@ function shapeDoc(template, settings, seq, packId) {
   const review = new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10);
   const pick = role => (settings.people || []).find(p => p.role === role) || {};
   const prep = pick('quality_manager'), rev = pick('deputy_superintendent'), appr = pick('superintendent');
+  // a template that speaks about a committee gets the first one by default, so the
+  // document is not born with three unresolved fields
+  const usesCommittee = (template.blocks || []).some(b => /\{committee_/.test(JSON.stringify(b)));
+  const firstCommittee = ((settings.committees || [])[0] || {}).name || '';
   return {
     id: uid(),
     packId: packId || 'homoeopathy-nch',
@@ -3348,7 +3374,9 @@ function shapeDoc(template, settings, seq, packId) {
       prepared_by: prep.name || '', prepared_desig: prep.designation || '',
       reviewed_by: rev.name || '', reviewed_desig: rev.designation || '',
       approved_by: appr.name || '', approved_desig: appr.designation || '',
-      supersedes: ''
+      supersedes: '',
+      committee: usesCommittee ? firstCommittee : '',
+      department: ''
     },
     blocks: template.blocks.map(b => JSON.parse(JSON.stringify(b)))
   };
@@ -3723,7 +3751,7 @@ async function startApp(app) {
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
-    ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
+    ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
     loadRepertory, searchRepertory, rubricToCase, translationStats, REP_SOURCES,

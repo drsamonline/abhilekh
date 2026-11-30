@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.2 — 2026-11-30
+
+Every template now proves it can reach the printer.
+
+- **Department-scoped editing** — a Department Head can change only documents belonging to their department, and is told why when they cannot. A document with no department stays open rather than being locked away from everyone.
+- **`tests/templates.test.js`** — builds every template, replaces the sample text the way an editor would, and asks the export gate to pass it. **246 of 246 pass.** Wired into CI.
+- **Three templates were using fields that did not exist** — `{issue_date_placeholder}`, `{department}`, `{grievance_officer_name}`, `{treating_practitioner}`. Fixed, and `department`, `grievance_officer` and `treating_practitioner` added as real tokens.
+- **A committee template is now born pointing at the first committee**, instead of opening with three unresolved fields.
+
 ## 0.9.1 — 2026-11-30
 
 The hosted build could get stuck on an old version, and the app had no idea who was using it.

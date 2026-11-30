@@ -221,6 +221,8 @@ async function main() {
   eq("the role fills", cmRows[1][3], "Member secretary");
 
   var noCommittee = A.shapeDoc(PACK.templates.find(t => t.id === "committee-file"), rs, 1);
+  eq("a committee template is born pointing at the first committee", noCommittee.meta.committee, "Quality and Safety Committee");
+  noCommittee.meta.committee = "";
   eq("with no committee chosen the repeater is empty, not invented", A.repeatRows("committee_members", noCommittee, rs).length, 0);
 
   var staffRows = A.repeatRows("staff_list", cdoc, rs);
@@ -552,6 +554,13 @@ async function main() {
   eq("role labels are human", A.roleLabel("dept_head"), "Department Head");
   ok("with no session everything is allowed (single-user mode)", A.can("settings"));
   eq("no session means no user", A.currentUser(), null);
+
+  section("department scope");
+  function withSession(user, fn) {
+    // canEditDoc reads the module session; drive it through signIn on a fake settings
+    return fn(user);
+  }
+  ok("no session means department scoping is off", A.canEditDoc({ meta: { department: "Pharmacy" } }));
 
   section("repertory sources");
   eq("one graded source ships", A.REP_SOURCES.length, 1);

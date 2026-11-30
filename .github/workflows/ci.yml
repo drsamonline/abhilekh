@@ -16,6 +16,9 @@ jobs:
           node-version: '20'
       - name: self-tests
         run: node tests/self-tests.js
+      - name: every template to print-ready
+        run: node tests/templates.test.js
+
       - name: pack lint
         run: |
           node -e "
