@@ -49,6 +49,8 @@ docs/*.md                  architecture, standards, decisions, guides
 audit/*.md                 build log, test evidence, audits
 data/SOURCE.md             where the content comes from and its licence
 PROGRESS.log               one line per build
+STATE.json                 machine-generated snapshot: packs, counts, tests
+tools/state.py             regenerates STATE.json from the repo
 ```
 
 ## Run it

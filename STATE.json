@@ -1,0 +1,178 @@
+{
+  "repo": "abhilekh",
+  "version": "0.9.0",
+  "saved_at": "2026-11-30T05:39:10Z",
+  "demo": "https://drsamonline.github.io/abhilekh/",
+  "pages_pending": "Pages must be set to branch main, folder /docs",
+  "standards": [
+    {
+      "id": "ayush-1",
+      "name": "NABH AYUSH — Hospitals, 1st Edition",
+      "standard": "NABH Accreditation Standards for AYUSH Hospitals, 1st Edition, effective 1 August 2026",
+      "effective": "1 August 2026",
+      "templates": 41,
+      "blocks": 243,
+      "core": 33,
+      "chapters": [
+        "AAC",
+        "COP",
+        "FMS",
+        "HRM",
+        "IMS",
+        "IPC",
+        "MOM",
+        "PRE",
+        "PSQ",
+        "ROM"
+      ],
+      "has_chapter_stats": true,
+      "elements": 490,
+      "file": "docs/play/packs/ayush-1.pack.js"
+    },
+    {
+      "id": "ayush-entry-1",
+      "name": "NABH AYUSH — Entry Level Certification, 1st Edition",
+      "standard": "NABH AYUSH Entry Level Hospital Certification Programme, 1st Edition, May 2019",
+      "effective": "May 2019",
+      "templates": 17,
+      "blocks": 69,
+      "core": 17,
+      "chapters": [
+        "AAC",
+        "COP",
+        "CPI",
+        "CQI",
+        "FMS",
+        "IC",
+        "PRE",
+        "ROM"
+      ],
+      "has_chapter_stats": false,
+      "elements": null,
+      "file": "docs/play/packs/ayush-entry-1.pack.js"
+    },
+    {
+      "id": "homoeopathy-nch",
+      "name": "Homoeopathy — NCH MES",
+      "standard": "NCH (Minimum Essential Standards for Homoeopathic Colleges and Attached Hospitals) Regulations, 2024",
+      "effective": "11 March 2024",
+      "templates": 38,
+      "blocks": 330,
+      "core": 0,
+      "chapters": [
+        "Clinical",
+        "Departments",
+        "Governance",
+        "HR",
+        "MRD",
+        "Nursing",
+        "Pharmacy",
+        "Statutory",
+        "Teaching"
+      ],
+      "has_chapter_stats": false,
+      "elements": null,
+      "file": "docs/play/packs/homoeopathy-nch.pack.js"
+    },
+    {
+      "id": "nabh-6",
+      "name": "NABH — Hospitals, 6th Edition",
+      "standard": "NABH Accreditation Standards for Hospitals, 6th Edition, effective 1 January 2025",
+      "effective": "1 January 2025",
+      "templates": 50,
+      "blocks": 304,
+      "core": 37,
+      "chapters": [
+        "AAC",
+        "COP",
+        "FMS",
+        "HRM",
+        "IMS",
+        "IPC",
+        "MOM",
+        "PRE",
+        "PSQ",
+        "ROM"
+      ],
+      "has_chapter_stats": true,
+      "elements": 638,
+      "file": "docs/play/packs/nabh-6.pack.js"
+    },
+    {
+      "id": "nabh-entry-2",
+      "name": "NABH — Entry Level Certification, 2nd Edition",
+      "standard": "NABH Entry Level Certification Programme, 2nd Edition, effective 1 January 2026",
+      "effective": "1 January 2026",
+      "templates": 19,
+      "blocks": 95,
+      "core": 19,
+      "chapters": [
+        "AAC",
+        "COP",
+        "FMS",
+        "HRM",
+        "IMS",
+        "IPC",
+        "MOM",
+        "PRE",
+        "PSQ",
+        "ROM"
+      ],
+      "has_chapter_stats": false,
+      "elements": null,
+      "file": "docs/play/packs/nabh-entry-2.pack.js"
+    },
+    {
+      "id": "shco-3rd",
+      "name": "NABH SHCO — Small Healthcare Organisations",
+      "standard": "NABH Accreditation Standards for Small Healthcare Organisations, 3rd Edition, August 2022",
+      "effective": "August 2022",
+      "templates": 29,
+      "blocks": 195,
+      "core": 0,
+      "chapters": [
+        "AAC",
+        "COP",
+        "FMS",
+        "HRM",
+        "IMS",
+        "IPC",
+        "MOM",
+        "PRE",
+        "PSQ",
+        "ROM"
+      ],
+      "has_chapter_stats": false,
+      "elements": null,
+      "file": "docs/play/packs/shco-3rd.pack.js"
+    }
+  ],
+  "totals": {
+    "packs": 6,
+    "templates": 194,
+    "blocks": 1236,
+    "core_templates": 106
+  },
+  "work": {
+    "done_items": 55,
+    "left_items": 17,
+    "enhancements_total": 103,
+    "enhancements_shipped": 8,
+    "enhancements_open": 95
+  },
+  "tests": {
+    "assertions": 185,
+    "failed": 0,
+    "suite": "tests/self-tests.js",
+    "layout": "tests/layout-tests.js"
+  },
+  "not_built": [
+    "version diff before approval",
+    "auto-backup reminder",
+    "passphrase encryption at rest",
+    "Hindi and bilingual output",
+    "repertorisation engine",
+    "30-day grace on superseded downloads",
+    "release artifacts (EXE, APK)"
+  ]
+}

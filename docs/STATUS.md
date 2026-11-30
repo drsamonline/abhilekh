@@ -274,11 +274,13 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | Bucket | Items |
 |---|---|
 | Done | 55 |
-| Left | 16 |
-| Enhancements | 103 — 12 shipped, 91 open |
+| Left | 17 |
+| Enhancements | 103 — 8 shipped, 3 partial, 92 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |
+
+Counts are machine-checked by `tools/state.py`, which writes `STATE.json` from the packs and this file.
 
 ## 5. The next five, in order
 
