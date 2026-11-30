@@ -44,7 +44,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 360 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 363 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -90,7 +90,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
 - The bundled repertory is Boericke 1927, public domain, digitised from homeoint.org and compiled by Dr Momin; the attribution sits in `data/SOURCE.md`.
-- Hindi and Marathi are translated for the patient rights charter, the consent form and the LAMA record across the Homoeopathy, SHCO and NABH 6 packs, plus the patient leaflet and discharge instructions. Everything else falls back to English and the export gate lists it.
+- Every pack's patient-facing set is translated into Hindi and Marathi: rights charter, consent and grievance in all six, plus LAMA, the patient leaflet and discharge instructions in the Homoeopathy pack. Internal policy text is still English, and the export gate lists what is not translated. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
 ## Licence

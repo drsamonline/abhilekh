@@ -984,6 +984,13 @@ function paginate(nodes, root, opts) {
   return pages;
 }
 
+function packLabel(doc) {
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const packs = (g.ABHILEKH_PACKS || []).concat(PACKS || []);
+  const pk = packs.find(p => p && p.id === (doc && doc.packId));
+  return (pk && (pk.short || pk.name)) || '';
+}
+
 function paintChrome(page, n, total) {
   const hd = page.querySelector('.pg-hd');
   const ft = page.querySelector('.pg-ft');
@@ -1025,7 +1032,10 @@ function paintChrome(page, n, total) {
     img.src = h.accLogo; img.alt = '';
     right.appendChild(img);
   }
-  right.appendChild(el('div', 'hacc', h.accNo ? `Accredited by ${h.standardLabel || 'NABH'}\n${h.accNo}` : (h.standardLabel || '')));
+  // the label names the standard this document answers to, not whatever was typed
+  // into the hospital profile, so an AYUSH document never prints "NCH"
+  const label = packLabel(docu) || h.standardLabel || 'NABH';
+  right.appendChild(el('div', 'hacc', h.accNo ? `Accredited by ${label}\n${h.accNo}` : label));
 
   ft.querySelector('.l').textContent = `${m.document_id || ''}  ·  v${m.version || '1.0'}`;
   ft.querySelector('.c').textContent = `Page ${n} of ${total}`;

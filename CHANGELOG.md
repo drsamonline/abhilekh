@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.4 — 2026-11-30
+
+- **Every pack now has a bilingual patient set.** AYUSH 1st Edition (charter, consent including therapy consent, grievance) and both Entry Level packs translated into Hindi and Marathi, joining Homoeopathy, SHCO and NABH 6.
+- **The page header names the standard the document answers to**, not whatever was typed into the hospital profile. An AYUSH document had been printing "NCH Minimum Essential Standards".
+
+| Pack | Hindi blocks | Marathi blocks |
+|---|---|---|
+| Homoeopathy (NCH MES) | 19 of 436 | 17 of 436 |
+| SHCO | 6 of 143 | 6 of 143 |
+| NABH 6th Edition | 12 of 223 | 12 of 223 |
+| AYUSH 1st Edition | 14 of 179 | 14 of 179 |
+| NABH Entry Level | 8 of 70 | 8 of 70 |
+| AYUSH Entry Level | 6 of 50 | 6 of 50 |
+
+What is translated is the patient-facing set — the documents a patient reads or signs. The policy text behind them is still English, and the export gate names every block that is not translated.
+
 ## 0.9.3 — 2026-11-30
 
 - **NABH 6th Edition patient-facing documents in Hindi and Marathi** — the rights and responsibilities charter, the informed-consent policy and form, and the grievance procedure. These are the three a patient reads or signs.

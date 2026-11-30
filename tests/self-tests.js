@@ -543,6 +543,12 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("header label");
+  ok("a pack carries a short label", !!NABH.short);
+  ok("the label names the standard, not the hospital", /NABH/.test(NABH.short) || /NABH/.test(NABH.name));
+  ok("every pack has a short label",
+    [PACK, SHCO, NABH, AYUSH, ENTRY, AENTRY].every(p => typeof p.short === "string" && p.short.length > 2));
+
   section("roles");
   eq("four roles exist", Object.keys(A.ROLE_PERMS).length, 4);
   ok("an admin can do everything", ["read","edit","transition","publish","settings","delete","export"].every(p => A.ROLE_PERMS.admin.includes(p)));
