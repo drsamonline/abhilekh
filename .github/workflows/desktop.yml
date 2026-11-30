@@ -1,0 +1,65 @@
+name: desktop binaries
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: fetch electron
+        run: |
+          mkdir -p .electron-cache
+          V=33.4.11
+          for p in linux-x64 win32-x64; do
+            curl -sSL -o ".electron-cache/electron-v$V-$p.zip" \
+              "https://github.com/electron/electron/releases/download/v$V/electron-v$V-$p.zip"
+          done
+
+      - name: install packager
+        working-directory: desktop
+        run: npm install --no-audit --no-fund --ignore-scripts
+
+      - name: build
+        working-directory: desktop
+        env:
+          ELECTRON_VERSION: '33.4.11'
+          ELECTRON_ZIP_DIR: ${{ github.workspace }}/.electron-cache
+          OUT_DIR: ${{ github.workspace }}/dist
+        run: bash build.sh
+
+      - name: zip
+        run: |
+          cd dist
+          zip -qr ../abhilekh-linux-x64.zip Abhilekh-linux-x64
+          zip -qr ../abhilekh-windows-x64.zip Abhilekh-win32-x64
+          ls -lh ../*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: abhilekh-binaries
+          path: |
+            abhilekh-linux-x64.zip
+            abhilekh-windows-x64.zip
+          retention-days: 30
+
+      - name: attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            abhilekh-linux-x64.zip
+            abhilekh-windows-x64.zip
+          body: |
+            Abhilekh desktop builds.
+
+            **Windows** — unzip `abhilekh-windows-x64.zip` and run `Abhilekh.exe`.
+            **Linux** — unzip `abhilekh-linux-x64.zip` and run `./Abhilekh`.
+            No install, no network. Your documents live in the app's own data folder; move them with Settings → Data → Download backup.

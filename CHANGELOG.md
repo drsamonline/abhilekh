@@ -2,7 +2,7 @@
 
 ## 0.9.0 — 2026-11-30
 
-(seventeenth build of the day)
+(eighteenth build of the day)
 
 - **Compare screen** — a block-level diff of this document against any earlier version of the same template, with metadata changes listed first. Approve with the changes in front of you.
 - **Backup reminder** — the home screen asks for a backup after seven days, or immediately if a hospital has documents and has never exported one.
@@ -23,6 +23,7 @@
 - **Compile actions** — the action-taken report the brief asks for, read out of the action tables already sitting in committee minutes. Columns are recognised by their headers, so it works for minutes written before this feature existed.
 - **10 more Homoeopathy templates** — patient feedback survey, complaint reply letter, referral-in register, lecture schedule, student attendance, internal assessment, faculty leave, infection surveillance, drug recall, photography consent. 66 in that pack.
 - **24 more Homoeopathy templates, reaching the 90-template target** — NCH compliance checklist, department inventory, annual submission file, PG research, publications, library, student leave; chronic case record, patient leaflet, discharge medication instructions, referral reply; prescription audit, narcotic register, temperature log; wound care, catheter care; mortality review, audit plan; statutory calendar, distribution list, obsolete archive; training needs, immunisation, equipment inventory.
+- **Desktop binaries** — Windows x64 and Linux x64, Electron 33, about 265 MB each. A native menu with Print, a data-location dialog, and external links opening in the real browser. The Windows build is assembled by unpacking the official Electron zip because electron-packager wants wine for exe metadata, and there is none.
 - **Scoring now uses `repertory-kit.js`** — the estate's own repertorisation core, vendored, instead of a hand-rolled duplicate. One implementation, with `minGrade`, `mustHave`, `exclude` and per-remedy rubric breakdown available.
 - **`tools/import-repertory.py`** — converts any CC0 book from `homoeopathic-materia-medica-repertory-json` into an app pack, recording whether the book carries grades.
 - **Audited the JSON library and did not adopt it.** Kent 1897, Hering 1889 and Jahr 1847 have `grade: null` on every link — the OCR missed italics and bold — and the rubric text is noisy. A repertory without grades cannot rank. Recorded in `data/SOURCE.md` with the evidence.

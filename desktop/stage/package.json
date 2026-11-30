@@ -1,0 +1,9 @@
+{
+  "name": "abhilekh",
+  "productName": "Abhilekh",
+  "version": "0.9.0",
+  "description": "Offline, print-ready accreditation documents for Indian hospitals",
+  "main": "main.js",
+  "author": "Dr Sohil Momin",
+  "license": "SEE LICENSE IN ../LICENSE"
+}

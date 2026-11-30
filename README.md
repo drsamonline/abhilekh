@@ -65,6 +65,10 @@ tools/state.py             regenerates STATE.json from the repo
 
 ## Run it
 
+**Desktop:** download `abhilekh-windows-x64.zip` or `abhilekh-linux-x64.zip` from the releases page, unzip, run. No install, no network.
+
+**Browser:** open `docs/play/index.html`, or use the hosted page.
+
 Open `docs/play/index.html` directly — it works from `file://`. Or serve the folder:
 
 ```bash

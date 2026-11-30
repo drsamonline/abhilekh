@@ -101,6 +101,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D89 | Clinical | Scoring delegates to `repertory-kit.js`, the estate's own engine, vendored | 348 assertions |
 | D90 | Tooling | `tools/import-repertory.py` converts any CC0 book from the JSON library into a pack | runs on Hering, Kent |
 | D91 | Analysis | Audited `homoeopathic-materia-medica-repertory-json`: CC0, 13 books, **no grades**, noisy OCR | `data/SOURCE.md` |
+| D92 | Desktop | Electron shell with a native menu, print path and a data-location dialog | `desktop/` |
+| D93 | Desktop | Windows x64 binary built (`PE32+`) and Linux x64 binary built (`ELF 64-bit`) | `file` output |
+| D94 | Release | `desktop.yml` workflow builds both on a tag and attaches them to the release | workflow |
 
 ---
 
@@ -300,9 +303,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 91 |
+| Done | 94 |
 | Left | 8 |
-| Enhancements | 103 — 27 shipped, 5 partial, 71 open |
+| Enhancements | 103 — 28 shipped, 5 partial, 70 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |
