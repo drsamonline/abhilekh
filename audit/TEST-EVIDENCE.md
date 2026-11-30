@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-276 passed, 0 failed
+287 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+212 templates, 223 A4 pages inspected
+  214 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -169,6 +178,17 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## Action roll-up, verified against the real committee template
+
+| Check | Result |
+|---|---|
+| Two committee files, one action each | 2 actions gathered |
+| Documents considered | 2 |
+| Columns | Meeting, Document ID, then the minutes' own action columns |
+| First row | meeting date, `MHMCH-CF-002`, action, owner, target, status |
+| A key-and-value table | not mistaken for actions |
+| Console errors | 0 |
 
 ## Search and registers, verified in a browser
 

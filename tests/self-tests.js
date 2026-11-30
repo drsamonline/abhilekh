@@ -477,6 +477,31 @@ async function main() {
   eq("the second row skips the blank row", reg.rows[1][4], "Needle stick");
   eq("a type with no documents compiles to nothing", A.compileRegister([], "nope", "p").count, 0);
 
+  section("action roll-up");
+  function minutes(id, docId, rows) {
+    return { id: id, templateId: "committee-file", packId: "p", title: "Committee File",
+             meta: { document_id: docId, issue_date: "2026-11-01" },
+             blocks: [
+               { type: "table", cols: ["Item", "Subject"], rows: [["1", "Apologies"]] },
+               { type: "table", cols: ["Sr.", "Issues discussed", "Action to be initiated", "Responsibility", "Target date", "Status"], rows: rows }
+             ] };
+  }
+  var m1 = minutes("m1", "X-CF-001", [["1", "Hand hygiene low", "Re-train ward 2", "Nursing", "30/11/2026", "Open"], ["2", "", "", "", "", ""]]);
+  var m2 = minutes("m2", "X-CF-002", [["1", "Falls", "Install rails", "Engineering", "15/12/2026", "Closed"], ["", "", "", "", "", ""]]);
+  var atr = A.compileActions([m1, m2], "committee-file", "p");
+  eq("every filled action is gathered", atr.count, 2);
+  eq("both meetings are counted", atr.considered, 2);
+  eq("the first column is the meeting date", atr.cols[0], "Meeting");
+  eq("the source document is the second column", atr.cols[1], "Document ID");
+  ok("the action columns are kept", atr.cols.includes("Responsibility"));
+  eq("the first row carries the meeting date", atr.rows[0][0], "2026-11-01");
+  eq("the second row carries its own document", atr.rows[1][1], "X-CF-002");
+  eq("a serial-only row is dropped", atr.rows.length, 2);
+  ok("an action table is recognised by its headers",
+    A.looksLikeActions(["Sr.", "Issues discussed", "Action to be initiated", "Responsibility", "Target date", "Status"]));
+  ok("a key-and-value table is not mistaken for actions", !A.looksLikeActions(["Field", "Entry"]));
+  eq("a type with no action table compiles to nothing", A.compileActions([m1], "other", "p").count, 0);
+
   section("new version");
   var dupSrc = JSON.parse(JSON.stringify(clean));
   dupSrc.state = "published";

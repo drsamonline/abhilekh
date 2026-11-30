@@ -31,6 +31,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Compare | block-level diff against any earlier version |
 | Search | full text across documents, including table cells |
 | Registers | compile one from the filled rows of a document type |
+| Action reports | gather actions out of committee minutes by header |
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
@@ -40,7 +41,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 276 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 212 templates, 223 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 287 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 212 templates, 223 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 

@@ -86,6 +86,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D74 | Content | 8 more Homoeopathy templates, 56 total | pack lint |
 | D75 | Search | Full-text search across titles, people, paragraphs and table cells, on the home screen | 12 assertions + browser run |
 | D76 | Automation | Compile a register from the filled rows of one document type | 8 assertions + browser run |
+| D77 | Automation | Compile an action-taken report from the action tables in committee minutes | 11 assertions + browser run |
 
 ---
 
@@ -97,7 +98,6 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
-| L12 | Committee minutes → action-taken report | the register compiler covers incident-style forms; minutes need their own roll-up | M | — |
 | L13 | Register automation (incident → CAPA, training → effectiveness) | templates exist, wiring does not | M | — |
 | L15 | Version diff view | not started | M | — |
 | L19 | PDF/A and tagged PDF | browser limitation, needs a server or a WASM engine | L | — |
@@ -173,7 +173,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
-| E40 | Minutes → action-taken report roll-up — **the compiler exists**, the minutes shape does not | the two documents are the same data | S | P1 |
+| ~~E40~~ | ~~Minutes → action-taken report roll-up~~ — **done in 0.9.0i** | — | — | — |
 | E41 | Attendance sheet generated from committee membership | removes a manual list | S | P1 |
 | E42 | Training attendance → effectiveness evaluation linkage | NABH HRM asks for the link | M | P2 |
 | E43 | Incident register that opens a CAPA in one click | closes the loop the audit looks for | M | P1 |
@@ -289,9 +289,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 76 |
-| Left | 10 |
-| Enhancements | 103 — 20 shipped, 6 partial, 77 open |
+| Done | 77 |
+| Left | 9 |
+| Enhancements | 103 — 21 shipped, 5 partial, 77 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

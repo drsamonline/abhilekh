@@ -1740,6 +1740,52 @@ async function renderSet(main) {
   }, 'Compile a register'));
   bar.appendChild(h('button', {
     class: 'btn',
+    onclick: async () => {
+      const types = [...new Set(docs.map(d => d.title))];
+      const candidates = [];
+      for (const t of types) {
+        const sample = docs.find(d => d.title === t);
+        const r = compileActions(docs, sample.templateId, sample.packId);
+        if (r.count) candidates.push({ t, sample, r });
+      }
+      if (!candidates.length) return alert('No document has a filled action table yet. Committee minutes are the usual source.');
+      const pick = prompt('Gather actions from which document type?\n\n' +
+        candidates.slice(0, 20).map((c, i) => (i + 1) + '. ' + c.t + ' — ' + c.r.count + ' action(s)').join('\n') + '\n\nType a number.', '1');
+      const idx = Number(pick) - 1;
+      if (isNaN(idx) || idx < 0 || idx >= candidates.length) return;
+      const { t, sample, r } = candidates[idx];
+      if (!confirm('Create an action-taken report with ' + r.count + ' action(s) from ' + r.considered + ' document(s)?')) return;
+
+      const newDoc = {
+        id: uid(),
+        packId: sample.packId,
+        templateId: 'atr-' + sample.templateId,
+        title: 'Action Taken Report — ' + t,
+        code: 'ATR',
+        category: 'Register',
+        chapter: sample.chapter,
+        state: 'draft',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        meta: Object.assign({}, sample.meta, {
+          document_id: makeDocId(s, 'ATR', docs.filter(d => d.code === 'ATR').length + 1),
+          version: '1.0',
+          issue_date: new Date().toISOString().slice(0, 10),
+          review_date: new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10)
+        }),
+        blocks: [
+          { type: 'h2', text: '1. Actions' },
+          { type: 'p', text: 'Gathered from ' + r.count + ' action(s) across ' + r.considered + ' document(s) of type "' + t + '" on ' + new Date().toLocaleDateString('en-IN') + '. Update the status here and in the minutes; this report is a copy.' },
+          { type: 'table', cols: r.cols, rows: r.rows }
+        ]
+      };
+      await putDoc(newDoc);
+      await audit('compile', newDoc.id, r.count + ' actions from ' + t);
+      location.hash = '#/doc/' + newDoc.id;
+    }
+  }, 'Compile actions'));
+  bar.appendChild(h('button', {
+    class: 'btn',
     onclick: () => {
       const list = docs.filter(d => chosen.has(d.id));
       if (!list.length) return toast('Nothing selected');
@@ -2348,6 +2394,58 @@ function compileRegister(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- actions */
+// Committee minutes already carry the actions. The action-taken report is the same
+// rows, gathered across meetings, so it is read rather than retyped.
+const ACTION_HINTS = ['action', 'responsibility', 'target', 'owner', 'status'];
+
+function looksLikeActions(cols) {
+  const joined = (cols || []).join(' ').toLowerCase();
+  const hits = ACTION_HINTS.filter(h => joined.includes(h)).length;
+  return hits >= 2;
+}
+
+function compileActions(docs, templateId, packId) {
+  const same = (docs || []).filter(d => d.templateId === templateId && (!packId || d.packId === packId));
+  if (!same.length) return { cols: [], rows: [], count: 0, considered: 0 };
+
+  const rows = [];
+  let width = 0;
+  same.forEach(d => {
+    const tables = (d.blocks || []).filter(b => b.type === 'table' && Array.isArray(b.cols) && b.cols.length);
+    const t = tables.find(x => looksLikeActions(x.cols));
+    if (!t) return;
+    width = Math.max(width, t.cols.length);
+    (t.rows || []).forEach(r => {
+      const cells = (r || []).map(c => String(c == null ? '' : c).trim());
+      if (!cells.some(Boolean)) return;                     // a blank template row
+      if (!cells.slice(1).some(Boolean)) return;            // only a serial number
+      rows.push({
+        docId: (d.meta && d.meta.document_id) || '',
+        date: (d.meta && d.meta.issue_date) || '',
+        cells
+      });
+    });
+  });
+
+  if (!rows.length) return { cols: [], rows: [], count: 0, considered: same.length };
+
+  const sample = same.find(d => (d.blocks || []).some(b => b.type === 'table' && looksLikeActions(b.cols)));
+  const sampleTable = (sample.blocks || []).find(b => b.type === 'table' && looksLikeActions(b.cols));
+  const cols = ['Meeting', 'Document ID'].concat(sampleTable.cols);
+
+  return {
+    cols,
+    rows: rows.map(r => {
+      const padded = r.cells.slice();
+      while (padded.length < width) padded.push('');
+      return [r.date, r.docId].concat(padded);
+    }),
+    count: rows.length,
+    considered: same.length
+  };
+}
+
 /* ---------------------------------------------------------------- duplicate */
 // To revise an approved document you make a new version, not an edit. The new one
 // starts in draft, carries the old one's text, and records what it supersedes.
@@ -2869,7 +2967,7 @@ async function startApp(app) {
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
-    searchDocs, compileRegister, docHaystack, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
+    searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot
   };
