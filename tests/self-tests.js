@@ -526,6 +526,32 @@ async function main() {
   eq("no rubrics scores nothing", A.scoreRepertorisation([]).length, 0);
   eq("remedy names are normalised", A.normaliseRemedy("  nat mur "), "NAT MUR");
 
+  section("bundled repertory");
+  var REPO = require(path.join(ROOT, "docs", "play", "packs", "repertory-boericke.pack.js"));
+  ok("the pack has rubrics", REPO.rubrics.length > 5000, "got " + REPO.rubrics.length);
+  ok("the pack has remedies", REPO.remedies.length > 1000);
+  ok("the pack names its source and licence", /Boericke/.test(REPO.meta.author) && /public domain/.test(REPO.meta.licence));
+  ok("every rubric carries its heading, not just the tail",
+    REPO.rubrics.every(r => typeof r[1] === "string" && r[1].length > 2));
+  ok("a nested rubric shows its parent", REPO.rubrics.some(r => r[1].indexOf(" — ") > 0));
+  ok("every link points at a real remedy",
+    REPO.rubrics.every(r => r[2].every(([i]) => i >= 0 && i < REPO.remedies.length)));
+  ok("every grade is 1 to 3", REPO.rubrics.every(r => r[2].every(([, g]) => g >= 1 && g <= 3)));
+
+  var hits = A.searchRepertory(REPO, "fear death", 0, 10);
+  ok("a two-word search finds a rubric", hits.length > 0, "none");
+  ok("the hit carries its heading", /FEAR/.test(hits[0].text));
+  eq("the chapter filter is honoured", A.searchRepertory(REPO, "fear", 0, 10).every(h => h.chapter === 0), true);
+  eq("a search with no words returns the first rubrics of the chapter",
+    A.searchRepertory(REPO, "", 0, 5).length, 5);
+  eq("a search that matches nothing returns nothing", A.searchRepertory(REPO, "zzzznothing", null, 5).length, 0);
+
+  var caseOne = A.rubricToCase(REPO, hits[0]);
+  ok("a rubric converts to a case entry", Object.keys(caseOne.remedies).length > 0);
+  var scored2 = A.scoreRepertorisation([caseOne]);
+  ok("scoring a real rubric produces a ranking", scored2.length > 1);
+  eq("the top remedy holds the highest grade in that rubric", scored2[0].total, Math.max.apply(null, Object.values(caseOne.remedies)));
+
   section("template overrides");
   var basePacks = [{ id: "p1", name: "P", templates: [
     { id: "t1", code: "T1", title: "One", category: "C", chapter: "Ch", blocks: [{ type: "p", text: "a" }] },

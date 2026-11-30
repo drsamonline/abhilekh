@@ -31,7 +31,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Compare | block-level diff against any earlier version |
 | Search | full text across documents, including table cells |
 | Registers | compile one from the filled rows of a document type |
-| Repertorisation | paste rubrics, grade 1–3, grade-weighted ranking |
+| Repertorisation | Boericke 1927 bundled (5,415 rubrics), search, grade 1–3, weighted ranking |
 | Action reports | gather actions out of committee minutes by header |
 | Admin | template editor with local overrides and reset |
 | Print options | letterhead offset, controlled-copy watermark |
@@ -43,7 +43,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 310 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 325 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -84,7 +84,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - A passphrase encrypts the data at rest, but an unlocked tab is readable; it protects a stolen disk, not a shared screen.
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
-- No repertory data is bundled. The engine takes your own text; the compilations in this estate are GPL-3.0 or attribution-bound and cannot ship here.
+- The bundled repertory is Boericke 1927, public domain, digitised from homeoint.org and compiled by Dr Momin; the attribution sits in `data/SOURCE.md`.
 - Hindi is translated for the patient rights charter, the consent form and the LAMA record. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 

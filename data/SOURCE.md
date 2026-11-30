@@ -20,17 +20,21 @@ Written for this repository. The clinical formats follow the classical homoeopat
 
 `docs/play/web-kit.js` and `docs/play/export-kit.js` are the author's own, taken from `drsamonline/app-paperwork` under the same licence.
 
-## Repertory data — deliberately not bundled
+## Repertory data
 
-The repertorisation engine ships with no rubrics. The candidate sources in this estate are:
+| Item | Detail |
+|---|---|
+| Text | Oscar Eugene Boericke, *A Pocket Manual of Homoeopathic Materia Medica with Repertory*, 9th edition, 1927 |
+| Status | public domain |
+| Digitised from | homeoint.org, `books4/boerirep` |
+| Compiled and graded by | Dr Sohil Momin, `github.com/drsamonline/boericke-repertory` |
+| Licence of the compilation | "free to use, with attribution" — attributed here and in `NOTICE` |
+| Shipped as | `docs/play/packs/repertory-boericke.pack.js`, 604 KB, loaded on demand |
+| Content | 5,415 rubrics with remedies, 1,461 remedies, 25 chapters |
 
-| Source | Licence | Usable here |
-|---|---|---|
-| `Repertorium-Publicum` (Kent-derived, 2008) | GPL-3.0 | **no** — GPL is incompatible with this repository's PolyForm licence |
-| `boericke-repertory` (Boericke 1927) | free to use with attribution | possible, with an attribution block |
-| `remedy-relationship-explorer` | PolyForm Noncommercial | possible, same licence as this repo |
+Two things were done to it and both are worth stating: rubrics whose parent heading carried the meaning are shipped as `HEADING — tail`, because the source stores a two-level tree and "of death" on its own is unfindable; and rubrics with no remedies attached were dropped, because they contribute nothing to a score.
 
-The underlying texts are public domain; the compilations are not. Until a dataset with a compatible licence is chosen, the engine takes rubrics pasted by the doctor from a repertory they hold.
+**Not used:** `Repertorium-Publicum` (Kent-derived, 2008) is GPL-3.0, which is incompatible with this repository's PolyForm licence.
 
 ## Queued data
 

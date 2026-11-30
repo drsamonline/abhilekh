@@ -2289,13 +2289,72 @@ async function renderDoc(main, id) {
     let rubrics = [];
     const listBox = h('div');
     const rankBox = h('div');
+
+    // search the bundled repertory, loaded on first use
+    const searchRow = h('div', { class: 'filters' });
+    const repInput = h('input', { type: 'text', placeholder: 'Search the repertory — fear death, thirstless, burning…', style: 'flex:1;min-width:200px' });
+    const chapSel = h('select');
+    chapSel.appendChild(h('option', { value: '' }, 'All chapters'));
+    const results = h('div', { style: 'margin-bottom:12px' });
+    searchRow.appendChild(repInput);
+    searchRow.appendChild(chapSel);
+    repCard.appendChild(searchRow);
+    repCard.appendChild(results);
+
+    let REPDATA = null;
+    const doSearch = () => {
+      if (!REPDATA) return;
+      const ci = chapSel.value === '' ? null : Number(chapSel.value);
+      const hits = searchRepertory(REPDATA, repInput.value, ci, 25);
+      results.innerHTML = '';
+      if (!repInput.value.trim()) { results.appendChild(h('p', { class: 'small' }, 'Type to search ' + REPDATA.rubrics.length + ' rubrics from ' + REPDATA.meta.title + '.')); return; }
+      if (!hits.length) { results.appendChild(h('p', { class: 'small' }, 'No rubric matches.')); return; }
+      const t = h('table', { class: 'tbl' });
+      const thead = h('thead'); const hr = h('tr');
+      ['Rubric', 'Remedies', 'Grade', ''].forEach(x => hr.appendChild(h('th', {}, x)));
+      thead.appendChild(hr); t.appendChild(thead);
+      const tb = h('tbody');
+      hits.forEach(hit => {
+        const tr = h('tr');
+        tr.appendChild(h('td', {}, hit.text));
+        tr.appendChild(h('td', {}, String((hit.links || []).length)));
+        const gsel = h('select', { style: 'width:70px' });
+        [1, 2, 3].forEach(g => gsel.appendChild(h('option', { value: g, selected: g === 2 ? 'selected' : null }, String(g))));
+        const gtd = h('td', {}); gtd.appendChild(gsel); tr.appendChild(gtd);
+        const atd = h('td', {});
+        atd.appendChild(h('button', { class: 'btn sm primary', onclick: () => {
+          const entry = rubricToCase(REPDATA, hit);
+          // the grade chosen here is the weight every remedy in the rubric carries
+          const chosen = Number(gsel.value);
+          Object.keys(entry.remedies).forEach(k => { entry.remedies[k] = Math.min(entry.remedies[k], chosen); });
+          rubrics = rubrics.concat([entry]);
+          paint();
+        } }, 'Add'));
+        tr.appendChild(atd);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      results.appendChild(t);
+    };
+
+    loadRepertory().then(rep => {
+      REPDATA = rep;
+      (rep.chapters || []).forEach((name, i) => chapSel.appendChild(h('option', { value: i }, name)));
+      results.appendChild(h('p', { class: 'small' }, 'Repertory ready: ' + rep.rubrics.length + ' rubrics, ' + rep.remedies.length + ' remedies. ' + rep.meta.title + ', ' + rep.meta.year + '.'));
+    }).catch(e => {
+      results.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, e.message + ' You can still paste rubrics below.'));
+    });
+    repInput.addEventListener('input', doSearch);
+    chapSel.addEventListener('change', doSearch);
+
+    repCard.appendChild(h('p', { class: 'small', style: 'margin-top:10px' }, 'Or paste rubrics from any other repertory, one per line, as "rubric text | REM 3, REM 2". Grades run 1 to 3.'));
     const ta = h('textarea', { placeholder: 'Fear of death | ACON 3, ARS 2\nRestless at night | ARS 3, ACON 1', style: 'min-height:90px;font-family:ui-monospace,monospace;font-size:.85rem' });
     const btn = h('button', { class: 'btn sm primary', onclick: () => {
       const parsed = parseRubrics(ta.value);
       if (!parsed.length) { alert('No rubrics recognised. Each line needs a rubric and at least one remedy with a grade.'); return; }
       rubrics = rubrics.concat(parsed);
       paint();
-    } }, 'Add rubrics');
+    } }, 'Add pasted rubrics');
 
     const paint = () => {
       listBox.innerHTML = '';
@@ -2649,6 +2708,58 @@ function scoreRepertorisation(rubrics) {
   }));
   rows.sort((a, b) => b.total - a.total || b.coverage - a.coverage || a.remedy.localeCompare(b.remedy));
   return rows;
+}
+
+/* ---------------------------------------------------------------- repertory data */
+// The Boericke pack is 528 KB, so it is not in the first paint: it is injected as a
+// script the first time someone opens a repertorisation panel.
+let REP = null;
+let REP_LOADING = null;
+
+function loadRepertory() {
+  if (REP) return Promise.resolve(REP);
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  if (g.ABHILEKH_REPERTORY) { REP = g.ABHILEKH_REPERTORY; return Promise.resolve(REP); }
+  if (REP_LOADING) return REP_LOADING;
+  REP_LOADING = new Promise((resolve, reject) => {
+    if (typeof document === 'undefined') { reject(new Error('No document to load the repertory into.')); return; }
+    const el = document.createElement('script');
+    el.src = 'packs/repertory-boericke.pack.js';
+    el.onload = () => {
+      if (g.ABHILEKH_REPERTORY) { REP = g.ABHILEKH_REPERTORY; resolve(REP); }
+      else reject(new Error('The repertory file loaded but carried no data.'));
+    };
+    el.onerror = () => reject(new Error('The repertory file could not be loaded. It sits at packs/repertory-boericke.pack.js.'));
+    document.head.appendChild(el);
+  });
+  return REP_LOADING;
+}
+
+// Search the repertory. Chapter filter, word AND, and a cap so the list stays usable.
+function searchRepertory(rep, query, chapterIndex, limit) {
+  if (!rep || !Array.isArray(rep.rubrics)) return [];
+  const q = String(query || '').trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const out = [];
+  for (const row of rep.rubrics) {
+    const [c, text, links] = row;
+    if (chapterIndex != null && chapterIndex >= 0 && c !== chapterIndex) continue;
+    const low = String(text).toLowerCase();
+    if (terms.length && !terms.every(t => low.includes(t))) continue;
+    out.push({ chapter: c, text: text, links: links });
+    if (out.length >= (limit || 60)) break;
+  }
+  return out;
+}
+
+// Turn one repertory rubric into the engine's {rubric, remedies} shape.
+function rubricToCase(rep, row) {
+  const remedies = {};
+  (row.links || []).forEach(([idx, grade]) => {
+    const name = (rep.remedies || [])[idx];
+    if (name) remedies[normaliseRemedy(name)] = Number(grade) || 1;
+  });
+  return { rubric: row.text, remedies };
 }
 
 /* ---------------------------------------------------------------- search */
@@ -3322,6 +3433,7 @@ async function startApp(app) {
     findIdCollisions, renumber, duplicateDoc, graceLeft, GRACE_DAYS, deriveKey,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,
+    loadRepertory, searchRepertory, rubricToCase,
     getOverrides, saveOverrides, saveTemplateOverride, clearTemplateOverride, applyOverrides, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot

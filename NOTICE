@@ -9,5 +9,10 @@ Vendored from the drsamonline estate, same author and licence:
 
 No third-party library is loaded at runtime. No CDN, no font download, no analytics.
 
+Third-party text:
+  Boericke's Clinical Repertory, 1927 — Oscar Eugene Boericke, public domain,
+  digitised from homeoint.org, compiled and graded by Dr Sohil Momin
+  (github.com/drsamonline/boericke-repertory), reused with attribution.
+
 The document pack does not contain text from any accreditation standard.
 Requirement summaries are written in the author's own words. See data/SOURCE.md.
