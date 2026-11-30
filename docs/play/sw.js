@@ -1,8 +1,8 @@
 /* Service worker — cache the app so it opens with no network. */
-const CACHE = 'abhilekh-v6';
+const CACHE = 'abhilekh-v7';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'app.css',
-  'web-kit.js', 'export-kit.js', 'abhilekh.js',
+  'web-kit.js', 'export-kit.js', 'print-css.js', 'abhilekh.js',
   'packs/homoeopathy-nch.pack.js', 'packs/shco-3rd.pack.js', 'packs/nabh-6.pack.js', 'packs/ayush-1.pack.js', 'packs/nabh-entry-2.pack.js', 'packs/ayush-entry-1.pack.js', 'icons/icon.svg'
 ];
 self.addEventListener('install', e => {

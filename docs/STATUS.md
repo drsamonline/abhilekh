@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.8.0 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.9.0 · 2026-11-30 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -61,6 +61,10 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D49 | Workflow | Export blocked for superseded and obsolete documents | browser run |
 | D50 | Workflow | Locked editing once approved, so approval cannot be edited away | 22 assertions |
 | D51 | Reminders | `.ics` calendar with review dates and licence expiries, 30 and 90 day alarms | 7 assertions |
+| D52 | Export | `print-all.html` in the archive: every document, paginated, in one print job | browser run + PDF |
+| D53 | Export | Stylesheet shipped as text, with a drift test, because `file://` blocks `cssRules` | drift assertion |
+| D54 | Access | Approver gate: publishing needs a named Superintendent or Principal | 6 assertions + browser run |
+| D55 | Access | Audit actor recorded from "acting as" | code |
 
 ---
 
@@ -166,7 +170,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
 | ~~E47~~ | ~~Full state machine~~ — **done in 0.8.0** | — | — | — |
-| E48 | Role-gated transitions — transitions and the audit actor exist, the role gate does not | the audit expects a named approver | S | P1 |
+| ~~E48~~ | ~~Role-gated transitions~~ — **done in 0.9.0** for publishing; other transitions are open to any local user | — | — | — |
 | E49 | Version diff before approval, block by block | the brief asks for it | M | P1 |
 | E50 | Supersession on publish — **done**; the 30-day grace window is not | the brief asks for both | S | P1 |
 | E51 | Unlock request that writes an audit entry | documents will need edits | S | P2 |
@@ -269,9 +273,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 51 |
-| Left | 17 |
-| Enhancements | 103 — 10 shipped, 93 open |
+| Done | 55 |
+| Left | 16 |
+| Enhancements | 103 — 12 shipped, 91 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

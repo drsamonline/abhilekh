@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 — 2026-11-30
+
+The set prints in one job, and publishing needs an approver.
+
+- **`print-all.html` in the archive** — every selected document, already paginated, with running headers, footers and page numbers. Open it, click Print, save the PDF. One job instead of ninety.
+- **Stylesheet shipped as text** (`print-css.js`) with a drift test against `app.css`. `file://` blocks reading `cssRules`, so the first version of this file shipped unstyled; the test now makes that impossible to repeat.
+- **Approver gate** — publishing requires a named Superintendent or Principal, set under Settings → Data → Acting as. Recorded in the audit log.
+- **Audit actor** now comes from "acting as" rather than a hard-coded string.
+
+### Fixed
+
+- `print-all.html` was generated with no CSS at all when opened from `file://`, because the browser refuses `cssRules` for a local stylesheet. Caught by rendering the generated file, not by the unit suite.
+
 ## 0.8.0 — 2026-11-30
 
 The approval workflow, and reminders that survive having no server.

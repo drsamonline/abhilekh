@@ -6,8 +6,17 @@ Every number here was produced by running the command shown, on 2026-11-29.
 
 ```
 $ node tests/self-tests.js
-178 passed, 0 failed
+185 passed, 0 failed
   all assertions hold
+```
+
+## Layout suite
+
+```
+$ node tests/layout-tests.js
+194 templates, 205 A4 pages inspected
+  196 passed, 0 failed
+  every page holds its content and its chrome
 ```
 
 ## Layout suite
@@ -97,6 +106,20 @@ The pack is delivered by a `<script>` tag rather than `fetch()`, because `fetch(
 | Every footer has `Page X of Y` | the brief requires it |
 | Every footer carries issue and review dates | traceability |
 | Every document ends with a signature block | the export gate depends on it |
+
+## print-all, verified as a file
+
+The generated archive file was written to disk, opened in Chromium, and printed to PDF.
+
+| Check | Result |
+|---|---|
+| Generated size | 16,313 bytes, stylesheet inlined |
+| Pages in the file | 2 |
+| Running header on page 1 | hospital name, document title, document ID, accreditation label |
+| Footer on the last page | `MHMCH-PSQ-01-002 · v1.0`, `Page 1 of 1`, issued and review dates |
+| Body overflow | 0 px on every page |
+| `page.pdf()` output | 2 pages, matching the file |
+| First attempt | **shipped unstyled** — `file://` blocks `cssRules`; fixed by `print-css.js` and a drift test |
 
 ## Browser checks
 

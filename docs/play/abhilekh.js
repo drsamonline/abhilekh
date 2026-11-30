@@ -195,7 +195,8 @@ const DEFAULT_SETTINGS = {
     standardLabel: 'NCH Minimum Essential Standards'
   },
   people: [], departments: [], committees: [], licences: [],
-  numbering: { prefix: '', counters: {} }
+  numbering: { prefix: '', counters: {} },
+  actingAs: { name: '', role: '' }
 };
 
 function normaliseSettings(v) {
@@ -206,6 +207,7 @@ function normaliseSettings(v) {
   out.departments = out.departments || [];
   out.committees = (out.committees || []).map(c => Object.assign({ members: [] }, c, { members: Array.isArray(c.members) ? c.members : [] }));
   out.licences = out.licences || [];
+  out.actingAs = Object.assign({ name: '', role: '' }, out.actingAs || {});
   return out;
 }
 
@@ -280,13 +282,16 @@ function auditPayload(e) {
 }
 async function auditHash(entry) { return sha256(auditPayload(entry)); }
 
+let ACTOR = '';
+function setActor(name) { ACTOR = name || ''; }
+
 async function audit(action, target, detail) {
   const prev = MEM
     ? (mem().audit.length ? mem().audit[mem().audit.length - 1].hash : '0'.repeat(64))
     : await (async () => { try { const s = await tx('audit', 'readonly'); const all = (await req(s.getAll())) || []; return all.length ? all[all.length - 1].hash : '0'.repeat(64); } catch (e) { return '0'.repeat(64); } })();
   const entry = {
     at: Date.now(), action, target: target || '', detail: detail || '',
-    actor: (typeof localStorage !== 'undefined' && localStorage.getItem('abhilekh.actor')) || 'local user', prev
+    actor: ACTOR || 'local user', prev
   };
   entry.hash = await auditHash(entry);
   if (MEM) { mem().audit.push(entry); return entry; }
@@ -873,7 +878,7 @@ async function renderSettings(main) {
   main.appendChild(tabs);
   main.appendChild(body);
 
-  settingsSaver = async () => { await saveSettings(s); };
+  settingsSaver = async () => { await saveSettings(s); setActor((s.actingAs || {}).name); };
   window.__settingsDraft = s;
 }
 
@@ -1076,6 +1081,21 @@ const SECTION_DRAW = {
 
   Data(s) {
     const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, 'Acting as'));
+    card.appendChild(h('p', { class: 'small' }, 'Recorded in the audit log, and required to publish. This is interface-level only: a browser cannot prove who is at the keyboard.'));
+    const acting = h('div', { class: 'grid' });
+    const nameInp = h('input', { type: 'text', value: (s.actingAs && s.actingAs.name) || '', placeholder: 'Your name' });
+    nameInp.addEventListener('input', () => { s.actingAs = s.actingAs || {}; s.actingAs.name = nameInp.value; settingsSaver(); });
+    const roleSel = h('select');
+    [['', '— choose a role —'], ['superintendent', 'Superintendent'], ['principal', 'Principal'],
+     ['quality_manager', 'Quality Manager'], ['department_head', 'Department head'], ['viewer', 'Viewer']]
+      .forEach(([v, l]) => { const o = h('option', { value: v }, l); if ((s.actingAs || {}).role === v) o.selected = true; roleSel.appendChild(o); });
+    roleSel.addEventListener('change', () => { s.actingAs = s.actingAs || {}; s.actingAs.role = roleSel.value; settingsSaver(); });
+    acting.appendChild(h('label', { class: 'field', style: 'margin:0' }, h('span', {}, 'Name'), nameInp));
+    acting.appendChild(h('label', { class: 'field', style: 'margin:0' }, h('span', {}, 'Role'), roleSel));
+    card.appendChild(acting);
+    card.appendChild(h('div', { style: 'height:14px' }));
+
     card.appendChild(h('h2', {}, 'Backup, restore, audit'));
     card.appendChild(h('p', { class: 'small' }, 'Everything lives in this browser on this device. Clearing site data deletes it. Export a backup regularly and keep it somewhere safe.'));
     card.appendChild(h('div', { class: 'row', style: 'margin-bottom:14px' },
@@ -1393,7 +1413,7 @@ async function renderDoc(main, id) {
           if (nx === 'superseded' || nx === 'obsolete') {
             if (!confirm('Mark this document ' + STATE_LABEL[nx].toLowerCase() + '? It can no longer be exported.')) return;
           }
-          await setState(doc, nx);
+          await setState(doc, nx, s);
           toast('Moved to ' + STATE_LABEL[nx]);
           renderDoc(document.getElementById('app'), doc.id);
         }
@@ -1694,8 +1714,13 @@ function canEdit(doc) {
   return ['draft', 'review'].includes(docState(doc));
 }
 
-async function setState(doc, to) {
+async function setState(doc, to, settings) {
   const from = docState(doc);
+  if (to === 'published') {
+    if (!canPublish(settings)) {
+      throw new Error('Publishing needs an approver. Set who you are, and a role of Superintendent or Principal, in Settings > Data.');
+    }
+  }
   if (!STATES.includes(to)) throw new Error('Unknown state: ' + to);
   if (!(STATE_NEXT[from] || []).includes(to)) throw new Error('Cannot go from ' + from + ' to ' + to);
   doc.state = to;
@@ -1719,6 +1744,15 @@ async function setState(doc, to) {
     }
   }
   return doc;
+}
+
+// Who may publish. Interface-level only: a browser cannot prove who is at the
+// keyboard, and the README says so.
+const APPROVER_ROLES = ['superintendent', 'principal'];
+
+function canPublish(settings) {
+  const a = (settings && settings.actingAs) || {};
+  return !!a.name && APPROVER_ROLES.includes(a.role);
 }
 
 function nextStates(doc) {
@@ -1841,6 +1875,62 @@ function buildICS(docs, settings) {
   ].concat(events).concat(['END:VCALENDAR']).join('\r\n') + '\r\n';
 }
 
+/* ---------------------------------------------------------------- print-all */
+// A browser cannot write a PDF without the print dialog. What it can do is hand
+// you one file that prints the whole set in a single job, with the pagination
+// already done — the pages are built here, serialised, and shipped as static
+// HTML with the stylesheet inlined.
+function collectPrintCss() {
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  if (g.ABHILEKH_CSS) return g.ABHILEKH_CSS;   // reliable on file://, where cssRules is blocked
+  let out = '';
+  try {
+    for (const sheet of Array.from(document.styleSheets)) {
+      let rules;
+      try { rules = sheet.cssRules; } catch (e) { continue; }
+      if (!rules) continue;
+      for (const rule of Array.from(rules)) out += rule.cssText + '\n';
+    }
+  } catch (e) { /* a cross-origin sheet would be skipped, and there are none */ }
+  return out;
+}
+
+function buildPrintAllHTML(docs, settings) {
+  const g = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : {});
+  const root = document.getElementById('printroot');
+  if (!root) throw new Error('No print root on the page.');
+  root.innerHTML = '';
+  let pages = 0;
+  docs.forEach(doc => {
+    g.__abhilekh_ctx = { doc, settings };
+    const { nodes } = buildDocNodes(doc, settings);
+    pages += paginate(nodes, root, { append: true }).length;
+  });
+  const body = root.innerHTML;
+  root.innerHTML = '';
+
+  const css = collectPrintCss();
+  const title = (settings.hospital && settings.hospital.name ? settings.hospital.name + ' — ' : '') + 'document set';
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="en"><head><meta charset="utf-8">',
+    '<title>' + title.replace(/</g, '&lt;') + '</title>',
+    '<style>' + css + '</style>',
+    '<style>body{margin:0;background:#e9edee}#printroot{position:static;left:auto}',
+    '.bar{position:fixed;top:0;left:0;right:0;background:#12232b;color:#fff;padding:10px 16px;font:14px -apple-system,Segoe UI,Arial,sans-serif;z-index:9}',
+    '.bar button{margin-left:12px;padding:6px 12px;border-radius:6px;border:0;background:#0f6e6e;color:#fff;font-weight:600;cursor:pointer}',
+    '.pad{height:52px}',
+    '@media print{.bar,.pad{display:none}}',
+    '</style>',
+    '</head><body>',
+    '<div class="bar">' + docs.length + ' document(s), ' + pages + ' A4 page(s). <button onclick="window.print()">Print / Save PDF</button></div>',
+    '<div class="pad"></div>',
+    '<div id="printroot">' + body + '</div>',
+    '</body></html>'
+  ].join('\n');
+}
+
 /* ---------------------------------------------------------------- a whole set */
 // Printing a set in one job is the difference between one assessment file and
 // ninety separate print dialogs.
@@ -1886,6 +1976,10 @@ function buildSetZip(docs, settings) {
     const file = safeName(d.meta.document_id + ' ' + d.title) + '.json';
     files.push({ name: folder + '/' + file, data: JSON.stringify(d, null, 1) });
   });
+  try {
+    files.push({ name: 'print-all.html', data: buildPrintAllHTML(docs, settings) });
+  } catch (e) { /* the JSON is still a usable archive if this fails */ }
+
   files.push({
     name: 'HOW-TO-PRINT.txt',
     data: [
@@ -1893,14 +1987,23 @@ function buildSetZip(docs, settings) {
       'Exported: ' + new Date().toISOString(),
       'Documents: ' + docs.length,
       '',
-      'Each .json file in this archive is one document. To turn them into PDFs:',
-      '  1. Open Abhilekh.',
-      '  2. Settings > Data > Restore from file, and merge the files you need.',
-      '  3. Open a document, choose Preview, then Print / Save PDF.',
-      '  4. Print at A4, margins None, browser headers and footers off.',
+      'Two ways to get the PDFs out of this archive.',
       '',
-      'The PDFs are not inside this archive because a browser cannot write one',
-      'without a print dialog. index.csv lists what should be in the submission.',
+      'A. The whole set in one job (recommended)',
+      '   1. Open print-all.html in Chrome or Edge. It is self-contained: the pages',
+      '      are already laid out, with the running header, footer and page numbers.',
+      '   2. Click Print / Save PDF. Choose A4, margins None, browser headers and',
+      '      footers OFF.',
+      '   3. Save. Every document in the set comes out in order, one after another.',
+      '',
+      'B. One document at a time',
+      '   1. Open Abhilekh, then Settings > Data > Restore from file, and merge the',
+      '      files you need.',
+      '   2. Open a document, choose Preview, then Print / Save PDF.',
+      '',
+      'The .json files are the documents themselves, so nothing is lost. A browser',
+      'cannot write a PDF file directly without the print dialog; that is the only',
+      'reason the PDFs are not already in this archive.',
       ''
     ].join('\n')
   });
@@ -1951,6 +2054,8 @@ function boot() {
     }
   });
 
+  getSettings().then(st => setActor((st.actingAs || {}).name)).catch(() => {});
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
@@ -1965,6 +2070,8 @@ function boot() {
     getSettings, saveSettings, listDocs, getDoc, putDoc, delDoc,
     exportAll, importAll, storageMode,
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
-    STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS, boot
+    STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
+    canPublish, APPROVER_ROLES, setActor,
+    buildPrintAllHTML, boot
   };
 });

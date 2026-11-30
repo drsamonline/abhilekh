@@ -36,6 +36,14 @@ if (typeof document === "undefined") {
     },
     createTextNode: function (t) {
       return { _text: String(t), get textContent() { return this._text; } };
+    },
+    getElementById: function () {
+      return {
+        children: [],
+        appendChild: function (c) { this.children.push(c); return c; },
+        set innerHTML(v) { this.children = []; },
+        get innerHTML() { return ""; }
+      };
     }
   };
 }
@@ -349,6 +357,25 @@ async function main() {
   var threw2 = "";
   try { await A.setState(wf, "draft"); } catch (e) { threw2 = e.message; }
   ok("an illegal transition is refused", /Cannot go from/.test(threw2), threw2);
+
+  section("approver gate");
+  ok("no acting user means no publishing", !A.canPublish({ actingAs: { name: "", role: "" } }));
+  ok("a name with the wrong role cannot publish", !A.canPublish({ actingAs: { name: "X", role: "viewer" } }));
+  ok("a superintendent can publish", A.canPublish({ actingAs: { name: "Dr C Rao", role: "superintendent" } }));
+  ok("a principal can publish", A.canPublish({ actingAs: { name: "Dr S M", role: "principal" } }));
+  var gateThrew = "";
+  try { await A.setState(JSON.parse(JSON.stringify(clean)), "published", { actingAs: { name: "", role: "" } }); }
+  catch (e) { gateThrew = e.message; }
+  ok("publishing without an approver is refused", /needs an approver/.test(gateThrew), gateThrew);
+
+  // print-all is verified in a real browser (pagination needs layout); the
+  // stylesheet it embeds is verified here, and in audit/TEST-EVIDENCE.md.
+
+  section("print stylesheet drift");
+  var cssText = require(path.join(ROOT, "docs", "play", "print-css.js"));
+  var cssFile = read("docs/play/app.css");
+  eq("print-css.js matches app.css exactly", cssText, cssFile);
+  ok("print-css.js has the page rules", cssText.indexOf(".page") > 0 && cssText.indexOf("@media print") > 0);
 
   /* ---------------------------------------------------------------- calendar */
   section("reminders");
