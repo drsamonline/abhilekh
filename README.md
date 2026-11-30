@@ -32,13 +32,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
-| Language | English / bilingual / Hindi, Devanagari bundled offline |
+| Language | English / bilingual / Hindi, Devanagari bundled offline, screen-language switch |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 238 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 204 templates, 215 A4 pages inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 247 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 204 templates, 215 A4 pages inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -79,7 +79,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - A passphrase encrypts the data at rest, but an unlocked tab is readable; it protects a stolen disk, not a shared screen.
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
-- Hindi is translated for the patient rights charter only; other templates fall back to English and the export gate lists them.
+- Hindi is translated for the patient rights charter, the consent form and the LAMA record. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
 ## Licence

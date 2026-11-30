@@ -415,6 +415,25 @@ async function main() {
 
   eq("an unknown language falls back to English", A.getSettings && true, true);
 
+  section("ui strings");
+  A.setUiLang("en");
+  eq("English is the default", A.t("home"), "Home");
+  eq("the dictionary covers the document states", A.t("published"), "Published");
+  A.setUiLang("hi");
+  eq("Hindi swaps the nav", A.t("home"), "होम");
+  eq("Hindi swaps the states", A.t("published"), "प्रकाशित");
+  ok("the Hindi is Devanagari", /[\u0900-\u097F]/.test(A.t("settings")));
+  A.setUiLang("klingon");
+  eq("an unknown language falls back to English", A.t("home"), "Home");
+  A.setUiLang("en");
+
+  var lamaT = PACK.templates.find(t => t.id === "lama-dama");
+  ok("the LAMA record carries Hindi", lamaT.blocks.some(b => b.text_hi));
+  var consentT = PACK.templates.find(t => t.id === "consent-general");
+  ok("the consent form carries Hindi", consentT.blocks.some(b => b.text_hi));
+  var rCh = A.buildDocNodes(A.shapeDoc(consentT, settings({ language: "both" }), 1, "homoeopathy-nch"), settings({ language: "both" }));
+  ok("the consent form prints Hindi", rCh.nodes.some(n => n.className === "hi" && /[\u0900-\u097F]/.test(n.textContent || "")));
+
   section("encryption");
   var salt = A.b64FromBytes(new Uint8Array([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]));
   eq("base64 survives a round trip", A.b64FromBytes(A.bytesFromB64(salt)), salt);

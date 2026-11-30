@@ -1072,7 +1072,7 @@ async function renderHome(main) {
 function docRow(d) {
   const st = docState(d);
   const cls = st === 'published' ? 'final' : (st === 'draft' ? 'draft' : 'warn');
-  const pill = h('span', { class: `pill ${cls}` }, STATE_LABEL[st] || 'Draft');
+  const pill = h('span', { class: `pill ${cls}` }, stateLabel(d));
   return h('a', { class: 'card tight row between', href: `#/doc/${d.id}`, style: 'text-decoration:none;color:inherit;margin:0' },
     h('div', { style: 'min-width:0' },
       h('div', { style: 'font-weight:600' }, d.title),
@@ -1230,6 +1230,19 @@ const SECTION_DRAW = {
     });
     langSel.addEventListener('change', () => { s.language = langSel.value; settingsSaver(); });
     f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Document language'), langSel));
+
+    const uiSel = h('select');
+    [['en', 'English'], ['hi', 'हिंदी']].forEach(([v, l]) => {
+      const o = h('option', { value: v }, l); if ((s.uiLang || 'en') === v) o.selected = true; uiSel.appendChild(o);
+    });
+    uiSel.addEventListener('change', () => {
+      s.uiLang = uiSel.value;
+      settingsSaver();
+      setUiLang(s.uiLang);
+      document.querySelectorAll('.tabs a').forEach(a => { const k = a.dataset.nav; if (k && t(k) !== k) a.textContent = t(k); });
+    });
+    f.appendChild(h('label', { class: 'field' }, h('span', {}, 'Screen language'), uiSel));
+    f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Only the navigation and the document states are translated so far. The rest of the screen stays English.'));
     f.appendChild(h('p', { class: 'small', style: 'margin-top:-6px' }, 'Hindi is provided where the text has been translated — the patient rights charter today. Anything untranslated falls back to English and is listed under the export checks.'));
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Printing'));
@@ -1787,7 +1800,7 @@ async function renderDoc(main, id) {
   const paintState = () => {
     stateRow.innerHTML = '';
     const st = docState(doc);
-    stateRow.appendChild(h('span', { class: `pill ${st === 'published' ? 'final' : (st === 'draft' ? 'draft' : 'warn')}` }, STATE_LABEL[st]));
+    stateRow.appendChild(h('span', { class: `pill ${st === 'published' ? 'final' : (st === 'draft' ? 'draft' : 'warn')}` }, stateLabel(doc)));
     nextStates(doc).forEach(nx => {
       stateRow.appendChild(h('button', {
         class: 'btn sm' + (nx === 'published' ? ' primary' : ''),
@@ -1804,7 +1817,7 @@ async function renderDoc(main, id) {
           toast('Moved to ' + STATE_LABEL[nx]);
           renderDoc(document.getElementById('app'), doc.id);
         }
-      }, '→ ' + STATE_LABEL[nx]));
+      }, '→ ' + (t(nx) || STATE_LABEL[nx])));
     });
   };
   paintState();
@@ -2132,6 +2145,28 @@ function diffDocs(oldDoc, newDoc) {
   return out;
 }
 
+/* ---------------------------------------------------------------- ui strings */
+// Only the strings listed here are translated. Everything else stays English,
+// and the app does not pretend otherwise.
+const UI = {
+  en: {
+    home: 'Home', library: 'Library', set: 'Set', coverage: 'Coverage', settings: 'Settings',
+    draft: 'Draft', review: 'Under review', approved: 'Approved', published: 'Published',
+    superseded: 'Superseded', obsolete: 'Obsolete',
+    preview: 'Preview', compare: 'Compare', print: 'Print / Save PDF', use: 'Use'
+  },
+  hi: {
+    home: 'होम', library: 'लाइब्रेरी', set: 'सेट', coverage: 'कवरेज', settings: 'सेटिंग्स',
+    draft: 'ड्राफ्ट', review: 'समीक्षा के अंतर्गत', approved: 'स्वीकृत', published: 'प्रकाशित',
+    superseded: 'अतिस्थापित', obsolete: 'अप्रचलित',
+    preview: 'पूर्वावलोकन', compare: 'तुलना', print: 'प्रिंट / पीडीएफ सहेजें', use: 'उपयोग'
+  }
+};
+
+let UI_LANG = 'en';
+function setUiLang(lang) { UI_LANG = lang === 'hi' ? 'hi' : 'en'; }
+function t(key) { return (UI[UI_LANG] && UI[UI_LANG][key]) || UI.en[key] || key; }
+
 /* ---------------------------------------------------------------- workflow */
 // The six states the brief asks for. A document is not "done" because the text
 // is written; it is done when it has been reviewed, approved and published.
@@ -2146,6 +2181,11 @@ const STATE_LABEL = {
   obsolete: 'Obsolete',
   final: 'Published'          // legacy value from 0.1–0.6, treated as published
 };
+
+function stateLabel(doc) {
+  const st = docState(doc);
+  return t(st) || STATE_LABEL[st] || 'Draft';
+}
 
 const STATE_NEXT = {
   draft: ['review', 'obsolete'],
@@ -2537,7 +2577,11 @@ async function startApp(app) {
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
   function setNav(name) {
-    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+    document.querySelectorAll('.tabs a').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === name);
+      const key = a.dataset.nav;
+      if (key && t(key) !== key) a.textContent = t(key);
+    });
   }
 
   async function route() {
@@ -2573,7 +2617,11 @@ async function startApp(app) {
     }
   });
 
-  getSettings().then(st => setActor((st.actingAs || {}).name)).catch(() => {});
+  getSettings().then(st => {
+    setActor((st.actingAs || {}).name);
+    setUiLang(st.uiLang || 'en');
+    setNav('');
+  }).catch(() => {});
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
@@ -2591,6 +2639,7 @@ async function startApp(app) {
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
+    UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, deriveKey, encryptJSON, decryptJSON, b64FromBytes, bytesFromB64,
     isLocked, unlockWith, setPassphrase, clearPassphrase, encMeta,
     buildPrintAllHTML, boot

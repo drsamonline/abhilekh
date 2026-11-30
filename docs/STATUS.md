@@ -79,6 +79,8 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D67 | Language | Bilingual output: English primary, Hindi beneath, per block | 10 assertions + PDF |
 | D68 | Language | Export gate lists blocks that have no Hindi yet | 10 assertions |
 | D69 | Language | Hindi content for the patient rights charter | PDF render |
+| D70 | Language | Hindi for the consent form and the LAMA record | 3 assertions |
+| D71 | Language | Screen-language switch for nav and document states | browser run |
 
 ---
 
@@ -87,7 +89,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | What | Why it is not done | Size | Blocks |
 |---|---|---|---|---|
 | L06 | Remaining ~42 Homoeopathy templates | 48 of ~90 built | L | — |
-| L07 | Hindi for the remaining 203 templates | the mechanism, the font and the charter are done; the translation is not | L | — |
+| L07 | Hindi for the remaining 201 templates | mechanism, font, charter, consent and LAMA done; the rest is not | L | — |
 | L08 | Marathi as a third language | awaiting a decision from the owner | M | — |
 | L11 | Repertorisation engine | data identified in `Repertorium-Publicum`, not ported | L | — |
 | L12 | Committee file automation (minutes → ATR) | templates exist, wiring does not | M | — |
@@ -211,7 +213,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | ID | Enhancement | Why | Size | Pri |
 |---|---|---|---|---|
 | ~~E63~~ | ~~Bundle Noto Sans Devanagari~~ — **done in 0.9.0e**, 141 KB woff2 | — | — | — |
-| E64 | Hindi UI strings — **translated, switch not wired**; the app chrome is still English | staff-facing | S | P1 |
+| ~~E64~~ | ~~Hindi UI strings~~ — **done in 0.9.0f** for navigation and states; the rest of the chrome is English | — | — | — |
 | ~~E65~~ | ~~Bilingual document layout~~ — **done in 0.9.0e** | — | — | — |
 | E66 | Clinical glossary so terms are translated consistently | machine translation drifts; the charter was translated by hand-check | M | P1 |
 | E67 | Marathi and Gujarati packs | regional reality | M | P2 |
@@ -283,9 +285,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 69 |
+| Done | 71 |
 | Left | 12 |
-| Enhancements | 103 — 16 shipped, 5 partial, 82 open |
+| Enhancements | 103 — 17 shipped, 5 partial, 81 open |
 | Enhancements at P0 | 10 — 3 shipped |
 | Enhancements at P1 | 46 — 2 shipped |
 | Enhancements at P2 | 47 — 1 shipped |

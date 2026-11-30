@@ -1530,7 +1530,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज"
     },
     {
      "type": "table",
@@ -1555,21 +1556,25 @@
     },
     {
      "type": "h2",
-     "text": "2. What has been explained"
+     "text": "2. What has been explained",
+     "text_hi": "2. क्या समझाया गया है"
     },
     {
      "type": "p",
      "text": "The nature of the condition, the treatment proposed, the expected benefit, the alternatives, and the possibility of aggravation in the initial period. The explanation was given in a language the patient understands.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "स्थिति की प्रकृति, प्रस्तावित उपचार, अपेक्षित लाभ, विकल्प, और शुरुआती अवधि में बिगड़ने की संभावना। यह स्पष्टीकरण ऐसी भाषा में दिया गया जिसे मरीज समझता है।"
     },
     {
      "type": "h2",
-     "text": "3. Consent"
+     "text": "3. Consent",
+     "text_hi": "3. सहमति"
     },
     {
      "type": "p",
      "text": "I have understood the explanation and give my consent for the treatment proposed, and for the sharing of my records with those involved in my care.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मैंने स्पष्टीकरण समझ लिया है और प्रस्तावित उपचार के लिए, तथा अपनी देखभाल में शामिल लोगों के साथ अपने रिकॉर्ड साझा करने के लिए अपनी सहमति देता हूँ।"
     },
     {
      "type": "table",
@@ -1644,21 +1649,25 @@
     },
     {
      "type": "h2",
-     "text": "2. Risks explained"
+     "text": "2. Risks explained",
+     "text_hi": "2. जोखिम समझाए गए"
     },
     {
      "type": "p",
      "text": "The patient or guardian was told the likely consequences of leaving before the treating practitioner advises, and that care may be resumed on return.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मरीज या अभिभावक को बताया गया कि इलाज करने वाले चिकित्सक की सलाह से पहले चले जाने के संभावित परिणाम हो सकते हैं, और लौटने पर देखभाल फिर से शुरू की जा सकती है।"
     },
     {
      "type": "h2",
-     "text": "3. Statement"
+     "text": "3. Statement",
+     "text_hi": "3. बयान"
     },
     {
      "type": "p",
      "text": "I am leaving against medical advice of my own accord and take responsibility for the decision.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मैं अपनी मर्जी से चिकित्सीय सलाह के खिलाफ जा रहा हूँ और इस निर्णय की जिम्मेदारी लेता हूँ।"
     },
     {
      "type": "table",
