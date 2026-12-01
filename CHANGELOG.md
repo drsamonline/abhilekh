@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6 — 2026-12-01
+
+- **Gujarati**, in the patient-facing set of every pack. Noto Sans Gujarati bundled locally (59 KB regular, 60 KB bold, woff2), two new modes — bilingual English + Gujarati, and Gujarati only — and 65 blocks translated across all six packs: charter, consent, LAMA, patient leaflet, discharge instructions and grievance.
+- The coverage screen counts Gujarati alongside Hindi and Marathi.
+
+Seven languages of output now: English, Hindi, Marathi and Gujarati, each alone or paired with English.
+
 ## 0.9.5 — released 2026-11-30
 
 Both desktop binaries rebuilt at this version and attached to the tag.

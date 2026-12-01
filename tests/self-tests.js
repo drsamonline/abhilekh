@@ -606,6 +606,24 @@ async function main() {
   eq("the shipped source is graded", A.REP_SOURCES[0].graded, true);
   ok("its file is the Boericke pack", /boericke/.test(A.REP_SOURCES[0].file));
 
+  section("gujarati");
+  var charterGu = SHCO.templates.find(t => t.id === "shco-rights");
+  ok("the charter carries Gujarati", charterGu.blocks.some(b => b.items_gu && b.items_gu.length));
+  ok("the Gujarati is in the Gujarati block", /[\u0A80-\u0AFF]/.test(JSON.stringify(charterGu.blocks.filter(b => b.items_gu))));
+  var sBothGu = settings({ language: "both-gu" });
+  var rGu = A.buildDocNodes(A.shapeDoc(charterGu, sBothGu, 1, "shco-3rd"), sBothGu);
+  ok("bilingual Gujarati emits second-language nodes", rGu.nodes.filter(n => n.className === "hi").length > 0);
+  ok("the second language is Gujarati", rGu.nodes.some(n => /[\u0A80-\u0AFF]/.test(n.textContent || "")));
+  var sGuOnly = settings({ language: "gu" });
+  var rGuOnly = A.buildDocNodes(A.shapeDoc(charterGu, sGuOnly, 1, "shco-3rd"), sGuOnly);
+  ok("Gujarati only emits Gujarati", rGuOnly.nodes.some(n => /[\u0A80-\u0AFF]/.test(n.textContent || "")));
+  ok("Gujarati only is shorter than bilingual", rGuOnly.nodes.length < rGu.nodes.length);
+  ok("Gujarati mode does not fall back to Hindi", !rGuOnly.nodes.some(n => /[\u0900-\u097F]/.test(n.textContent || "")));
+
+  var guStats = A.translationStats([PACK, SHCO, NABH, AYUSH, ENTRY, AENTRY]);
+  ok("every pack reports a Gujarati count", guStats.every(r => typeof r.gu === "number"));
+  ok("Gujarati covers the patient set in every pack", guStats.every(r => r.gu > 0));
+
   section("marathi");
   var charter2 = SHCO.templates.find(t => t.id === "shco-rights");
   ok("the charter carries Marathi", charter2.blocks.some(b => b.items_mr && b.items_mr.length));

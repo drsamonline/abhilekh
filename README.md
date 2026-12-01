@@ -40,13 +40,13 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
-| Language | English / Hindi / Marathi, bilingual either way; coverage counted per pack |
+| Language | English / Hindi / Marathi / Gujarati, each alone or paired with English |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 378 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 387 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 257 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -92,7 +92,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - The audit log is tamper-evident, not tamper-proof.
 - Print output is sharp and searchable but not PDF/A.
 - The bundled repertory is Boericke 1927, public domain, digitised from homeoint.org and compiled by Dr Momin; the attribution sits in `data/SOURCE.md`.
-- Every pack's patient-facing set is translated into Hindi and Marathi: rights charter, consent and grievance in all six, plus LAMA, the patient leaflet and discharge instructions in the Homoeopathy pack. Internal policy text is still English, and the export gate lists what is not translated. Everything else falls back to English and the export gate lists it.
+- Every pack's patient-facing set is translated into Hindi, Marathi and Gujarati: rights charter, consent and grievance in all six, plus LAMA, the patient leaflet and discharge instructions in the Homoeopathy pack. Internal policy text is still English, and the export gate lists what is not translated. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
 ## Licence
