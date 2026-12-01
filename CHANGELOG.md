@@ -5,7 +5,16 @@
 - **Gujarati**, in the patient-facing set of every pack. Noto Sans Gujarati bundled locally (59 KB regular, 60 KB bold, woff2), two new modes — bilingual English + Gujarati, and Gujarati only — and 65 blocks translated across all six packs: charter, consent, LAMA, patient leaflet, discharge instructions and grievance.
 - The coverage screen counts Gujarati alongside Hindi and Marathi.
 
-Seven languages of output now: English, Hindi, Marathi and Gujarati, each alone or paired with English.
+Seven modes of output: English, Hindi, Marathi and Gujarati, each alone or paired with English.
+
+Released: tag `v0.9.6` carries both desktop builds.
+
+| Asset | Size | Verified |
+|---|---|---|
+| `abhilekh-windows-x64.zip` | 110 MB | `PE32+ executable (GUI) x86-64` |
+| `abhilekh-linux-x64.zip` | 102 MB | `ELF 64-bit LSB pie executable x86-64` |
+
+Both trees carry `0.9.6` in `package.json` and in the app stamp, and both Gujarati font files are inside `app/fonts/`.
 
 ## 0.9.5 — released 2026-11-30
 

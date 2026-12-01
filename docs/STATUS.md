@@ -122,6 +122,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D110 | Release | Binaries rebuilt at 0.9.5 — PE32+ and ELF, version confirmed inside both | `file`, package.json |
 | D111 | Release | Tag `v0.9.5` built in CI and attached to the release | 101 MB Linux, 110 MB Windows |
 | D112 | Language | Gujarati: Noto Sans Gujarati bundled (118 KB woff2), two new modes, 65 blocks translated | 9 assertions + PDF |
+| D113 | Release | Tag `v0.9.6` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 
 ---
 
@@ -321,7 +322,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 112 |
+| Done | 113 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
