@@ -1153,6 +1153,14 @@ async function renderHome(main) {
     h('div', {}, h('h1', {}, 'Abhilekh'), h('p', { class: 'small', style: 'margin:0' }, 'Accreditation documents, written once and reused.'))
   ]));
 
+  if (DEMO) {
+    main.appendChild(h('div', { class: 'card', style: 'border-color:#cfe0e3;background:#f2f8f9' },
+      h('h2', { style: 'margin-bottom:4px' }, 'This is the demo'),
+      h('p', { class: 'small', style: 'margin:0 0 10px' },
+        'One document from each category is open, so you can see how it works. Everything else is locked. The full app — the Windows or Linux build, or the folder on your own machine — has all 246 documents, with nothing locked and nothing sent anywhere.'),
+      h('a', { class: 'btn primary', href: 'https://github.com/drsamonline/abhilekh/releases/latest' }, 'Download the full app')));
+  }
+
   const prog = setupProgress(settings, docs);
   if (!prog.complete) {
     const next = ['', 'the hospital', 'who signs', 'the standard'][prog.step] || '';
@@ -1383,7 +1391,7 @@ async function renderSettings(main) {
 
   const tabs = h('div', { class: 'filters' });
   const body = h('div');
-  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Templates', 'Data'];
+  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Licence', 'Templates', 'Data'];
   let active = 'Hospital';
   const draw = () => {
     tabs.innerHTML = '';
@@ -1811,6 +1819,43 @@ const SECTION_DRAW = {
     return card;
   },
 
+  Licence(s) {
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, 'Licence'));
+    const ed = licenceEdition();
+    const state = !LICENCE ? 'No licence installed — the demo rules apply.'
+      : LICENCE.status === 'expired' ? 'Licence expired on ' + (LICENCE.payload.expires || '') + '. Reading and printing continue; creating new documents does not.'
+      : 'Licensed to ' + (LICENCE.payload.licensee || '') + ' · ' + (LICENCE.payload.edition || 'standard') +
+        (LICENCE.payload.expires ? ' · expires ' + LICENCE.payload.expires : ' · no expiry');
+    card.appendChild(h('p', { class: 'small' }, state));
+    if (LICENCE) {
+      card.appendChild(h('table', { class: 'tbl' },
+        h('tbody', {},
+          ...Object.keys(LICENCE.payload).filter(k => LICENCE.payload[k]).map(k =>
+            h('tr', {}, h('td', {}, k), h('td', {}, String(LICENCE.payload[k])))))));
+    }
+    card.appendChild(h('p', { class: 'small' }, 'A licence is a small file you are sent when you buy. Paste it below; it is checked offline with a signature this build already carries, and nothing is sent anywhere.'));
+    const ta = h('textarea', { placeholder: 'Paste the two lines of your licence file', style: 'min-height:90px;font-family:ui-monospace,monospace;font-size:.8rem' });
+    card.appendChild(ta);
+    card.appendChild(h('div', { class: 'row', style: 'margin-top:8px' },
+      h('button', { class: 'btn primary', onclick: async () => {
+        try {
+          const lic = await loadLicence(ta.value);
+          s.licence = ta.value;
+          await saveSettings(s);
+          await audit('licence', '', (lic.payload.licensee || '') + ' · ' + (lic.payload.edition || ''));
+          toast('Licence accepted');
+          location.reload();
+        } catch (e) { alert(e.message); }
+      } }, 'Install licence'),
+      LICENCE ? h('button', { class: 'btn', onclick: async () => {
+        if (!confirm('Remove the licence from this copy?')) return;
+        s.licence = ''; await saveSettings(s); toast('Licence removed'); location.reload();
+      } }, 'Remove licence') : null));
+    card.appendChild(h('p', { class: 'small', style: 'margin-top:10px' }, 'This build trusts one signing key. A licence not signed by it is refused.'));
+    return card;
+  },
+
   Users(s) {
     const card = h('div', { class: 'card' });
     card.appendChild(h('h2', {}, 'Users and roles'));
@@ -2026,10 +2071,13 @@ async function renderLibrary(main) {
       .sort((x, y) => (y.core ? 1 : 0) - (x.core ? 1 : 0));
     if (!list.length) { grid.appendChild(h('div', { class: 'empty' }, h('p', {}, 'Nothing matches that search.'))); return; }
     list.forEach(t => {
-      const card = h('div', { class: 'tpl' });
+      const locked = isLockedInDemo(pack, t);
+      const card = h('div', { class: 'tpl' + (locked ? ' locked' : '') });
+      if (locked) card.style.opacity = '0.55';
       card.appendChild(h('div', { class: 'row between' }, [
         h('h4', {}, t.title),
         t.core ? h('span', { class: 'pill warn' }, 'Core') : null,
+        locked ? h('span', { class: 'pill warn' }, 'Locked in the demo') : null,
         made.has(pack.id + '/' + t.id) ? h('span', { class: 'pill final' }, 'Created') : null
       ]));
       card.appendChild(h('p', {}, t.summary || ''));
@@ -2037,7 +2085,9 @@ async function renderLibrary(main) {
         h('span', { class: 'pill' }, t.category),
         h('span', { class: 'small' }, t.chapter + (t.elements && t.elements.length ? ' · ' + t.elements.join(', ') : '')),
         h('div', { class: 'spacer' }),
-        h('button', { class: 'btn sm primary', onclick: () => createFromTemplate(t, pack.id) }, 'Use')));
+        locked
+          ? h('button', { class: 'btn sm', onclick: () => alert('This document is not part of the demo.\n\nThe demo opens one document from each category. The full app — the Windows or Linux build, or the folder on your own machine — has all ' + pack.templates.length + ' documents and nothing locked.') }, 'Locked')
+          : h('button', { class: 'btn sm primary', onclick: () => createFromTemplate(t, pack.id) }, 'Use')));
       grid.appendChild(card);
     });
   };
@@ -3113,6 +3163,7 @@ const REP_SOURCES = [
 ];
 
 let REP_CHOSEN = null;
+let DEMO = false;
 const REP_CACHE = {};
 const REP_PENDING = {};
 
@@ -3319,6 +3370,99 @@ function compileActions(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- licence */
+// Offline licence: an ECDSA P-256 signature over the licence JSON, checked with the
+// public key compiled into the app. No server, nothing phoned home. An Electron
+// binary can be unpacked and the check removed — this is here so payment is the easy
+// path, not so copying is impossible.
+//
+//   node tools/make-licence.mjs init     # creates a key pair, prints the public key
+//   node tools/make-licence.mjs issue --to "Motiwala Trust" --edition standard
+const GLOBAL = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : {}));
+let LICENCE_PUBKEY = GLOBAL.ABHILEKH_LICENCE_PUBKEY || '';
+const REQUIRE_LICENCE = false;   // flip to true when you start selling
+
+let LICENCE = null;   // { payload, status }
+
+function b64urlToBytes(s) {
+  let t = String(s).replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+  while (t.length % 4) t += '=';
+  return bytesFromB64(t);
+}
+
+async function verifyLicenceSignature(payloadB64, sigB64) {
+  if (!LICENCE_PUBKEY) throw new Error('This build carries no licence public key.');
+  const key = await crypto.subtle.importKey('jwk', LICENCE_PUBKEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, b64urlToBytes(sigB64), bytesFromB64(payloadB64));
+}
+
+// A licence file is two lines: the base64 payload, then the base64 signature.
+function parseLicenceFile(text) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length < 2) throw new Error('A licence file is two lines: the payload, then the signature.');
+  let payload;
+  try { payload = JSON.parse(new TextDecoder().decode(bytesFromB64(lines[0]))); }
+  catch (e) { throw new Error('The first line of the licence is not readable JSON.'); }
+  return { payloadB64: lines[0], sigB64: lines[1], payload };
+}
+
+async function loadLicence(text) {
+  const parsed = parseLicenceFile(text);
+  const ok = await verifyLicenceSignature(parsed.payloadB64, parsed.sigB64);
+  if (!ok) throw new Error('That licence is not signed by the key this build trusts.');
+  const p = parsed.payload;
+  const today = new Date().toISOString().slice(0, 10);
+  const expired = !!(p.expires && String(p.expires) < today);
+  const licence = { payload: p, status: expired ? 'expired' : 'valid', loadedAt: new Date().toISOString() };
+  LICENCE = licence;
+  return licence;
+}
+
+function licenceEdition() {
+  if (LICENCE && LICENCE.status === 'valid') return LICENCE.payload.edition || 'standard';
+  if (LICENCE && LICENCE.status === 'expired') return 'expired';
+  return null;
+}
+
+// The demo rule: no licence means one document per category. A build that demands a
+// licence does the same on desktop; otherwise a copy opened from disk is the full app.
+function demoActive(hostname, search) {
+  if (LICENCE && LICENCE.status === 'valid') return false;   // a paid licence opens everything
+  if (REQUIRE_LICENCE) return true;
+  return isDemo(hostname, search);
+}
+
+/* ---------------------------------------------------------------- demo mode */
+// The hosted copy is a demonstration, not the product: one document per category is
+// usable, the rest are locked. The desktop builds and any copy opened from disk are
+// the full app. Nothing here is a security boundary — it is a shop window.
+const DEMO_HOSTS = ['drsamonline.github.io', 'abhilekh.pages.dev'];
+
+function isDemo(hostname, search) {
+  const q = String(search || '');
+  if (/[?&]full=1/.test(q)) return false;
+  if (/[?&]demo=1/.test(q)) return true;
+  const host = String(hostname || '');
+  return DEMO_HOSTS.some(h => host === h || host.endsWith('.' + h));
+}
+
+// One template per category is unlocked: the first by title, so the choice is stable
+// and not an accident of file order.
+function demoUnlockedIds(pack) {
+  const byCat = new Map();
+  (pack.templates || []).forEach(t => {
+    const cat = t.category || 'Other';
+    const cur = byCat.get(cat);
+    if (!cur || String(t.title).localeCompare(String(cur.title)) < 0) byCat.set(cat, t);
+  });
+  return new Set([...byCat.values()].map(t => t.id));
+}
+
+function isLockedInDemo(pack, template) {
+  if (!DEMO) return false;
+  return !demoUnlockedIds(pack).has(template.id);
+}
+
 /* ---------------------------------------------------------------- first run */
 // Three screens between an empty install and a printed document: who the hospital
 // is, who signs, and which standard to build. Everything is skippable, because a
@@ -3344,7 +3488,9 @@ async function createPackDocuments(pack, settings, opts) {
   const options = opts || {};
   const existing = await listDocs();
   const have = new Set(existing.map(d => d.packId + '::' + d.templateId));
-  const wanted = (pack.templates || []).filter(t => (options.coreOnly ? t.core : true));
+  const wanted = (pack.templates || [])
+    .filter(t => (options.coreOnly ? t.core : true))
+    .filter(t => !isLockedInDemo(pack, t));
   const made = [];
   const skipped = [];
 
@@ -3837,6 +3983,15 @@ function renderSignIn(app, settings) {
 async function boot() {
   if (typeof document === 'undefined') return;
   const app = document.getElementById('app');
+  // a licence, if one has been installed, decides everything; otherwise the demo
+  // rule applies and the hostname decides what "demo" means
+  try {
+    const st0 = await getSettings();
+    if (st0.licence) {
+      try { await loadLicence(st0.licence); } catch (e) { console.warn('Stored licence rejected:', e.message); }
+    }
+  } catch (e) { /* settings unreadable is handled further down */ }
+  DEMO = demoActive(location.hostname, location.search);
   const meta = await encMeta();
   if (meta && !SKEY) { renderLock(app); return; }
 
@@ -3848,7 +4003,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.6';
+  const VERSION = '0.9.8';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -3944,6 +4099,9 @@ async function startApp(app) {
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
+    isDemo, demoUnlockedIds, isLockedInDemo, isDemoMode: () => DEMO, setDemo: v => { DEMO = !!v; },
+    loadLicence, parseLicenceFile, verifyLicenceSignature, licenceEdition, demoActive,
+    getLicencePubKey: () => LICENCE_PUBKEY, setLicencePubKey: k => { LICENCE_PUBKEY = k || ''; },
     ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,
     searchDocs, compileRegister, docHaystack, compileActions, looksLikeActions,
     parseRubrics, scoreRepertorisation, normaliseRemedy,

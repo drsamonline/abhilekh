@@ -126,6 +126,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D114 | Demo | Hosted copy limited to one document per category; the rest locked with a reason | 12 assertions + browser run |
 | D115 | Licence | Signed offline licence (ECDSA P-256), Settings → Licence, `tools/make-licence.mjs` | 10 assertions + browser run |
 | D116 | Licence | A valid licence opens everything; `REQUIRE_LICENCE` switches the desktop to demo-by-default | code |
+| D117 | Release | Tag `v0.9.8` built in CI and attached — Windows 110 MB, Linux 102 MB, public key inside, no private key | release assets |
 
 ---
 
@@ -325,7 +326,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 116 |
+| Done | 117 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |

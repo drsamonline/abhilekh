@@ -18,6 +18,15 @@ Three defects found while building it, all in the signing round trip:
 | DER versus raw signature | Node emits DER by default; WebCrypto wants r||s — fixed with `dsaEncoding: 'ieee-p1363'` |
 | a valid licence still left the demo on | `demoActive` compared the edition string to the word "valid" |
 
+Released: tag `v0.9.8` carries both desktop builds.
+
+| Asset | Size | Verified |
+|---|---|---|
+| `abhilekh-windows-x64.zip` | 110 MB | `PE32+ executable (GUI) x86-64` |
+| `abhilekh-linux-x64.zip` | 102 MB | `ELF 64-bit LSB pie executable x86-64` |
+
+Both trees read 0.9.8, both carry `licence-pubkey.js`, and neither contains a private key or an issued licence.
+
 ## 0.9.7 — 2026-12-02
 
 The hosted copy is now a demonstration, not the product.
