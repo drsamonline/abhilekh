@@ -1,7 +1,7 @@
 {
   "repo": "abhilekh",
-  "version": "0.9.8",
-  "saved_at": "2026-12-02T19:18:41Z",
+  "version": "0.9.9",
+  "saved_at": "2026-12-02T19:20:11Z",
   "demo": "https://drsamonline.github.io/abhilekh/",
   "pages_pending": "Pages must be set to branch main, folder /docs",
   "standards": [
@@ -158,7 +158,7 @@
     "core_templates": 106
   },
   "work": {
-    "done_items": 117,
+    "done_items": 118,
     "left_items": 8,
     "enhancements_total": 103,
     "enhancements_shipped": 24,

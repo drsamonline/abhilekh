@@ -96,6 +96,10 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 - Every pack's patient-facing set is translated into Hindi, Marathi and Gujarati: rights charter, consent and grievance in all six, plus LAMA, the patient leaflet and discharge instructions in the Homoeopathy pack. Internal policy text is still English, and the export gate lists what is not translated. Everything else falls back to English and the export gate lists it.
 - One machine is the source of truth; move data with the backup file.
 
+## Legal
+
+[`LEGAL-INDEX.md`](LEGAL-INDEX.md) — licence, terms, privacy, security, disclaimer, and what a lawyer still has to settle.
+
 ## Licence
 
 PolyForm Noncommercial 1.0.0. © 2026 Dr Sohil Momin. Not legal advice, and not a substitute for the published standards.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.9 — 2026-12-03
+
+The legal paperwork a sold product needs, written from the code rather than from a template.
+
+- **`LEGAL-INDEX.md`** — what each document covers, the evidence for every factual claim, and the five questions a lawyer still has to settle.
+- **`PRIVACY.md`** — what is stored and where, what leaves the machine (only what you export yourself), how to erase it, and the honest position that a hospital typing patient data into it is the Data Fiduciary, not the author.
+- **`SECURITY.md`** — how to report, what is in scope, and what is out of scope by design: the licence is a commercial control, not a security boundary; roles are a local gate; encryption protects a stolen disk, not an unlocked tab.
+- **`TERMS.md`** and **`DISCLAIMER.md`** — what the software is not: not an accreditation certificate, not a compliance guarantee, not medical advice; the translations are machine-made and the English is the version of record.
+- **`COMMERCIAL.md`** — the dual licence: PolyForm Noncommercial for the public repository, a paid commercial licence for any hospital using it in its work, with the editions and what a buyer gets.
+- **`NOTICE`** now states the dual licensing.
+
+Before writing the privacy page I checked the claim rather than assuming it: no `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` or `EventSource` in any shipped script, no third-party script tags, and the only external URLs in the code are links to this repository.
+
 ## 0.9.8 — 2026-12-02
 
 Licences, so the app can be sold without a server.

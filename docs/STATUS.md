@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.9.8 · 2026-12-02 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.9.9 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -127,6 +127,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D115 | Licence | Signed offline licence (ECDSA P-256), Settings → Licence, `tools/make-licence.mjs` | 10 assertions + browser run |
 | D116 | Licence | A valid licence opens everything; `REQUIRE_LICENCE` switches the desktop to demo-by-default | code |
 | D117 | Release | Tag `v0.9.8` built in CI and attached — Windows 110 MB, Linux 102 MB, public key inside, no private key | release assets |
+| D118 | Legal | PRIVACY, SECURITY, TERMS, DISCLAIMER, COMMERCIAL, LEGAL-INDEX — written from the code | audit scanner, 6 files detected |
 
 ---
 
@@ -326,7 +327,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 117 |
+| Done | 118 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
