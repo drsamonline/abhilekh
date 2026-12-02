@@ -41,7 +41,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
-| Language | English / Hindi / Marathi / Gujarati, each alone or paired with English |
+| Language | English / Hindi / Marathi / Gujarati, each alone or paired with English; a workbench to translate the policy text by sheet |
 | AYUSH Entry Level 1st Edition | 17 templates, working |
 | Bulk ZIP by chapter | **not built** |
 | Hindi / bilingual output | **not built** |

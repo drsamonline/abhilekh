@@ -543,6 +543,29 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("translation sheet");
+  var sheet = A.translationSheet([AENTRY], { translations: {} }, "mr");
+  var rows = sheet.split("\n").filter(Boolean);
+  eq("one header plus one row per block", rows.length - 1, AENTRY.templates.reduce((n, t) => n + t.blocks.filter(b => b.text || b.items).length, 0));
+  ok("the header names the language", /translation_mr/.test(rows[0]));
+  ok("English is carried in the sheet", /english/.test(rows[0]));
+
+  var parsed = A.parseTranslationSheet(
+    "pack,template_id,block,translation_mr\n" +
+    "ayush-entry-1,ae-rights,0,१. अधिकार\n" +
+    "ayush-entry-1,ae-rights,1,\n" +
+    "ayush-entry-1,ae-consent,0,१. संमती\n", "mr");
+  eq("filled rows are taken", parsed.added, 2);
+  eq("empty rows are skipped", parsed.skipped, 1);
+  ok("the override is keyed by pack, template and block", !!parsed.overrides["ayush-entry-1|ae-rights|0"]);
+
+  var noCol = "";
+  try { A.parseTranslationSheet("pack,template_id,block\nayush-entry-1,ae-rights,0", "mr"); } catch (e) { noCol = e.message; }
+  ok("a sheet without the translation column is refused", /missing a column/.test(noCol), noCol);
+
+  eq("a quoted comma survives the round trip", A.splitCsvLine('a,"b,c",d')[1], "b,c");
+  eq("a quoted quote survives", A.splitCsvLine('a,"he said ""no""",d')[1], 'he said "no"');
+
   section("licence");
   var wc = require("crypto").webcrypto;
   var kp = await wc.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);

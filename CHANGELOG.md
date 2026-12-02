@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 — 2026-12-03
+
+The policy text is not machine translated, and now there is a way to do it properly.
+
+- **Settings → Translations** — pick a pack and a language, download a spreadsheet with every block, and load it back filled. Each row carries the pack, the template, the block number, the type, the English and whatever translation exists already.
+- **A loaded translation wins** over the one built into the pack, everywhere that block appears.
+- **Progress is honest**: the Homoeopathy pack shows 450 blocks, 19 translated in Hindi (4%), rather than a percentage that counts built-in text as user work.
+
+Why a spreadsheet rather than a machine pass: machine translation is good enough for a patient leaflet and not good enough for a consent form or a disciplinary policy. A hospital can hand the sheet to its own staff or a translator, keep it as the record of who translated what, and load the result without touching the code.
+
+The sheet survives the awkward cases — quoted commas and embedded quotes are round-tripped, empty rows are skipped, and a sheet missing the translation column is refused with a reason rather than silently doing nothing.
+
 ## 0.9.9 — 2026-12-03
 
 The legal paperwork a sold product needs, written from the code rather than from a template.
