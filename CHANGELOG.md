@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.9.8 — 2026-12-02
+
+Licences, so the app can be sold without a server.
+
+- **Signed offline licence.** A licence is two lines — base64 payload, base64 signature — verified with ECDSA P-256 against a public key compiled into the build. Nothing is sent anywhere.
+- **Settings → Licence** shows what is installed, accepts a pasted licence, and removes one.
+- **`tools/make-licence.mjs`** — `init` creates the key pair and writes the public half into the app; `issue` signs a licence for a buyer; `verify` checks one.
+- **A valid licence opens everything**; without one the demo rules apply, which on the hosted copy means one document per category.
+- **`REQUIRE_LICENCE`** in the app is the switch for the day you start selling: flip it to true and a copy without a licence behaves as a demo everywhere, desktop included.
+
+Three defects found while building it, all in the signing round trip:
+
+| Symptom | Cause |
+|---|---|
+| Node verified, the browser refused | Node signed the base64 *text*; the app verifies the decoded payload *bytes* |
+| DER versus raw signature | Node emits DER by default; WebCrypto wants r||s — fixed with `dsaEncoding: 'ieee-p1363'` |
+| a valid licence still left the demo on | `demoActive` compared the edition string to the word "valid" |
+
 ## 0.9.7 — 2026-12-02
 
 The hosted copy is now a demonstration, not the product.

@@ -543,6 +543,47 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("licence");
+  var wc = require("crypto").webcrypto;
+  var kp = await wc.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  var jwk = await wc.subtle.exportKey("jwk", kp.publicKey);
+  A.setLicencePubKey(jwk);
+
+  async function makeLicence(payload) {
+    var json = JSON.stringify(payload);
+    var b64 = Buffer.from(json).toString("base64");
+    var raw = await wc.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, kp.privateKey, Buffer.from(json));
+    return b64 + "\n" + Buffer.from(raw).toString("base64") + "\n";
+  }
+
+  var good = await makeLicence({ licensee: "Motiwala Trust", edition: "standard", expires: "2099-12-31" });
+  var lic = await A.loadLicence(good);
+  eq("a signed licence verifies", lic.status, "valid");
+  eq("the licensee is read", lic.payload.licensee, "Motiwala Trust");
+  eq("the edition is read", A.licenceEdition(), "standard");
+  ok("a licensed copy is not a demo", !A.demoActive("drsamonline.github.io", ""));
+
+  var expired = await makeLicence({ licensee: "Old", edition: "standard", expires: "2000-01-01" });
+  var licExp = await A.loadLicence(expired);
+  eq("an expired licence is marked expired", licExp.status, "expired");
+  eq("an expired licence reports as expired", A.licenceEdition(), "expired");
+  ok("an expired licence does not open the full app", A.demoActive("drsamonline.github.io", ""));
+
+  var tampered = good.split("\n");
+  var badPayload = Buffer.from(JSON.stringify({ licensee: "Someone else", edition: "multi" })).toString("base64");
+  var badThrew = "";
+  try { await A.loadLicence(badPayload + "\n" + tampered[1] + "\n"); } catch (e) { badThrew = e.message; }
+  ok("a licence with an edited payload is refused", /not signed by the key/.test(badThrew), badThrew);
+
+  var oneLine = "";
+  try { await A.loadLicence("only-one-line"); } catch (e) { oneLine = e.message; }
+  ok("a malformed file is refused with a reason", /two lines/.test(oneLine), oneLine);
+
+  A.setLicencePubKey("");
+  var noKey = "";
+  try { await A.loadLicence(good); } catch (e) { noKey = e.message; }
+  ok("a build with no public key refuses every licence", /no licence public key/.test(noKey), noKey);
+
   section("demo mode");
   ok("the hosted origin is the demo", A.isDemo("drsamonline.github.io", ""));
   ok("a subdomain of it is too", A.isDemo("preview.drsamonline.github.io", ""));

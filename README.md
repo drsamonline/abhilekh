@@ -37,6 +37,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Action reports | gather actions out of committee minutes by header |
 | Admin | template editor with local overrides and reset |
 | Access | four roles, users with optional PIN, sign-in, audit actor |
+| Licence | signed offline licence file, verified with a key in the build |
 | Print options | letterhead offset, controlled-copy watermark |
 | Import safety | document-number clash detection with renumbering |
 | Encryption | optional passphrase, AES-256-GCM at rest |
