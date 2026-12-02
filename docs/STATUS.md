@@ -128,6 +128,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D116 | Licence | A valid licence opens everything; `REQUIRE_LICENCE` switches the desktop to demo-by-default | code |
 | D117 | Release | Tag `v0.9.8` built in CI and attached — Windows 110 MB, Linux 102 MB, public key inside, no private key | release assets |
 | D118 | Legal | PRIVACY, SECURITY, TERMS, DISCLAIMER, COMMERCIAL, LEGAL-INDEX — written from the code | audit scanner, 6 files detected |
+| D119 | Release | Tag `v0.9.9` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 
 ---
 
@@ -327,7 +328,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 118 |
+| Done | 119 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |

@@ -4003,7 +4003,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.8';
+  const VERSION = '0.9.9';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 

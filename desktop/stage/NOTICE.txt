@@ -16,3 +16,9 @@ Third-party text:
 
 The document pack does not contain text from any accreditation standard.
 Requirement summaries are written in the author's own words. See data/SOURCE.md.
+
+## Dual licensing
+
+This repository is licensed under PolyForm Noncommercial 1.0.0. Commercial use,
+including use by a hospital in the course of its work, requires a commercial
+licence from the copyright holder. See COMMERCIAL.md.

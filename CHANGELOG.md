@@ -11,6 +11,8 @@ The legal paperwork a sold product needs, written from the code rather than from
 - **`COMMERCIAL.md`** — the dual licence: PolyForm Noncommercial for the public repository, a paid commercial licence for any hospital using it in its work, with the editions and what a buyer gets.
 - **`NOTICE`** now states the dual licensing.
 
+Released: tag `v0.9.9` carries both desktop builds — Windows 110 MB, Linux 102 MB, both reading 0.9.9, the licence public key inside and no key material.
+
 Before writing the privacy page I checked the claim rather than assuming it: no `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` or `EventSource` in any shipped script, no third-party script tags, and the only external URLs in the code are links to this repository.
 
 ## 0.9.8 — 2026-12-02
