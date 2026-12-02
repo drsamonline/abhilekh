@@ -543,6 +543,38 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("demo mode");
+  ok("the hosted origin is the demo", A.isDemo("drsamonline.github.io", ""));
+  ok("a subdomain of it is too", A.isDemo("preview.drsamonline.github.io", ""));
+  ok("a copy opened from disk is the full app", !A.isDemo("", ""));
+  ok("a local server is the full app", !A.isDemo("localhost", ""));
+  ok("?full=1 turns the demo off", !A.isDemo("drsamonline.github.io", "?full=1"));
+  ok("?demo=1 turns the demo on anywhere", A.isDemo("", "?demo=1"));
+
+  var unlocked = A.demoUnlockedIds(NABH);
+  var cats = new Set(NABH.templates.map(t => t.category));
+  eq("one document per category is unlocked", unlocked.size, cats.size);
+  ok("every category has exactly one unlocked document", [...cats].every(c =>
+    NABH.templates.filter(t => t.category === c && unlocked.has(t.id)).length === 1));
+  ok("the rest are locked", NABH.templates.filter(t => !unlocked.has(t.id)).length === NABH.templates.length - cats.size);
+
+  A.setDemo(true);
+  var lockedT = NABH.templates.find(t => !unlocked.has(t.id));
+  ok("a locked template reports locked", A.isLockedInDemo(NABH, lockedT));
+  var openT = NABH.templates.find(t => unlocked.has(t.id));
+  ok("an unlocked template does not", !A.isLockedInDemo(NABH, openT));
+
+  var demoPack = { id: "demopack", name: "Demo", templates: [
+    { id: "dm-a", code: "A", title: "Alpha", category: "Form", chapter: "C", blocks: [{ type: "p", text: "a" }] },
+    { id: "dm-b", code: "B", title: "Beta", category: "Form", chapter: "C", blocks: [{ type: "p", text: "b" }] },
+    { id: "dm-c", code: "C", title: "Gamma", category: "Policy", chapter: "C", blocks: [{ type: "p", text: "c" }] }
+  ] };
+  var bulkDemo = await A.createPackDocuments(demoPack, settings({}), {});
+  eq("bulk create in the demo makes only the unlocked ones", bulkDemo.made, 2);
+  eq("two categories, two unlocked", A.demoUnlockedIds(demoPack).size, 2);
+  A.setDemo(false);
+  ok("outside the demo nothing is locked", !A.isLockedInDemo(NABH, lockedT));
+
   section("first run");
   var fresh = JSON.parse(JSON.stringify(A.DEFAULT_SETTINGS));
   fresh.hospital = Object.assign({}, fresh.hospital, { name: "", shortName: "" });
@@ -569,7 +601,7 @@ async function main() {
   var again = await A.createPackDocuments(AENTRY, settings({}), {});
   eq("running it twice creates nothing", again.made, 0);
   eq("and reports what it skipped", again.skipped, AENTRY.templates.length);
-  var lib = await A.listDocs();
+  var lib = (await A.listDocs()).filter(d => d.packId === "ayush-entry-1");
   eq("the library holds exactly one per template", lib.length, AENTRY.templates.length);
   eq("every document number is unique", new Set(lib.map(d => d.meta.document_id)).size, lib.length);
   ok("every document starts as a draft", lib.every(d => d.state === "draft"));

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.7 — 2026-12-02
+
+The hosted copy is now a demonstration, not the product.
+
+- **One document per category is open** in the demo; the rest are locked. On the Homoeopathy pack that is 11 open and 79 locked, and the same rule applies to every pack.
+- **A locked card says so** and explains where the full app is. Creating the whole set in the demo makes only the unlocked ones.
+- **The desktop builds and any copy opened from disk are the full app** — nothing is locked there. The demo is chosen by hostname (`drsamonline.github.io`), and `?full=1` or `?demo=1` overrides it for testing.
+
+This is a shop window, not a licence check: the packs still ship in full and anyone can read them. What it stops is a visitor mistaking the demo for the product.
+
 ## 0.9.6 — 2026-12-01
 
 - **Gujarati**, in the patient-facing set of every pack. Noto Sans Gujarati bundled locally (59 KB regular, 60 KB bold, woff2), two new modes — bilingual English + Gujarati, and Gujarati only — and 65 blocks translated across all six packs: charter, consent, LAMA, patient leaflet, discharge instructions and grievance.
