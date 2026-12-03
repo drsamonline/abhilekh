@@ -4,6 +4,18 @@
 
 A runbook, not a pitch. What to do on the day you sell the first copy.
 
+## The key comes first
+
+Run this before you sell anything, and store the result somewhere offline:
+
+```bash
+node tools/make-licence.mjs backup --out ~/abhilekh-keys
+```
+
+`private.pem` signs every licence you issue. Lose it and you cannot issue another licence that your shipped build will accept; leak it and anyone can issue one. Keep it in a password manager or on an encrypted stick — never in the repository, never in shared cloud storage.
+
+`init` now refuses to overwrite an existing key unless you pass `--force`, because replacing it silently would invalidate every licence already sold.
+
 ## Before the first invoice
 
 | # | Task | Where |

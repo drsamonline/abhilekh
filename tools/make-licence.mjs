@@ -16,7 +16,7 @@
  * without a library. The signature is raw r||s, which is what WebCrypto expects.
  */
 import { generateKeyPairSync, createSign, createVerify, createPrivateKey, createPublicKey } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -90,11 +90,43 @@ function verify() {
   process.exit(ok ? 0 : 1);
 }
 
+// The key is the one thing that cannot be regenerated without invalidating every
+// licence already sold. This writes a folder you can store offline.
+function backup() {
+  const i = process.argv.indexOf('--out');
+  const dir = i > -1 ? process.argv[i + 1] : join(ROOT, 'licence-backup');
+  if (!existsSync(PRIV)) { console.error('No key at ' + PRIV + '. Run init first.'); process.exit(1); }
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(PRIV, join(dir, 'private.pem'));
+  copyFileSync(PUBJ, join(dir, 'public.jwk.json'));
+  writeFileSync(join(dir, 'README.txt'),
+    'Abhilekh licence keys\n\n' +
+    'private.pem      KEEP SECRET. It signs every licence you issue. Lose it and you\n' +
+    '                 cannot issue another licence this build will accept. Leak it and\n' +
+    '                 anyone can.\n' +
+    'public.jwk.json  the public half, already inside the app.\n\n' +
+    'Store private.pem offline: a password manager, an encrypted USB stick, a printed\n' +
+    'copy in a safe. Not in the repository, not in shared cloud storage, not in email.\n\n' +
+    'To issue a licence on a machine that holds the key:\n' +
+    '  node tools/make-licence.mjs issue --to "Hospital Trust" --edition standard\n');
+  console.log('wrote ' + dir);
+  console.log('store private.pem offline before you rely on this build');
+}
+
 const cmd = process.argv[2];
-if (cmd === 'init') init();
+if (cmd === 'init') {
+  if (existsSync(PRIV) && !process.argv.includes('--force')) {
+    console.error('A private key already exists at ' + PRIV + '.');
+    console.error('Replacing it invalidates every licence already issued.');
+    console.error('Pass --force only if you mean to start again, then rebuild the app.');
+    process.exit(1);
+  }
+  init();
+}
 else if (cmd === 'issue') issue();
 else if (cmd === 'verify') verify();
+else if (cmd === 'backup') backup();
 else {
-  console.log('usage: make-licence.mjs init | issue --to "Name" [--edition standard] | verify <file>');
+  console.log('usage: make-licence.mjs init [--force] | issue --to "Name" [--edition standard] | verify <file> | backup [--out dir]');
   process.exit(2);
 }

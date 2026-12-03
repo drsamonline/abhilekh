@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.13.0 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.13.1 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -153,6 +153,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D141 | Language | NABH SHCO 3rd Edition complete in Gujarati: **143/143** — pack now trilingual | PDF render, 2 pages, 0 overflow |
 | D142 | Language | **All six packs complete in Hindi, Marathi and Gujarati — 1,101 of 1,101 blocks each** | six PDF renders, 0 overflow |
 | D143 | Release | Tag `v0.13.0` built in CI — translations verified inside the binary, `REQUIRE_LICENCE` on | release assets |
+| D144 | Licence | `backup` command writes the key pair with instructions; `init` refuses to overwrite without `--force` | tested all three paths |
 
 ---
 
@@ -352,7 +353,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 143 |
+| Done | 144 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.1 — 2026-12-03
+
+**The signing key can now be backed up, and cannot be replaced by accident.**
+
+- `make-licence.mjs backup --out <dir>` writes `private.pem`, `public.jwk.json` and a README explaining what the key is for.
+- `init` refuses to overwrite an existing key unless you pass `--force`, because replacing it would invalidate every licence already issued.
+
+This closes the one gap left in the selling path: until now the key existed only inside the build sandbox.
+
 ## 0.13.0 — 2026-12-03
 
 **All six packs are now complete in Hindi, Marathi and Gujarati. Every block, no gaps.**
