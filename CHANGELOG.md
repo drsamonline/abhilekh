@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1 — 2026-12-03
+
+Marathi for the Homoeopathy pack, first two batches in.
+
+- **183 of 436 blocks now carry Marathi**, up from 17. The quality manual, policy, document control, incident, CAPA, audit, case record, discharge, LAMA, referral, ADR, pharmacy and nursing records are done.
+- The remaining 253 blocks — the college and statutory-licence half of the pack — are the next two batches.
+
+Hindi remains complete at 436 of 436. Gujarati sits at 19 and follows Marathi.
+
 ## 0.11.0 — 2026-12-03
 
 Decisions taken, and the first translation batch.
