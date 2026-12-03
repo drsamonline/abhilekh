@@ -9115,7 +9115,10 @@
     }
    ]
   }
- ]
+ ],
+ "publisher": "National Commission for Homoeopathy",
+ "document": "Minimum Essential Standards for Homoeopathic Colleges and Attached Hospitals, Regulations 2024",
+ "checked": "November 2026"
 };
   if (typeof module !== "undefined" && module.exports) module.exports = PACK;
   if (root) { root.ABHILEKH_PACK = PACK; root.ABHILEKH_PACKS = (root.ABHILEKH_PACKS || []).concat([PACK]); }

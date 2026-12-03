@@ -671,13 +671,6 @@ async function importAll(payload, mode) {
 
 const MM = 96 / 25.4;
 
-function fmtDate(v) {
-  if (!v) return '';
-  const d = new Date(v);
-  if (isNaN(d)) return v;
-  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-}
-
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -1614,7 +1607,7 @@ const SECTION_DRAW = {
       })()));
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Language'));
-    const langSel = h('select');
+    const langSel = h('select', { 'aria-label': 'Language' });
     [['en', 'English only'],
      ['both', 'Bilingual — English, then Hindi beneath'],
      ['hi', 'Hindi only'],
@@ -1669,7 +1662,7 @@ const SECTION_DRAW = {
       const box = h('div', { class: 'card tight' });
       box.appendChild(h('div', { class: 'small', style: 'margin-bottom:6px' }, label));
       if (s.hospital[k]) box.appendChild(h('img', { src: s.hospital[k], style: 'max-height:60px;max-width:100%;display:block;margin-bottom:8px' }));
-      const inp = h('input', { type: 'file', accept: 'image/*' });
+      const inp = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Choose a logo image' });
       inp.addEventListener('change', () => {
         const file = inp.files[0]; if (!file) return;
         const fr = new FileReader();
@@ -1697,7 +1690,7 @@ const SECTION_DRAW = {
         inp.addEventListener('input', () => { p[key] = inp.value; settingsSaver(); });
         return h('label', { class: 'field', style: 'margin:0' }, h('span', {}, label), inp);
       };
-      const roleSel = h('select');
+      const roleSel = h('select', { 'aria-label': 'Role' });
       [h('option', { value: '' }, '— no fixed role —')]
         .concat(ROLES.map(r => h('option', { value: r.id }, r.label)))
         .forEach(o => roleSel.appendChild(o));
@@ -1834,7 +1827,7 @@ const SECTION_DRAW = {
     [['hi', 'Hindi'], ['mr', 'Marathi'], ['gu', 'Gujarati']].forEach(([v, l]) => langSel.appendChild(h('option', { value: v }, l)));
     card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Language'), langSel));
 
-    const packSel = h('select');
+    const packSel = h('select', { 'aria-label': 'Pack' });
     card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Pack'), packSel));
 
     const stat = h('p', { class: 'small' }, '');
@@ -2114,7 +2107,7 @@ async function renderLibrary(main) {
   main.appendChild(h('h1', {}, 'Library'));
 
   const packBar = h('div', { class: 'filters' });
-  const packSel = h('select', { style: 'min-width:260px' });
+  const packSel = h('select', { style: 'min-width:260px', 'aria-label': 'Standard' });
   packs.forEach(pk => packSel.appendChild(h('option', { value: pk.id }, `${pk.name} — ${pk.templates.length} documents`)));
   packBar.appendChild(packSel);
   const packNote = h('p', { class: 'small', style: 'flex:1;min-width:240px;margin:0;align-self:center' }, '');
@@ -2125,7 +2118,7 @@ async function renderLibrary(main) {
   const search = h('input', { type: 'text', placeholder: 'Search documents…', style: 'flex:1;min-width:180px' });
   const coreOnly = h('input', { type: 'checkbox', id: 'coreonly' });
   const coreWrap = h('label', { class: 'btn sm', style: 'display:flex;gap:7px;align-items:center;cursor:pointer' }, coreOnly, 'Core only');
-  const catSel = h('select');
+  const catSel = h('select', { 'aria-label': 'Category' });
   catSel.appendChild(h('option', { value: '' }, 'All categories'));
   [...new Set(pack.templates.map(t => t.category))].forEach(c => catSel.appendChild(h('option', { value: c }, c)));
   filters.appendChild(search);
@@ -2459,8 +2452,14 @@ async function renderCoverage(main) {
     location.hash = '#/';
   } }, 'Create the whole set');
 
+  const prov = h('p', { class: 'small', style: 'margin:0 0 10px' },
+    (pack.document || '') + (pack.publisher ? ' · published by ' + pack.publisher : '') +
+    (pack.effective ? ' · effective ' + pack.effective : '') +
+    '. Nothing here reproduces their text; work from the edition they publish, and check it is current.');
+  main.appendChild(prov);
+
   const bar = h('div', { class: 'filters' });
-  const sel = h('select', { style: 'min-width:280px' });
+  const sel = h('select', { style: 'min-width:280px', 'aria-label': 'Standard' });
   packs.forEach(pk => sel.appendChild(h('option', { value: pk.id }, pk.name + (pk.chapterStats ? '' : ' — no chapter counts'))));
   sel.value = pack.id;
   bar.appendChild(sel);
@@ -4017,11 +4016,6 @@ function printMany(docs, settings) {
   setTimeout(() => { root.innerHTML = ''; }, 2000);
 }
 
-function csvCell(v) {
-  const t = String(v == null ? '' : v);
-  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
-}
-
 function setIndexCsv(docs) {
   const head = ['Document ID', 'Title', 'Category', 'Chapter', 'State', 'Owner', 'Issue date', 'Review date'];
   const rows = docs.map(d => [
@@ -4152,7 +4146,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.10.0';
+  const VERSION = '0.10.1';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 

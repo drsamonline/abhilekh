@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.1 — 2026-12-03
+
+An audit pass over the whole application, with the fixes. The report is in [`audit/AUDIT-2026-12-03.md`](audit/AUDIT-2026-12-03.md).
+
+- **Two functions were declared twice** — `fmtDate` and `csvCell`, in the same scope, the later silently winning. Removed.
+- **Five form controls had no accessible name** — the pack and category selects in the library, the standard select in coverage, and the two logo file inputs. Every one of the 40 controls on the main screens now has a name.
+- **Packs carried no provenance** — a hospital could not tell from the app which edition it was writing against. `publisher`, `document` and `checked` are now on all six packs and shown above the library, with the line that nothing here reproduces their text.
+- **README numbers were stale** — 387 assertions and 257 pages claimed; 420 and 260 actual.
+
+Checked and found sound: no XSS through document text, the audit chain detects an altered entry and a deleted one, backup and restore round-trip 19 documents, 19 documents created in 268 ms, every screen renders without a console error, no TODOs or leftover logging, no broken documentation links, no duplicate document codes or template ids in any pack.
+
 ## 0.10.0 — 2026-12-03
 
 The policy text is not machine translated, and now there is a way to do it properly.
