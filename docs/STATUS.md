@@ -152,6 +152,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D140 | Language | NABH SHCO 3rd Edition complete in Marathi: **143/143** | PDF render, 2 pages, 0 overflow |
 | D141 | Language | NABH SHCO 3rd Edition complete in Gujarati: **143/143** — pack now trilingual | PDF render, 2 pages, 0 overflow |
 | D142 | Language | **All six packs complete in Hindi, Marathi and Gujarati — 1,101 of 1,101 blocks each** | six PDF renders, 0 overflow |
+| D143 | Release | Tag `v0.13.0` built in CI — translations verified inside the binary, `REQUIRE_LICENCE` on | release assets |
 
 ---
 
@@ -351,7 +352,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 142 |
+| Done | 143 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
