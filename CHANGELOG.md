@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 — 2026-12-03
+
+**NABH SHCO 3rd Edition is complete in Hindi and Marathi — 143 of 143 blocks in each.** Gujarati remains at 6.
+
+134 source strings in two marker-verified batches. Rendered and checked: the admission document holds two A4 pages with Marathi under each English heading and no overflow.
+
 ## 0.12.0 — 2026-12-03
 
 **NABH SHCO 3rd Edition is complete in Hindi — 143 of 143 blocks**, up from 6.
