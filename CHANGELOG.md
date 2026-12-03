@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.2 — 2026-12-03
+
+An empty app is hard to judge, so there is now sample data.
+
+- **Settings → Data → Load sample data** fills a plausible hospital — name, five people, five departments, three committees with members, two licences — and writes eight documents, two of them already through review, so the screens show a real mix of states.
+- **Remove sample documents** takes all eight away and leaves your own work alone. Everything the sample creates is flagged, so nothing is guessed at.
+- A visitor to the hosted demo can see the app populated in one click.
+
+Two things fixed on the way: the Data tab now shows the sample block above the existing backup and passphrase panels rather than replacing them, and `saveSettings` in a test run no longer throws when there is no IndexedDB — `useMemoryStorage()` switches the same code path deliberately instead.
+
 ## 0.10.1 — 2026-12-03
 
 An audit pass over the whole application, with the fixes. The report is in [`audit/AUDIT-2026-12-03.md`](audit/AUDIT-2026-12-03.md).

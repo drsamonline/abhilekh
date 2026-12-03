@@ -543,6 +543,26 @@ async function main() {
   ok("the patient leaflet is translated", PACK.templates.find(t => t.id === "patient-leaflet").blocks.some(b => b.text_hi && b.text_mr));
   ok("the discharge instructions are translated", PACK.templates.find(t => t.id === "discharge-meds").blocks.some(b => b.items_hi && b.items_mr));
 
+  section("sample data");
+  A.useMemoryStorage();
+  var sampleSettings = JSON.parse(JSON.stringify(A.DEFAULT_SETTINGS));
+  var loadRes = await A.loadSampleData(sampleSettings, "homoeopathy-nch", [PACK]);
+  eq("eight sample documents are created", loadRes.documents, 8);
+  var sampleDocs = await A.listDocs();
+  eq("the library holds them", sampleDocs.length, 8);
+  ok("every one is flagged as a sample", sampleDocs.every(d => d[A.SAMPLE_FLAG] === true));
+  var stateMix = new Set(sampleDocs.map(d => d.state));
+  ok("the sample shows more than one state", stateMix.size > 1);
+  var afterSample = await A.getSettings();
+  ok("the hospital profile is filled", afterSample.hospital.name.length > 10);
+  eq("five people on file", afterSample.people.length, 5);
+  eq("five departments", afterSample.departments.length, 5);
+  eq("three committees", afterSample.committees.length, 3);
+  eq("two licences", afterSample.licences.length, 2);
+  var removed = await A.removeSampleData();
+  eq("removal takes all eight", removed.removed, 8);
+  eq("and leaves the library empty", (await A.listDocs()).length, 0);
+
   section("translation sheet");
   var sheet = A.translationSheet([AENTRY], { translations: {} }, "mr");
   var rows = sheet.split("\n").filter(Boolean);

@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.10.1 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.10.2 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -132,6 +132,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D120 | Language | Translation workbench: export a pack's blocks as a sheet, load it back, overrides win | 9 assertions + browser run |
 | D121 | Audit | Full audit with fixes: duplicate functions, 5 unlabelled controls, missing provenance, stale README numbers | `audit/AUDIT-2026-12-03.md` |
 | D122 | Release | Tag `v0.10.1` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
+| D123 | Demo | Sample hospital: five people, five departments, three committees, two licences, eight documents in mixed states | 11 assertions + browser run |
 
 ---
 
@@ -331,7 +332,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 122 |
+| Done | 123 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
