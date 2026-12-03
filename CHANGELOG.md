@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.8 — 2026-12-03
+
+**NABH AYUSH 1st Edition is now complete in Hindi and Marathi — 179 of 179 blocks in each.** Gujarati remains at 14.
+
+160 source strings in two marker-verified batches, all accounted for before applying.
+
 ## 0.11.7 — 2026-12-03
 
 **NABH AYUSH 1st Edition is complete in Hindi — 179 of 179 blocks**, up from 14.
