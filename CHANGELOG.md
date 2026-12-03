@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.2 — 2026-12-03
+
+**The Homoeopathy pack is now complete in two languages.** 436 of 436 blocks in Hindi and 436 of 436 in Marathi, up from 17.
+
+Five batches of about seventy-five strings each, every one carrying `[[n]]` markers so the reply could be matched back by number. All 374 source strings were accounted for before a single one was written into the pack.
+
+Rendered and checked: the quality manual holds three A4 pages in Marathi with no overflow, and the Hindi text sits under its English heading exactly as intended.
+
+Gujarati for this pack is next — 19 of 436 — then the other five packs.
+
 ## 0.11.1 — 2026-12-03
 
 Marathi for the Homoeopathy pack, first two batches in.
