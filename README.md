@@ -1,5 +1,11 @@
 # Abhilekh
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="abhilekh — Offline, print-ready accreditation documents for Indian hospitals — NABH 6th Edition, SHCO, AYUSH and NCH MES. Runs in the browser. No server." width="100%">
+</p>
+<!-- visual:end -->
+
 Offline, print-ready accreditation documents for Indian hospitals. One classic script, no build step, no server, no account. Your data stays on the machine you type it on.
 
 **Demo:** https://drsamonline.github.io/abhilekh/ — one document per category, the rest locked. The desktop builds are the full app. · **Downloads:** [releases](https://github.com/drsamonline/abhilekh/releases/tag/v0.10.2) · **App:** `docs/play/index.html`
