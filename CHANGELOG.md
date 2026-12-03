@@ -8,6 +8,8 @@ An empty app is hard to judge, so there is now sample data.
 - **Remove sample documents** takes all eight away and leaves your own work alone. Everything the sample creates is flagged, so nothing is guessed at.
 - A visitor to the hosted demo can see the app populated in one click.
 
+Released: tag `v0.10.2` carries both desktop builds — Windows 110 MB, Linux 102 MB, both reading 0.10.2.
+
 Two things fixed on the way: the Data tab now shows the sample block above the existing backup and passphrase panels rather than replacing them, and `saveSettings` in a test run no longer throws when there is no IndexedDB — `useMemoryStorage()` switches the same code path deliberately instead.
 
 ## 0.10.1 — 2026-12-03

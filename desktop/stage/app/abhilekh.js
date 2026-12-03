@@ -217,6 +217,9 @@ async function unwrap(rec) {
   return decryptJSON(SKEY, rec.__enc);
 }
 function mem() { if (!MEM) MEM = { settings: null, docs: [], audit: [] }; return MEM; }
+// Tests and the file:// fallback run with no IndexedDB. Switching here keeps the
+// same code path without pretending storage worked.
+function useMemoryStorage() { MEM = { settings: null, docs: [], audit: [] }; STORAGE_MODE = 'memory'; return MEM; }
 function storageMode() { return STORAGE_MODE; }
 
 let _db = null;
@@ -1970,6 +1973,28 @@ const SECTION_DRAW = {
   Templates(s) { return templateEditor(s); },
 
   Data(s) {
+    const wrap = h('div', {});
+    const sample = h('div', { class: 'card' });
+    sample.appendChild(h('h2', {}, 'Sample hospital'));
+    sample.appendChild(h('p', { class: 'small' }, 'Fills a plausible hospital — name, people, departments, committees, licences — and writes eight documents, two of them already through review. Useful to see what the app produces before you type your own. Everything it creates is marked, and one click removes all of it.'));
+    sample.appendChild(h('div', { class: 'row' },
+      h('button', { class: 'btn primary', onclick: async () => {
+        if (!confirm('Load the sample hospital? It replaces the hospital profile and the people on file, and adds eight sample documents.')) return;
+        const r = await loadSampleData(s, 'homoeopathy-nch');
+        toast('Loaded ' + r.documents + ' sample documents');
+        location.reload();
+      } }, 'Load sample data'),
+      h('button', { class: 'btn', onclick: async () => {
+        const r = await removeSampleData();
+        toast('Removed ' + r.removed + ' sample documents');
+        location.reload();
+      } }, 'Remove sample documents')));
+    wrap.appendChild(sample);
+    wrap.appendChild(this.DataPanel(s));
+    return wrap;
+  },
+
+  DataPanel(s) {
     const card = h('div', { class: 'card' });
     card.appendChild(h('h2', {}, 'Acting as'));
     card.appendChild(h('p', { class: 'small' }, 'Recorded in the audit log, and required to publish. This is interface-level only: a browser cannot prove who is at the keyboard.'));
@@ -3628,6 +3653,85 @@ function setupProgress(settings, docs) {
   };
 }
 
+/* ---------------------------------------------------------------- sample data */
+// An empty app is hard to judge. This fills a plausible hospital and a handful of
+// written documents so a visitor can see what the thing actually produces, and
+// removes every trace of it in one click.
+const SAMPLE_FLAG = 'sample';
+
+const SAMPLE_HOSPITAL = {
+  name: 'Motiwala Homoeopathic Medical College & Hospital',
+  shortName: 'MHMCH',
+  address: 'Malegaon, Nashik, Maharashtra 423203',
+  phone: '02554 234567',
+  email: 'quality@mhmch.example',
+  regNo: 'MH/HOM/2019/0042',
+  accNo: 'NCH-MES/2026/0118',
+  beds: '50',
+  standardLabel: 'NCH Minimum Essential Standards'
+};
+
+const SAMPLE_PEOPLE = [
+  { name: 'Dr C. R. Momin', designation: 'Medical Superintendent', role: 'superintendent' },
+  { name: 'Dr S. A. Shaikh', designation: 'Deputy Superintendent', role: 'deputy_superintendent' },
+  { name: 'Dr A. P. Kulkarni', designation: 'Quality Manager', role: 'quality_manager' },
+  { name: 'Dr R. N. Deshmukh', designation: 'Principal', role: 'principal' },
+  { name: 'Sr. M. J. Pawar', designation: 'Nursing Superintendent', role: 'nursing_head' }
+];
+
+const SAMPLE_DEPARTMENTS = ['Pharmacy', 'Nursing', 'Registration and Records', 'Laboratory', 'Housekeeping'];
+
+const SAMPLE_COMMITTEES = [
+  { name: 'Quality and Safety Committee', chair: 'Dr C. R. Momin', secretary: 'Dr A. P. Kulkarni', frequency: 'Monthly' },
+  { name: 'Medical Audit Committee', chair: 'Dr S. A. Shaikh', secretary: 'Dr R. N. Deshmukh', frequency: 'Quarterly' },
+  { name: 'Infection Control Committee', chair: 'Sr. M. J. Pawar', secretary: 'Dr A. P. Kulkarni', frequency: 'Monthly' }
+];
+
+async function loadSampleData(settings, packId, packList) {
+  const s = JSON.parse(JSON.stringify(settings));
+  s.hospital = Object.assign({}, s.hospital, SAMPLE_HOSPITAL);
+  s.people = SAMPLE_PEOPLE.map((p, i) => Object.assign({ id: 'sp' + i }, p));
+  s.departments = SAMPLE_DEPARTMENTS.map((n, i) => ({ id: 'sd' + i, name: n }));
+  s.committees = SAMPLE_COMMITTEES.map((c, i) => Object.assign({ id: 'sc' + i }, c, {
+    members: [
+      { name: c.chair, designation: 'Chairperson', role: 'Chairperson' },
+      { name: c.secretary, designation: 'Member secretary', role: 'Member secretary' }
+    ]
+  }));
+  s.licences = [
+    { id: 'sl1', name: 'Clinical Establishment Registration', number: 'MH/CE/2024/0087', validTo: '2029-03-31' },
+    { id: 'sl2', name: 'Biomedical Waste Authorisation', number: 'MPCB/BW/2025/114', validTo: '2027-06-30' }
+  ];
+  await saveSettings(s);
+
+  const packs = packList || await loadPacks();
+  const pack = packs.find(p => p.id === (packId || 'homoeopathy-nch')) || packs[0];
+  const wanted = pack.templates.slice(0, 8);
+  const made = [];
+  for (let i = 0; i < wanted.length; i++) {
+    const doc = shapeDoc(wanted[i], s, i + 1, pack.id);
+    doc.meta.department = SAMPLE_DEPARTMENTS[i % SAMPLE_DEPARTMENTS.length];
+    doc[SAMPLE_FLAG] = true;
+    // the first two are taken through review so the screens show a real state mix
+    if (i === 0) doc.state = 'approved';
+    if (i === 1) doc.state = 'under_review';
+    await putDoc(doc);
+    made.push(doc.id);
+  }
+  await audit('sample.load', pack.id, made.length + ' sample documents');
+  return { documents: made.length, pack: pack.name };
+}
+
+async function removeSampleData() {
+  const docs = await listDocs();
+  let removed = 0;
+  for (const d of docs) {
+    if (d[SAMPLE_FLAG]) { await delDoc(d.id); removed++; }
+  }
+  await audit('sample.remove', '', removed + ' sample documents');
+  return { removed };
+}
+
 /* ---------------------------------------------------------------- bulk create */
 // Starting from nothing, a hospital needs ninety documents, not ninety clicks. This
 // creates one document per template in a pack, skipping any that already exist, so
@@ -4146,7 +4250,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.10.1';
+  const VERSION = '0.10.2';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -4236,14 +4340,14 @@ async function startApp(app) {
     DEFAULT_SETTINGS, validate, uid, makeDocId, shapeDoc, validatePack,
     auditHash, verifyChain, auditLog, audit, validateBackup,
     getSettings, saveSettings, listDocs, getDoc, putDoc, delDoc,
-    exportAll, importAll, storageMode,
+    exportAll, importAll, storageMode, useMemoryStorage,
     REPEATERS, repeatRows, buildDocNodes, paginate, printMany, buildSetZip, setIndexCsv,
     STATES, STATE_LABEL, STATE_NEXT, docState, canExport, canEdit, nextStates, setState, buildICS,
     canPublish, APPROVER_ROLES, setActor, diffText, diffDocs, blockText, backupDue, exportAll,
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
     isDemo, demoUnlockedIds, isLockedInDemo, isDemoMode: () => DEMO, setDemo: v => { DEMO = !!v; },
-    translationSheet, parseTranslationSheet, splitCsvLine, translationKey,
+    translationSheet, parseTranslationSheet, splitCsvLine, translationKey, loadSampleData, removeSampleData, SAMPLE_FLAG,
     loadLicence, parseLicenceFile, verifyLicenceSignature, licenceEdition, demoActive,
     getLicencePubKey: () => LICENCE_PUBKEY, setLicencePubKey: k => { LICENCE_PUBKEY = k || ''; },
     ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,

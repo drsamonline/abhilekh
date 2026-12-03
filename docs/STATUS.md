@@ -133,6 +133,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D121 | Audit | Full audit with fixes: duplicate functions, 5 unlabelled controls, missing provenance, stale README numbers | `audit/AUDIT-2026-12-03.md` |
 | D122 | Release | Tag `v0.10.1` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 | D123 | Demo | Sample hospital: five people, five departments, three committees, two licences, eight documents in mixed states | 11 assertions + browser run |
+| D124 | Release | Tag `v0.10.2` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 
 ---
 
@@ -332,7 +333,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 123 |
+| Done | 124 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
