@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.2 — 2026-12-03
+
+**NABH SHCO 3rd Edition is complete in all three languages — 143 of 143 blocks in Hindi, Marathi and Gujarati.**
+
+134 source strings in two marker-verified batches. Rendered and checked: the admission document holds two A4 pages in Gujarati with no overflow.
+
+**Four of the six packs are now fully trilingual:** Homoeopathy (436 each), NABH 6th Edition (223 each), NABH AYUSH (179 each) and SHCO (143 each). That is 2,931 translated blocks.
+
 ## 0.12.1 — 2026-12-03
 
 **NABH SHCO 3rd Edition is complete in Hindi and Marathi — 143 of 143 blocks in each.** Gujarati remains at 6.
