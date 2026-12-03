@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.5 — 2026-12-03
+
+**NABH 6th Edition is now complete in Hindi and Marathi — 223 of 223 blocks in each.** Gujarati remains at 12.
+
+202 source strings in three marker-verified batches. Rendered and checked: the scope document holds one A4 page with Marathi under each English heading and no overflow.
+
 ## 0.11.4 — 2026-12-03
 
 **NABH 6th Edition is complete in Hindi — 223 of 223 blocks**, up from 12.
