@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.7 — 2026-12-03
+
+**NABH AYUSH 1st Edition is complete in Hindi — 179 of 179 blocks**, up from 14.
+
+160 source strings in two marker-verified batches. The AYUSH hospital pack now prints bilingually end to end: disciplines practised, admission, AYUSH assessment, referral, discharge, therapy protocols, therapy consent, contraindications, code blue, session safety, course plans, patient education, pharmacy, batch records and recall, ADR, infection control, cleaning, BMW, CSSD, quality manual, CAPA, audit, indicators, committees, fire, utilities, credentialing, therapist competency and supervision, training, appraisal, medical records and record audit.
+
+Rendered and checked: the scope document holds one A4 page with Hindi under each English heading and no overflow.
+
+Marathi and Gujarati for this pack follow.
+
 ## 0.11.6 — 2026-12-03
 
 **NABH 6th Edition is complete in all three languages — 223 of 223 blocks in Hindi, Marathi and Gujarati.**
