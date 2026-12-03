@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0 — 2026-12-03
+
+Decisions taken, and the first translation batch.
+
+- **A licence is now required everywhere.** `REQUIRE_LICENCE` is `true`: a copy without a licence behaves as the demo — one document per category — on every machine, desktop included. Paste a licence into Settings → Licence and everything opens.
+- **Perpetual licences.** `COMMERCIAL.md` and `docs/SELLING.md` now describe a one-time licence with no expiry, and optional annual support sold separately. A lapsed support contract means no new versions, not a locked application.
+- **The Homoeopathy pack is now fully bilingual in Hindi — 436 of 436 blocks**, up from 19. Every policy, SOP, format, register, checklist and committee file in the NCH MES pack prints English with Hindi beneath, and the rendered quality manual holds three A4 pages with no overflow.
+
+The translation was done in six batches of about sixty strings, each carrying numbered markers so the returned text could be matched back to its source by number rather than by position — the alignment bug that bit the Gujarati batch earlier cannot happen here.
+
+Remaining: Marathi and Gujarati for this pack, and Hindi for the other five.
+
 ## 0.10.3 — 2026-12-03
 
 Machine binding for licences, and a runbook for selling.

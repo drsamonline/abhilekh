@@ -19,9 +19,9 @@ You do not need a commercial licence to read the code, learn from it, run it at 
 |---|---|
 | Editions | `standard` — one hospital, all documents · `multi` — several hospitals under one trust · `trial` — everything, until a date |
 | Installation | a signed file, installed in Settings → Licence, no server and no internet needed |
-| Term | annual, or perpetual with an optional support renewal |
+| Term | **perpetual** — the licence does not expire; optional annual support and updates are sold separately |
 | Support | email, and a say in what gets built next |
-| Updates | every release for the term of the licence |
+| Updates | every release for twelve months; after that, an optional renewal continues them |
 
 ## How it works, technically
 

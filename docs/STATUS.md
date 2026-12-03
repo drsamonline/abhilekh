@@ -1,6 +1,6 @@
 # Status — Abhilekh
 
-Version 0.10.3 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
+Version 0.11.0 · 2026-12-03 · repo `drsamonline/abhilekh` · demo `https://drsamonline.github.io/abhilekh/` (pending Pages switch to `/docs`)
 
 Three tables: what is done, what is left, and every enhancement worth doing. Size: **S** under a day, **M** one to two days, **L** more than two. Priority: **P0** an assessor notices its absence, **P1** the work gets harder without it, **P2** polish.
 
@@ -136,6 +136,9 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D124 | Release | Tag `v0.10.2` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 | D125 | Licence | Optional machine binding, with the machine's code shown in Settings → Licence | 7 assertions |
 | D126 | Selling | `docs/SELLING.md` — pre-sale checklist, price shape, issue command, call order, failure answers | document |
+| D127 | Licence | `REQUIRE_LICENCE = true` — a copy without a licence is the demo on every machine | code |
+| D128 | Selling | Perpetual licence model in `COMMERCIAL.md` and `SELLING.md` | documents |
+| D129 | Language | Homoeopathy pack fully translated into Hindi: **436 of 436 blocks** | PDF render, 3 pages, 0 overflow |
 
 ---
 
@@ -335,7 +338,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 126 |
+| Done | 129 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |

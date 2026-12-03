@@ -3598,7 +3598,7 @@ function splitCsvLine(line) {
 //   node tools/make-licence.mjs issue --to "Motiwala Trust" --edition standard
 const GLOBAL = typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : {}));
 let LICENCE_PUBKEY = GLOBAL.ABHILEKH_LICENCE_PUBKEY || '';
-const REQUIRE_LICENCE = false;   // flip to true when you start selling
+const REQUIRE_LICENCE = true;    // a copy without a licence is the demo, on every machine
 
 let LICENCE = null;   // { payload, status }
 
@@ -4295,7 +4295,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.10.3';
+  const VERSION = '0.11.0';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 

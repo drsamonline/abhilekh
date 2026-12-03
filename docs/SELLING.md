@@ -16,12 +16,14 @@ A runbook, not a pitch. What to do on the day you sell the first copy.
 
 ## Price shape
 
-| Edition | Who | Suggestion |
+| Edition | Who | Shape |
 |---|---|---|
-| `trial` | a hospital evaluating | free, 30 days, all documents |
-| `standard` | one hospital, one standard | annual, per installation |
-| `multi` | a trust with several units | annual, per unit, with a discount above three |
-| support | optional renewal | a percentage of the licence |
+| `trial` | a hospital evaluating | free, 30 days, all documents, no machine binding |
+| `standard` | one hospital | **one-time, perpetual**, per installation, no expiry date |
+| `multi` | a trust with several units | one-time, per unit, with a discount above three |
+| support | optional | annual, covers updates and email support; the software keeps working if it lapses |
+
+A perpetual licence has no `--expires` on it. Sell support separately, and let a lapsed support contract mean no new versions rather than a locked app — that is the difference between a customer renewing and a customer feeling held to ransom.
 
 The documents are the product. The software is the delivery mechanism. Price the hours a hospital saves writing an accreditation file, not the download.
 

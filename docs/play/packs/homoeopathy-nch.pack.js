@@ -37,39 +37,47 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Purpose"
+     "text": "1. Purpose",
+     "text_hi": "1. उद्देश्य"
     },
     {
      "type": "p",
      "text": "This manual sets out how {hospital_name} organises quality, patient safety and compliance with the standards it is assessed against. It names the person accountable for each system and points to the document that describes it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "यह मैनुअल बताता है कि {hospital_name} अपनी गुणवत्ता, मरीज़ सुरक्षा और उन मानकों के अनुपालन का प्रबंधन कैसे करता है जिनके आधार पर उसका मूल्यांकन किया जाता है। यह प्रत्येक प्रणाली के लिए जवाबदेह व्यक्ति का नाम बताता है और उस दस्तावेज़ की ओर इशारा करता है जो इसका वर्णन करता है।"
     },
     {
      "type": "h2",
-     "text": "2. Scope"
+     "text": "2. Scope",
+     "text_hi": "2. दायरा"
     },
     {
      "type": "p",
      "text": "It applies to every department, every shift and every category of staff, including those on contract, and to the attached hospital and its teaching functions.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "यह हर विभाग, हर शिफ्ट और अनुबंध पर काम करने वाले कर्मचारियों सहित हर श्रेणी के कर्मचारियों पर, और संलग्न अस्पताल और उसके शिक्षण कार्यों पर लागू होता है।"
     },
     {
      "type": "h2",
-     "text": "3. Quality policy and objectives"
+     "text": "3. Quality policy and objectives",
+     "text_hi": "3. गुणवत्ता नीति और उद्देश्य"
     },
     {
      "type": "p",
      "text": "The quality policy is issued separately and displayed at the reception and in each ward. Measurable objectives for the year are set in the annual quality calendar and reviewed at the quality and safety committee.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "गुणवत्ता नीति अलग से जारी की जाती है और रिसेप्शन तथा प्रत्येक वार्ड में प्रदर्शित की जाती है। वर्ष के लिए मापने योग्य उद्देश्य वार्षिक गुणवत्ता कैलेंडर में निर्धारित किए जाते हैं और गुणवत्ता एवं सुरक्षा समिति द्वारा उनकी समीक्षा की जाती है।"
     },
     {
      "type": "h2",
-     "text": "4. Organisation and accountability"
+     "text": "4. Organisation and accountability",
+     "text_hi": "4. संगठन और जवाबदेही"
     },
     {
      "type": "p",
      "text": "The organisational chart is issued as a controlled document. The quality manager coordinates the quality programme; department heads are accountable for compliance within their departments.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "संगठनात्मक चार्ट एक नियंत्रित दस्तावेज़ के रूप में जारी किया जाता है। गुणवत्ता प्रबंधक गुणवत्ता कार्यक्रम का समन्वय करता है; विभाग प्रमुख अपने विभागों के भीतर अनुपालन के लिए जवाबदेह होते हैं।"
     },
     {
      "type": "table",
@@ -98,21 +106,25 @@
     },
     {
      "type": "h2",
-     "text": "5. Document and record control"
+     "text": "5. Document and record control",
+     "text_hi": "5. दस्तावेज़ और रिकॉर्ड नियंत्रण"
     },
     {
      "type": "p",
      "text": "All controlled documents are listed in the master document list with an identifier, version, issue date and review date. Obsolete versions are withdrawn from use and archived.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "सभी नियंत्रित दस्तावेज़ों को मास्टर दस्तावेज़ सूची में एक पहचानकर्ता, संस्करण, जारी करने की तिथि और समीक्षा तिथि के साथ सूचीबद्ध किया जाता है। पुराने संस्करणों को उपयोग से हटा दिया जाता है और संग्रहीत कर लिया जाता है।"
     },
     {
      "type": "h2",
-     "text": "6. Committees"
+     "text": "6. Committees",
+     "text_hi": "6. समितियां"
     },
     {
      "type": "p",
      "text": "The committees required by the standards, their terms of reference and their reporting lines are listed below. Each committee maintains a file containing its constitution order, meeting notices, agenda, minutes, action taken report and attendance sheets.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मानकों द्वारा आवश्यक समितियां, उनके संदर्भ की शर्तें और उनकी रिपोर्टिंग लाइनें नीचे सूचीबद्ध हैं। प्रत्येक समिति एक फ़ाइल बनाए रखती है जिसमें उसका गठन आदेश, बैठक के नोटिस, एजेंडा, कार्यवृत्त, की गई कार्रवाई की रिपोर्ट और उपस्थिति शीट शामिल होती है।"
     },
     {
      "type": "table",
@@ -151,34 +163,41 @@
     },
     {
      "type": "h2",
-     "text": "7. Clinical governance"
+     "text": "7. Clinical governance",
+     "text_hi": "7. नैदानिक शासन"
     },
     {
      "type": "p",
      "text": "Clinical care follows the documented case-taking and prescription formats. Adverse events, remedy reactions and medication errors are reported on the incident form and reviewed at the medical audit and mortality meeting.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "नैदानिक देखभाल प्रलेखित केस-टेकिंग और प्रिस्क्रिप्शन प्रारूपों का पालन करती है। प्रतिकूल घटनाओं, उपचार प्रतिक्रियाओं और दवा त्रुटियों की रिपोर्ट घटना फॉर्म पर की जाती है और चिकित्सा ऑडिट और मृत्यु दर बैठक में उनकी समीक्षा की जाती है।"
     },
     {
      "type": "h2",
-     "text": "8. Patient rights and responsibilities"
+     "text": "8. Patient rights and responsibilities",
+     "text_hi": "8. मरीज़ के अधिकार और जिम्मेदारियां"
     },
     {
      "type": "p",
      "text": "The patient charter is displayed in the waiting area in the languages spoken locally. Complaints are received through the grievance box, the front office and the hospital helpline, and are closed within the stated turnaround time.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मरीज़ चार्ट स्थानीय रूप से बोली जाने वाली भाषाओं में प्रतीक्षा क्षेत्र में प्रदर्शित किया जाता है। शिकायतें ग्रीवांस बॉक्स, फ्रंट ऑफिस और अस्पताल हेल्पलाइन के माध्यम से प्राप्त की जाती हैं, और बताए गए समय के भीतर बंद कर दी जाती हैं।"
     },
     {
      "type": "h2",
-     "text": "9. Monitoring and improvement"
+     "text": "9. Monitoring and improvement",
+     "text_hi": "9. निगरानी और सुधार"
     },
     {
      "type": "p",
      "text": "Indicators are collected monthly, reviewed against the previous quarter and escalated when a target is missed for two consecutive months. Corrective action is recorded on the CAPA form.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "संकेतकों को मासिक रूप से एकत्र किया जाता है, पिछली तिमाही के आधार पर उनकी समीक्षा की जाती है और जब लगातार दो महीनों तक लक्ष्य चूक जाता है तो मामला ऊपर भेजा जाता है। सुधारात्मक कार्रवाई CAPA फॉर्म पर दर्ज की जाती है।"
     },
     {
      "type": "h2",
-     "text": "10. Reference documents"
+     "text": "10. Reference documents",
+     "text_hi": "10. संदर्भ दस्तावेज़"
     },
     {
      "type": "table",
@@ -207,7 +226,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: signed quality policy displayed on site, master document list, committee files for the current year, minutes of the last three quality and safety meetings."
+     "text": "Evidence: signed quality policy displayed on site, master document list, committee files for the current year, minutes of the last three quality and safety meetings.",
+     "text_hi": "साक्ष्य: साइट पर प्रदर्शित हस्ताक्षरित गुणवत्ता नीति, मास्टर दस्तावेज़ सूची, वर्तमान वर्ष के लिए समिति की फाइलें, पिछली तीन गुणवत्ता और सुरक्षा बैठकों के कार्यवृत्त।"
     }
    ]
   },
@@ -221,16 +241,19 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Policy statement"
+     "text": "1. Policy statement",
+     "text_hi": "1. नीति वक्तव्य"
     },
     {
      "type": "p",
      "text": "{hospital_name} is committed to providing homoeopathic care that is safe, effective, patient-centred and delivered with dignity. We will meet the standards we are assessed against, comply with the law, and improve what we measure.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "{hospital_name} होम्योपैथिक देखभाल प्रदान करने के लिए प्रतिबद्ध है जो सुरक्षित, प्रभावी, मरीज़-केंद्रित और गरिमा के साथ प्रदान की जाती है। हम उन मानकों को पूरा करेंगे जिनके आधार पर हमारा मूल्यांकन किया जाता है, कानून का पालन करेंगे, और जो हम मापते हैं उसमें सुधार करेंगे।"
     },
     {
      "type": "h2",
-     "text": "2. What this means in practice"
+     "text": "2. What this means in practice",
+     "text_hi": "2. व्यवहार में इसका क्या अर्थ है"
     },
     {
      "type": "list",
@@ -241,11 +264,19 @@
       "Every member of staff is oriented, trained and assessed for competence.",
       "Every complaint is acknowledged and answered within the stated time."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "उपचार शुरू होने से पहले प्रत्येक मरीज़ का मूल्यांकन एक योग्य चिकित्सक द्वारा किया जाता है।",
+      "प्रत्येक प्रिस्क्रिप्शन सुपाठ्य, दिनांकित, हस्ताक्षरित और क्षमता तथा बैच तक पता लगाने योग्य है।",
+      "प्रत्येक प्रतिकूल घटना की रिपोर्ट की जाती है, जांच की जाती है और उस पर कार्रवाई की जाती है।",
+      "प्रत्येक कर्मचारी को उन्मुखीकरण, प्रशिक्षण और क्षमता के लिए मूल्यांकन दिया जाता है।",
+      "प्रत्येक शिकायत को स्वीकार किया जाता है और बताए गए समय के भीतर उत्तर दिया जाता है।"
+     ]
     },
     {
      "type": "h2",
-     "text": "3. Objectives for the current year"
+     "text": "3. Objectives for the current year",
+     "text_hi": "3. वर्तमान वर्ष के लिए उद्देश्य"
     },
     {
      "type": "table",
@@ -284,7 +315,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: policy signed by the head of the institution and displayed, objectives tracked monthly on the indicator sheet."
+     "text": "Evidence: policy signed by the head of the institution and displayed, objectives tracked monthly on the indicator sheet.",
+     "text_hi": "साक्ष्य: संस्थान के प्रमुख द्वारा हस्ताक्षरित और प्रदर्शित नीति, संकेतक शीट पर मासिक रूप से ट्रैक किए गए उद्देश्य।"
     }
    ]
   },
@@ -298,17 +330,20 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Terms of reference"
+     "text": "1. Terms of reference",
+     "text_hi": "1. संदर्भ की शर्तें"
     },
     {
      "type": "p",
      "text": "Committee: {committee_name}. Chairperson: {committee_chair}. Member secretary: {committee_secretary}.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "समिति: {committee_name}. अध्यक्ष: {committee_chair}. सदस्य सचिव: {committee_secretary}."
     },
     {
      "type": "p",
      "text": "The committee is constituted to review and advise on the matters listed below, and reports to the head of the institution.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "समिति का गठन नीचे सूचीबद्ध मामलों की समीक्षा और सलाह देने के लिए किया गया है, और यह संस्थान के प्रमुख को रिपोर्ट करती है।"
     },
     {
      "type": "list",
@@ -318,16 +353,24 @@
       "To record every decision with an owner and a target date.",
       "To follow up open actions at the next meeting."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "बताए गए अंतराल पर बैठक करना और उपस्थिति दर्ज करना।",
+      "अपने सामने रखे गए संकेतकों और घटनाओं की समीक्षा करना।",
+      "प्रत्येक निर्णय को एक मालिक और लक्षित तिथि के साथ दर्ज करना।",
+      "अगली बैठक में खुली कार्रवाइयों का अनुवर्ती करना।"
+     ]
     },
     {
      "type": "h2",
-     "text": "2. Constitution order"
+     "text": "2. Constitution order",
+     "text_hi": "2. गठन आदेश"
     },
     {
      "type": "p",
      "text": "Constituted by order of the {superintendent_desig}, {hospital_name}, to constitute the {committee_name} with effect from the date shown below.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "{superintendent_desig}, {hospital_name} के आदेश द्वारा, नीचे दिखाई गई तिथि से प्रभावी {committee_name} के गठन के लिए गठित किया गया।"
     },
     {
      "type": "table",
@@ -343,7 +386,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Meeting notice and agenda"
+     "text": "3. Meeting notice and agenda",
+     "text_hi": "3. बैठक का नोटिस और एजेंडा"
     },
     {
      "type": "table",
@@ -377,7 +421,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Minutes of meeting"
+     "text": "4. Minutes of meeting",
+     "text_hi": "4. बैठक का कार्यवृत्त"
     },
     {
      "type": "table",
@@ -426,7 +471,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Action taken report"
+     "text": "5. Action taken report",
+     "text_hi": "5. की गई कार्रवाई की रिपोर्ट"
     },
     {
      "type": "table",
@@ -456,7 +502,8 @@
     },
     {
      "type": "h2",
-     "text": "6. Attendance"
+     "text": "6. Attendance",
+     "text_hi": "6. उपस्थिति"
     },
     {
      "type": "table",
@@ -472,7 +519,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: one file per committee for the current and previous year, with minutes signed by the chairperson and member secretary."
+     "text": "Evidence: one file per committee for the current and previous year, with minutes signed by the chairperson and member secretary.",
+     "text_hi": "साक्ष्य: वर्तमान और पिछले वर्ष के लिए प्रति समिति एक फ़ाइल, जिसमें अध्यक्ष और सदस्य सचिव द्वारा हस्ताक्षरित कार्यवृत्त हों।"
     }
    ]
   },
@@ -486,25 +534,30 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Purpose"
+     "text": "1. Purpose",
+     "text_hi": "1. उद्देश्य"
     },
     {
      "type": "p",
      "text": "To ensure that only current, approved documents are in use, and that records are legible, retrievable and retained for the required period.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "यह सुनिश्चित करना कि केवल वर्तमान, अनुमोदित दस्तावेज़ उपयोग में हैं, और रिकॉर्ड सुपाठ्य, पुनर्प्राप्त करने योग्य और आवश्यक अवधि के लिए बरकरार रखे गए हैं।"
     },
     {
      "type": "h2",
-     "text": "2. Scope"
+     "text": "2. Scope",
+     "text_hi": "2. दायरा"
     },
     {
      "type": "p",
      "text": "All policies, SOPs, formats, registers, checklists and manuals issued by the institution.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "संस्थान द्वारा जारी सभी नीतियां, SOPs, प्रारूप, रजिस्टर, चेकलिस्ट और मैनुअल।"
     },
     {
      "type": "h2",
-     "text": "3. Responsibility"
+     "text": "3. Responsibility",
+     "text_hi": "3. जिम्मेदारी"
     },
     {
      "type": "table",
@@ -543,7 +596,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Procedure"
+     "text": "4. Procedure",
+     "text_hi": "4. प्रक्रिया"
     },
     {
      "type": "list",
@@ -555,11 +609,20 @@
       "4.5 Copies are issued to the departments named in the distribution list; the previous version is stamped superseded and withdrawn.",
       "4.6 Every controlled document is reviewed at least once in twelve months, or earlier if the standard, the law or the organisation changes."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "4.1 एक नया या संशोधित दस्तावेज़ स्वामित्व वाले विभाग द्वारा अनुमोदित प्रारूप पर तैयार किया जाता है।",
+      "4.2 दस्तावेज़ की समीक्षा गुणवत्ता प्रबंधक द्वारा अन्य दस्तावेज़ों और लागू मानक के साथ निरंतरता के लिए की जाती है।",
+      "4.3 इसे नामित प्राधिकरण द्वारा अनुमोदित किया जाता है और मास्टर सूची से एक दस्तावेज़ पहचानकर्ता दिया जाता है।",
+      "4.4 पहचानकर्ता, संस्करण, जारी करने की तिथि और समीक्षा तिथि मास्टर दस्तावेज़ सूची में दर्ज की जाती है।",
+      "4.5 वितरण सूची में नामित विभागों को प्रतियां जारी की जाती हैं; पिछले संस्करण पर सुपरसीडेड मुहर लगाकर वापस ले लिया जाता है।",
+      "4.6 प्रत्येक नियंत्रित दस्तावेज़ की बारह महीनों में कम से कम एक बार समीक्षा की जाती है, या मानक, कानून या संगठन में बदलाव होने पर उससे पहले।"
+     ]
     },
     {
      "type": "h2",
-     "text": "5. Numbering convention"
+     "text": "5. Numbering convention",
+     "text_hi": "5. नंबरिंग कन्वेंशन"
     },
     {
      "type": "table",
@@ -593,16 +656,19 @@
     },
     {
      "type": "h2",
-     "text": "6. Records"
+     "text": "6. Records",
+     "text_hi": "6. रिकॉर्ड"
     },
     {
      "type": "p",
      "text": "Master document list, distribution list, superseded copy archive, and the record retention schedule.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मास्टर दस्तावेज़ सूची, वितरण सूची, सुपरसीडेड कॉपी आर्काइव, और रिकॉर्ड प्रतिधारण अनुसूची।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: master document list current within the last month, at least one superseded document in the archive, distribution list signed."
+     "text": "Evidence: master document list current within the last month, at least one superseded document in the archive, distribution list signed.",
+     "text_hi": "साक्ष्य: मास्टर दस्तावेज़ सूची पिछले एक महीने के भीतर वर्तमान, आर्काइव में कम से कम एक सुपरसीडेड दस्तावेज़, हस्ताक्षरित वितरण सूची।"
     }
    ]
   },
@@ -616,7 +682,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Incident details"
+     "text": "1. Incident details",
+     "text_hi": "1. घटना का विवरण"
     },
     {
      "type": "table",
@@ -649,7 +716,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Type and severity"
+     "text": "2. Type and severity",
+     "text_hi": "2. प्रकार और गंभीरता"
     },
     {
      "type": "table",
@@ -686,16 +754,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Description of what happened"
+     "text": "3. Description of what happened",
+     "text_hi": "3. क्या हुआ उसका विवरण"
     },
     {
      "type": "p",
      "text": "State the facts in sequence. Do not record opinions or names of staff in this section.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "तथ्यों को क्रम में बताएं। इस खंड में राय या कर्मचारियों के नाम दर्ज न करें।"
     },
     {
      "type": "h2",
-     "text": "4. Immediate action taken"
+     "text": "4. Immediate action taken",
+     "text_hi": "4. तत्काल की गई कार्रवाई"
     },
     {
      "type": "p",
@@ -704,7 +775,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Root cause analysis required?"
+     "text": "5. Root cause analysis required?",
+     "text_hi": "5. मूल कारण विश्लेषण की आवश्यकता है?"
     },
     {
      "type": "table",
@@ -723,7 +795,8 @@
     },
     {
      "type": "h2",
-     "text": "6. CAPA reference"
+     "text": "6. CAPA reference",
+     "text_hi": "6. CAPA संदर्भ"
     },
     {
      "type": "table",
@@ -744,7 +817,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: incident register with every entry traced to a CAPA number and a closure date, reviewed at the quality and safety committee."
+     "text": "Evidence: incident register with every entry traced to a CAPA number and a closure date, reviewed at the quality and safety committee.",
+     "text_hi": "साक्ष्य: घटना रजिस्टर जिसमें प्रत्येक प्रविष्टि को CAPA नंबर और समापन तिथि से जोड़ा गया हो, जिसकी गुणवत्ता और सुरक्षा समिति द्वारा समीक्षा की जाती है।"
     }
    ]
   },
@@ -758,7 +832,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Source"
+     "text": "1. Source",
+     "text_hi": "1. स्रोत"
     },
     {
      "type": "table",
@@ -777,25 +852,30 @@
     },
     {
      "type": "h2",
-     "text": "2. Problem statement"
+     "text": "2. Problem statement",
+     "text_hi": "2. समस्या कथन"
     },
     {
      "type": "p",
      "text": "Describe the problem in one paragraph, with the data that shows it is a problem.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "समस्या का वर्णन एक पैराग्राफ में करें, उस डेटा के साथ जो दिखाता है कि यह एक समस्या है।"
     },
     {
      "type": "h2",
-     "text": "3. Root cause"
+     "text": "3. Root cause",
+     "text_hi": "3. मूल कारण"
     },
     {
      "type": "p",
      "text": "State the cause identified by the analysis, not the symptom.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "विश्लेषण द्वारा पहचाने गए कारण को बताएं, लक्षण को नहीं।"
     },
     {
      "type": "h2",
-     "text": "4. Action plan"
+     "text": "4. Action plan",
+     "text_hi": "4. कार्य योजना"
     },
     {
      "type": "table",
@@ -828,7 +908,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Effectiveness check"
+     "text": "5. Effectiveness check",
+     "text_hi": "5. प्रभावशीलता की जाँच"
     },
     {
      "type": "table",
@@ -849,7 +930,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: CAPA register showing at least one closed loop in the last six months, with an effectiveness check recorded after the action."
+     "text": "Evidence: CAPA register showing at least one closed loop in the last six months, with an effectiveness check recorded after the action.",
+     "text_hi": "साक्ष्य: CAPA रजिस्टर जो पिछले छह महीनों में कम से कम एक बंद लूप दिखाता हो, जिसमें कार्रवाई के बाद प्रभावशीलता की जाँच दर्ज हो।"
     }
    ]
   },
@@ -863,7 +945,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Annual audit plan"
+     "text": "1. Annual audit plan",
+     "text_hi": "1. वार्षिक ऑडिट योजना"
     },
     {
      "type": "table",
@@ -914,7 +997,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Audit details"
+     "text": "2. Audit details",
+     "text_hi": "2. ऑडिट विवरण"
     },
     {
      "type": "table",
@@ -943,7 +1027,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Findings"
+     "text": "3. Findings",
+     "text_hi": "3. निष्कर्ष"
     },
     {
      "type": "table",
@@ -984,16 +1069,19 @@
     },
     {
      "type": "h2",
-     "text": "4. Summary"
+     "text": "4. Summary",
+     "text_hi": "4. सारांश"
     },
     {
      "type": "p",
      "text": "Record the number of findings by grade, the areas with repeated findings, and whether the previous audit's actions were closed.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "ग्रेड के अनुसार निष्कर्षों की संख्या, बार-बार आने वाले निष्कर्षों वाले क्षेत्र, और यह दर्ज करें कि क्या पिछले ऑडिट की कार्रवाइयाँ बंद की गई थीं।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: audit plan for the year, at least one completed audit report per quarter, closure evidence for the previous audit."
+     "text": "Evidence: audit plan for the year, at least one completed audit report per quarter, closure evidence for the previous audit.",
+     "text_hi": "साक्ष्य: वर्ष के लिए ऑडिट योजना, प्रति तिमाही कम से कम एक पूरा ऑडिट रिपोर्ट, पिछले ऑडिट के बंद होने का साक्ष्य।"
     }
    ]
   },
@@ -1007,7 +1095,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient particulars"
+     "text": "1. Patient particulars",
+     "text_hi": "1. मरीज़ की जानकारी"
     },
     {
      "type": "table",
@@ -1044,7 +1133,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Presenting complaint with chronology"
+     "text": "2. Presenting complaint with chronology",
+     "text_hi": "2. कालक्रम के साथ वर्तमान शिकायत"
     },
     {
      "type": "table",
@@ -1074,16 +1164,19 @@
     },
     {
      "type": "h2",
-     "text": "3. History of present illness"
+     "text": "3. History of present illness",
+     "text_hi": "3. वर्तमान बीमारी का इतिहास"
     },
     {
      "type": "p",
      "text": "Record the evolution of the complaint in the patient's own words, in sequence, with treatment taken so far and its effect.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "मरीज़ की अपनी बातों में, क्रमवार, अब तक ली गई दवा और उसके प्रभाव के साथ शिकायत के विकास को दर्ज करें।"
     },
     {
      "type": "h2",
-     "text": "4. Past, family, personal and treatment history"
+     "text": "4. Past, family, personal and treatment history",
+     "text_hi": "4. अतीत, पारिवारिक, व्यक्तिगत और उपचार का इतिहास"
     },
     {
      "type": "table",
@@ -1112,7 +1205,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Generals"
+     "text": "5. Generals",
+     "text_hi": "5. सामान्य बातें"
     },
     {
      "type": "table",
@@ -1137,7 +1231,8 @@
     },
     {
      "type": "h2",
-     "text": "6. Particulars"
+     "text": "6. Particulars",
+     "text_hi": "6. विवरण"
     },
     {
      "type": "table",
@@ -1166,7 +1261,8 @@
     },
     {
      "type": "h2",
-     "text": "7. Constitutional and miasmatic analysis"
+     "text": "7. Constitutional and miasmatic analysis",
+     "text_hi": "7. संवैधानिक और मिआस्मैटिक विश्लेषण"
     },
     {
      "type": "table",
@@ -1191,7 +1287,8 @@
     },
     {
      "type": "h2",
-     "text": "8. Physical examination and investigations"
+     "text": "8. Physical examination and investigations",
+     "text_hi": "8. शारीरिक जाँच और परीक्षण"
     },
     {
      "type": "table",
@@ -1216,7 +1313,8 @@
     },
     {
      "type": "h2",
-     "text": "9. Repertorisation and remedy selection"
+     "text": "9. Repertorisation and remedy selection",
+     "text_hi": "9. रेपरटराइजेशन और दवा का चयन"
     },
     {
      "type": "table",
@@ -1254,11 +1352,13 @@
     {
      "type": "p",
      "text": "Total score, remedy selected, and the reasoning for it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "कुल स्कोर, चुनी गई दवा, और उसके कारण।"
     },
     {
      "type": "h2",
-     "text": "10. Prescription"
+     "text": "10. Prescription",
+     "text_hi": "10. पर्ची"
     },
     {
      "type": "table",
@@ -1281,7 +1381,8 @@
     },
     {
      "type": "h2",
-     "text": "11. Advice and follow-up date"
+     "text": "11. Advice and follow-up date",
+     "text_hi": "11. सलाह और फॉलो-अप की तारीख"
     },
     {
      "type": "p",
@@ -1290,7 +1391,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: case records signed and dated by the practitioner, with the prescription traceable to the dispensing register."
+     "text": "Evidence: case records signed and dated by the practitioner, with the prescription traceable to the dispensing register.",
+     "text_hi": "साक्ष्य: प्रैक्टिशनर द्वारा हस्ताक्षरित और दिनांकित केस रिकॉर्ड, जिसमें पर्ची डिस्पेंसिंग रजिस्टर से पता लगाई जा सके।"
     }
    ]
   },
@@ -1304,7 +1406,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -1333,7 +1436,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Response since last visit"
+     "text": "2. Response since last visit",
+     "text_hi": "2. पिछली मुलाकात के बाद से प्रतिक्रिया"
     },
     {
      "type": "table",
@@ -1366,16 +1470,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Assessment"
+     "text": "3. Assessment",
+     "text_hi": "3. मूल्यांकन"
     },
     {
      "type": "p",
      "text": "State whether the response is as expected, and the evidence for that judgement.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "बताएं कि प्रतिक्रिया उम्मीद के मुताबिक है या नहीं, और इस निर्णय का साक्ष्य दें।"
     },
     {
      "type": "h2",
-     "text": "4. Plan"
+     "text": "4. Plan",
+     "text_hi": "4. योजना"
     },
     {
      "type": "table",
@@ -1400,7 +1507,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: follow-up entries in date order, with the reason for each potency change recorded."
+     "text": "Evidence: follow-up entries in date order, with the reason for each potency change recorded.",
+     "text_hi": "साक्ष्य: तारीख के क्रम में फॉलो-अप प्रविष्टियाँ, जिसमें प्रत्येक पोटेंसी बदलने का कारण दर्ज हो।"
     }
    ]
   },
@@ -1414,7 +1522,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -1447,7 +1556,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Diagnosis on admission"
+     "text": "2. Diagnosis on admission",
+     "text_hi": "2. भर्ती के समय निदान"
     },
     {
      "type": "p",
@@ -1456,16 +1566,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Course in hospital"
+     "text": "3. Course in hospital",
+     "text_hi": "3. अस्पताल में कोर्स"
     },
     {
      "type": "p",
      "text": "Record the treatment given, the potencies used, the response and any adverse event.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "दी गई दवा, इस्तेमाल की गई पोटेंसी, प्रतिक्रिया और किसी भी प्रतिकूल घटना को दर्ज करें।"
     },
     {
      "type": "h2",
-     "text": "4. Condition at discharge"
+     "text": "4. Condition at discharge",
+     "text_hi": "4. छुट्टी के समय स्थिति"
     },
     {
      "type": "table",
@@ -1490,7 +1603,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Advice on discharge"
+     "text": "5. Advice on discharge",
+     "text_hi": "5. छुट्टी पर सलाह"
     },
     {
      "type": "table",
@@ -1512,11 +1626,13 @@
     {
      "type": "p",
      "text": "Diet, activity, follow-up date and when to return urgently.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "आहार, गतिविधि, फॉलो-अप की तारीख और कब तुरंत वापस आना है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: discharge summary signed by the treating practitioner and countersigned where required, copy given to the patient."
+     "text": "Evidence: discharge summary signed by the treating practitioner and countersigned where required, copy given to the patient.",
+     "text_hi": "साक्ष्य: इलाज करने वाले प्रैक्टिशनर द्वारा हस्ताक्षरित डिस्चार्ज सारांश और जहाँ आवश्यक हो वहाँ प्रतिहस्ताक्षरित, मरीज़ को एक कॉपी दी गई हो।"
     }
    ]
   },
@@ -1619,7 +1735,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: consents filed in the case record, with the language of explanation noted and a witness signature where the patient cannot sign."
+     "text": "Evidence: consents filed in the case record, with the language of explanation noted and a witness signature where the patient cannot sign.",
+     "text_hi": "साक्ष्य: केस रिकॉर्ड में दाखिल किए गए सहमति पत्र, जिसमें समझाए गए तरीके की भाषा नोट की गई हो और जहाँ मरीज़ हस्ताक्षर न कर सके वहाँ गवाह के हस्ताक्षर हों।"
     }
    ]
   },
@@ -1634,7 +1751,8 @@
     {
      "type": "h2",
      "text": "1. Patient",
-     "text_mr": ""
+     "text_mr": "",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -1707,7 +1825,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: LAMA register with entries traced to a signed form in the case record."
+     "text": "Evidence: LAMA register with entries traced to a signed form in the case record.",
+     "text_hi": "साक्ष्य: LAMA रजिस्टर जिसमें प्रविष्टियाँ केस रिकॉर्ड में एक हस्ताक्षरित फॉर्म से पता लगाई जा सकें।"
     }
    ]
   },
@@ -1721,7 +1840,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -1750,7 +1870,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Reason for referral"
+     "text": "2. Reason for referral",
+     "text_hi": "2. रेफरल का कारण"
     },
     {
      "type": "p",
@@ -1759,7 +1880,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Clinical summary"
+     "text": "3. Clinical summary",
+     "text_hi": "3. क्लिनिकल सारांश"
     },
     {
      "type": "table",
@@ -1788,7 +1910,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Handover"
+     "text": "4. Handover",
+     "text_hi": "4. हैंडओवर"
     },
     {
      "type": "table",
@@ -1809,7 +1932,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: referral register, copies of the form, and confirmation of receipt from the receiving facility for transfers."
+     "text": "Evidence: referral register, copies of the form, and confirmation of receipt from the receiving facility for transfers.",
+     "text_hi": "साक्ष्य: रेफरल रजिस्टर, फॉर्म की प्रतियाँ, और ट्रांसफर के लिए प्राप्त करने वाली सुविधा से प्राप्ति की पुष्टि।"
     }
    ]
   },
@@ -1823,7 +1947,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient and remedy"
+     "text": "1. Patient and remedy",
+     "text_hi": "1. मरीज़ और दवा"
     },
     {
      "type": "table",
@@ -1852,7 +1977,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Reaction"
+     "text": "2. Reaction",
+     "text_hi": "2. प्रतिक्रिया"
     },
     {
      "type": "table",
@@ -1885,16 +2011,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Assessment"
+     "text": "3. Assessment",
+     "text_hi": "3. मूल्यांकन"
     },
     {
      "type": "p",
      "text": "Whether this was an expected aggravation, an idiosyncratic reaction or unrelated, and the basis for that view.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "क्या यह अपेक्षित वृद्धि थी, एक इडियोसिंक्रेटिक प्रतिक्रिया थी या असंबंधित थी, और इस विचार का आधार।"
     },
     {
      "type": "h2",
-     "text": "4. Action"
+     "text": "4. Action",
+     "text_hi": "4. कार्रवाई"
     },
     {
      "type": "table",
@@ -1913,7 +2042,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: ADR register reviewed at the pharmacy and therapeutics meeting, batch withdrawn where a batch defect is suspected."
+     "text": "Evidence: ADR register reviewed at the pharmacy and therapeutics meeting, batch withdrawn where a batch defect is suspected.",
+     "text_hi": "साक्ष्य: फार्मेसी और थेराप्यूटिक्स बैठक में ADR रजिस्टर की समीक्षा, जहाँ बैच में खराबी का संदेह हो वहाँ बैच वापस लिया गया।"
     }
    ]
   },
@@ -1927,16 +2057,19 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Purpose"
+     "text": "1. Purpose",
+     "text_hi": "1. उद्देश्य"
     },
     {
      "type": "p",
      "text": "To make it possible, for any potency in the pharmacy, to trace it back to the mother tincture or source drug, the batch it came from, who prepared it and when.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "फार्मेसी में किसी भी पोटेंसी के लिए, उसे मदर टिंचर या स्रोत दवा, जिस बैच से वह आया है, किसने और कब तैयार किया, तक पता लगाना संभव बनाना।"
     },
     {
      "type": "h2",
-     "text": "2. Register"
+     "text": "2. Register",
+     "text_hi": "2. रजिस्टर"
     },
     {
      "type": "table",
@@ -2017,16 +2150,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Back-potency register"
+     "text": "3. Back-potency register",
+     "text_hi": "3. बैक-पोटेंसी रजिस्टर"
     },
     {
      "type": "p",
      "text": "Where a stock is built up from a higher potency down, record the direction, the reason and the practitioner who authorised it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "जहाँ उच्च पोटेंसी से नीचे की ओर स्टॉक बनाया जाता है, दिशा, कारण और इसे अधिकृत करने वाले प्रैक्टिशनर को दर्ज करें।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register current to the last working day, spot-check any potency on the shelf back to its source in under five minutes."
+     "text": "Evidence: register current to the last working day, spot-check any potency on the shelf back to its source in under five minutes.",
+     "text_hi": "साक्ष्य: रजिस्टर अंतिम कार्य दिवस तक अद्यतन हो, शेल्फ पर किसी भी पोटेंसी को पाँच मिनट से कम समय में उसके स्रोत तक स्पॉट-चेक किया जा सके।"
     }
    ]
   },
@@ -2040,7 +2176,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -2114,7 +2251,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Vehicle quality"
+     "text": "2. Vehicle quality",
+     "text_hi": "2. वाहन की गुणवत्ता"
     },
     {
      "type": "table",
@@ -2147,7 +2285,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: purchase invoices reconciled against the register, vehicle quality records, expired stock segregated."
+     "text": "Evidence: purchase invoices reconciled against the register, vehicle quality records, expired stock segregated.",
+     "text_hi": "साक्ष्य: रजिस्टर के साथ मिलान की गई खरीद चालान, वाहन गुणवत्ता रिकॉर्ड, एक्सपायर स्टॉक अलग रखा गया हो।"
     }
    ]
   },
@@ -2161,7 +2300,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -2242,16 +2382,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Controls"
+     "text": "2. Controls",
+     "text_hi": "2. नियंत्रण"
     },
     {
      "type": "p",
      "text": "Prescriptions are checked for legibility, dose and potency before issue. Discrepancies are recorded and referred to the prescriber the same day.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "जारी करने से पहले पर्चियों की पठनीयता, खुराक और पोटेंसी की जाँच की जाती है। विसंगतियों को दर्ज किया जाता है और उसी दिन लिखने वाले को सूचित किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: log reconciled to the daily OPD and IPD census for a sample day."
+     "text": "Evidence: log reconciled to the daily OPD and IPD census for a sample day.",
+     "text_hi": "साक्ष्य: नमूने के रूप में एक दिन के लिए दैनिक OPD और IPD जनगणना के साथ लॉग का मिलान।"
     }
    ]
   },
@@ -2265,7 +2408,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Near-expiry review"
+     "text": "1. Near-expiry review",
+     "text_hi": "1. समाप्ति के करीब की समीक्षा"
     },
     {
      "type": "table",
@@ -2306,7 +2450,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Destruction"
+     "text": "2. Destruction",
+     "text_hi": "2. विनाश"
     },
     {
      "type": "table",
@@ -2343,11 +2488,13 @@
     {
      "type": "p",
      "text": "Destruction is recorded on the day it happens, with the signature of the person destroying and one witness.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "विनाश जिस दिन होता है उसी दिन दर्ज किया जाता है, जिसमें नष्ट करने वाले व्यक्ति और एक गवाह के हस्ताक्षर होते हैं।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register signed by two persons, no expired item on the dispensing shelf on inspection."
+     "text": "Evidence: register signed by two persons, no expired item on the dispensing shelf on inspection.",
+     "text_hi": "साक्ष्य: दो व्यक्तियों द्वारा हस्ताक्षरित रजिस्टर, निरीक्षण पर डिस्पेंसिंग शेल्फ पर कोई एक्सपायर आइटम न हो।"
     }
    ]
   },
@@ -2361,7 +2508,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -2390,7 +2538,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Assessment"
+     "text": "2. Assessment",
+     "text_hi": "2. मूल्यांकन"
     },
     {
      "type": "table",
@@ -2435,7 +2584,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Care plan"
+     "text": "3. Care plan",
+     "text_hi": "3. देखभाल योजना"
     },
     {
      "type": "table",
@@ -2472,7 +2622,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: assessment completed within the stated time of admission, care plan reviewed and countersigned each shift."
+     "text": "Evidence: assessment completed within the stated time of admission, care plan reviewed and countersigned each shift.",
+     "text_hi": "साक्ष्य: भर्ती के बताए गए समय के भीतर मूल्यांकन पूरा किया गया हो, देखभाल योजना की समीक्षा की गई हो और प्रत्येक शिफ्ट में प्रतिहस्ताक्षरित हो।"
     }
    ]
   },
@@ -2486,7 +2637,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -2507,7 +2659,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Observations"
+     "text": "2. Observations",
+     "text_hi": "2. अवलोकन"
     },
     {
      "type": "table",
@@ -2582,16 +2735,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Escalation"
+     "text": "3. Escalation",
+     "text_hi": "3. एस्केलेशन"
     },
     {
      "type": "p",
      "text": "Record the values at which the treating practitioner must be informed, and to whom the call is made.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "उन मानों को दर्ज करें जिन पर इलाज करने वाले प्रैक्टिशनर को सूचित किया जाना चाहिए, और कॉल किससे की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: chart complete for every admission, gaps explained, escalation recorded where a value crossed the stated range."
+     "text": "Evidence: chart complete for every admission, gaps explained, escalation recorded where a value crossed the stated range.",
+     "text_hi": "साक्ष्य: हर भर्ती के लिए चार्ट पूरा हो, कमियों को समझाया गया हो, जहाँ कोई मान बताए गए दायरे को पार कर गया हो वहाँ एस्केलेशन दर्ज हो।"
     }
    ]
   },
@@ -2605,7 +2761,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -2626,7 +2783,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Record"
+     "text": "2. Record",
+     "text_hi": "2. रिकॉर्ड"
     },
     {
      "type": "table",
@@ -2685,7 +2843,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: record signed at the time of administration, omissions explained, allergies recorded on the front of the chart."
+     "text": "Evidence: record signed at the time of administration, omissions explained, allergies recorded on the front of the chart.",
+     "text_hi": "साक्ष्य: प्रशासन के समय रिकॉर्ड हस्ताक्षरित हो, छूटे हुए हिस्सों को समझाया गया हो, एलर्जी चार्ट के सामने दर्ज की गई हो।"
     }
    ]
   },
@@ -2699,7 +2858,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Identification"
+     "text": "1. Identification",
+     "text_hi": "1. पहचान"
     },
     {
      "type": "table",
@@ -2732,7 +2892,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Qualifications and registration"
+     "text": "2. Qualifications and registration",
+     "text_hi": "2. योग्यता और पंजीकरण"
     },
     {
      "type": "table",
@@ -2765,7 +2926,8 @@
     },
     {
      "type": "h2",
-     "text": "3. File checklist"
+     "text": "3. File checklist",
+     "text_hi": "3. फ़ाइल चेकलिस्ट"
     },
     {
      "type": "table",
@@ -2839,16 +3001,19 @@
     },
     {
      "type": "h2",
-     "text": "4. Notes"
+     "text": "4. Notes",
+     "text_hi": "4. नोट्स"
     },
     {
      "type": "p",
      "text": "Record any shortfall against the schedule requirement and the plan to close it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "शेड्यूल की आवश्यकता के मुकाबले किसी भी कमी को रिकॉर्ड करें और उसे दूर करने की योजना बताएं।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: file complete for every faculty member, registration current, appraisal for the last year on file."
+     "text": "Evidence: file complete for every faculty member, registration current, appraisal for the last year on file.",
+     "text_hi": "साक्ष्य: हर फ़ैकल्टी सदस्य के लिए पूरी फ़ाइल, वर्तमान पंजीकरण, पिछले वर्ष का मूल्यांकन फ़ाइल में मौजूद।"
     }
    ]
   },
@@ -2862,12 +3027,14 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Basis"
+     "text": "1. Basis",
+     "text_hi": "1. आधार"
     },
     {
      "type": "p",
      "text": "Requirement as per the Second and Third Schedules of the MES Regulations 2024, read with the relaxation order in force for the current academic year. State the order number and date relied upon.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "MES Regulations 2024 के दूसरे और तीसरे शेड्यूल के अनुसार आवश्यकता, जिसे वर्तमान शैक्षणिक वर्ष के लिए लागू छूट आदेश के साथ पढ़ा गया हो। जिस आदेश संख्या और तारीख पर भरोसा किया गया है, उसे बताएं।"
     },
     {
      "type": "table",
@@ -2888,7 +3055,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Teaching staff"
+     "text": "2. Teaching staff",
+     "text_hi": "2. शिक्षण स्टाफ"
     },
     {
      "type": "table",
@@ -2945,7 +3113,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Non-teaching and hospital staff"
+     "text": "3. Non-teaching and hospital staff",
+     "text_hi": "3. गैर-शिक्षण और अस्पताल स्टाफ"
     },
     {
      "type": "table",
@@ -2986,7 +3155,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Bed strength"
+     "text": "4. Bed strength",
+     "text_hi": "4. बेड की क्षमता"
     },
     {
      "type": "table",
@@ -3009,7 +3179,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: list reconciled to appointment orders and attendance, signed by the principal and the medical superintendent."
+     "text": "Evidence: list reconciled to appointment orders and attendance, signed by the principal and the medical superintendent.",
+     "text_hi": "साक्ष्य: नियुक्ति आदेशों और उपस्थिति के साथ मेल खाती सूची, जिस पर प्रिंसिपल और मेडिकल सुपरिंटेंडेंट के हस्ताक्षर हों।"
     }
    ]
   },
@@ -3023,7 +3194,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -3153,16 +3325,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Renewal discipline"
+     "text": "2. Renewal discipline",
+     "text_hi": "2. नवीनीकरण अनुशासन"
     },
     {
      "type": "p",
      "text": "An application is filed at least ninety days before expiry. The owner confirms filing in writing to the head of the institution, and the confirmation is filed with the licence copy.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "समाप्ति से कम से कम नब्बे दिन पहले आवेदन दायर किया जाता है। मालिक संस्थान के प्रमुख को लिखित रूप में आवेदन दायर करने की पुष्टि करता है, और यह पुष्टि लाइसेंस की कॉपी के साथ दायर की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: original certificates available on site, no licence expired, renewal applications filed within the stated lead time."
+     "text": "Evidence: original certificates available on site, no licence expired, renewal applications filed within the stated lead time.",
+     "text_hi": "साक्ष्य: साइट पर मूल प्रमाण पत्र उपलब्ध हों, कोई लाइसेंस समाप्त न हुआ हो, नवीनीकरण आवेदन बताए गए लीड टाइम के भीतर दायर किए गए हों।"
     }
    ]
   },
@@ -3176,7 +3351,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Audit details"
+     "text": "1. Audit details",
+     "text_hi": "1. ऑडिट विवरण"
     },
     {
      "type": "table",
@@ -3205,7 +3381,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Checkpoints"
+     "text": "2. Checkpoints",
+     "text_hi": "2. चेकपॉइंट्स"
     },
     {
      "type": "table",
@@ -3319,16 +3496,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Summary and closure"
+     "text": "3. Summary and closure",
+     "text_hi": "3. सारांश और समापन"
     },
     {
      "type": "p",
      "text": "Record the number of non-compliances, the CAPA numbers raised, and the date of re-audit.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "गैर-अनुपालन की संख्या, उठाए गए CAPA नंबर और दोबारा ऑडिट की तारीख रिकॉर्ड करें।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: audit completed at the planned frequency, findings closed, re-audit recorded."
+     "text": "Evidence: audit completed at the planned frequency, findings closed, re-audit recorded.",
+     "text_hi": "साक्ष्य: नियोजित आवृत्ति पर ऑडिट पूरा हुआ हो, निष्कर्ष बंद कर दिए गए हों, दोबारा ऑडिट रिकॉर्ड किया गया हो।"
     }
    ]
   },
@@ -3342,7 +3522,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Audit details"
+     "text": "1. Audit details",
+     "text_hi": "1. ऑडिट विवरण"
     },
     {
      "type": "table",
@@ -3367,7 +3548,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Checkpoints"
+     "text": "2. Checkpoints",
+     "text_hi": "2. चेकपॉइंट्स"
     },
     {
      "type": "table",
@@ -3481,7 +3663,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Summary"
+     "text": "3. Summary",
+     "text_hi": "3. सारांश"
     },
     {
      "type": "p",
@@ -3490,7 +3673,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: audit frequency met, findings closed, improvement visible against the previous audit."
+     "text": "Evidence: audit frequency met, findings closed, improvement visible against the previous audit.",
+     "text_hi": "साक्ष्य: ऑडिट आवृत्ति पूरी हुई हो, निष्कर्ष बंद कर दिए गए हों, पिछले ऑडिट की तुलना में सुधार दिखाई दे।"
     }
    ]
   },
@@ -3504,7 +3688,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -3533,7 +3718,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Acute complaint"
+     "text": "2. Acute complaint",
+     "text_hi": "2. गंभीर शिकायत"
     },
     {
      "type": "table",
@@ -3556,7 +3742,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Examination"
+     "text": "3. Examination",
+     "text_hi": "3. जांच"
     },
     {
      "type": "table",
@@ -3581,7 +3768,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Prescription"
+     "text": "4. Prescription",
+     "text_hi": "4. पर्चा"
     },
     {
      "type": "table",
@@ -3604,16 +3792,19 @@
     },
     {
      "type": "h2",
-     "text": "5. Review"
+     "text": "5. Review",
+     "text_hi": "5. समीक्षा"
     },
     {
      "type": "p",
      "text": "Record the response at the stated interval and whether the patient needs admission or referral.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "बताए गए अंतराल पर प्रतिक्रिया रिकॉर्ड करें और यह भी बताएं कि क्या मरीज को भर्ती करने या रेफर करने की आवश्यकता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: acute records for a sample week, with the review recorded and referral used where indicated."
+     "text": "Evidence: acute records for a sample week, with the review recorded and referral used where indicated.",
+     "text_hi": "साक्ष्य: एक नमूना सप्ताह के लिए गंभीर रिकॉर्ड, जिसमें समीक्षा रिकॉर्ड की गई हो और जहां संकेत दिया गया हो वहां रेफरल का उपयोग किया गया हो।"
     }
    ]
   },
@@ -3627,7 +3818,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. What makes it medico-legal"
+     "text": "1. What makes it medico-legal",
+     "text_hi": "1. इसे मेडिको-लीगल क्या बनाता है"
     },
     {
      "type": "list",
@@ -3638,11 +3830,19 @@
       "Unnatural death or brought dead.",
       "Cases where the police, a court or a magistrate asks for a record."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "कोई भी चोट या स्थिति जो हमले, जहर या आपराधिक गर्भपात का संकेत देती हो।",
+      "सड़क यातायात दुर्घटना।",
+      "जलना और संदिग्ध आत्म-नुकसान।",
+      "अप्राकृतिक मृत्यु या मृत अवस्था में लाया गया।",
+      "ऐसे मामले जहां पुलिस, अदालत या मजिस्ट्रेट रिकॉर्ड मांगते हैं।"
+     ]
     },
     {
      "type": "h2",
-     "text": "2. Register"
+     "text": "2. Register",
+     "text_hi": "2. रजिस्टर"
     },
     {
      "type": "table",
@@ -3681,7 +3881,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Certificate"
+     "text": "3. Certificate",
+     "text_hi": "3. प्रमाण पत्र"
     },
     {
      "type": "table",
@@ -3718,16 +3919,19 @@
     },
     {
      "type": "h2",
-     "text": "4. Preservation"
+     "text": "4. Preservation",
+     "text_hi": "4. संरक्षण"
     },
     {
      "type": "p",
      "text": "Samples, clothing and documents are preserved as required and handed over against a receipt. Records are never altered after the fact; corrections are made by a dated addendum.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "नमूने, कपड़े और दस्तावेज़ आवश्यकतानुसार सुरक्षित रखे जाते हैं और रसीद के आधार पर सौंपे जाते हैं। घटना के बाद रिकॉर्ड कभी नहीं बदले जाते; सुधार एक दिनांकित परिशिष्ट द्वारा किए जाते हैं।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: MLC register, certificates signed, police intimation recorded, addenda used instead of overwriting."
+     "text": "Evidence: MLC register, certificates signed, police intimation recorded, addenda used instead of overwriting.",
+     "text_hi": "साक्ष्य: MLC रजिस्टर, प्रमाण पत्रों पर हस्ताक्षर, पुलिस सूचना रिकॉर्ड की गई हो, ओवरराइटिंग के बजाय परिशिष्ट का उपयोग किया गया हो।"
     }
    ]
   },
@@ -3741,7 +3945,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -3783,16 +3988,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Notification"
+     "text": "2. Notification",
+     "text_hi": "2. अधिसूचना"
     },
     {
      "type": "p",
      "text": "Every birth is notified to the local registrar within the period the Act allows, and the parents are told how to obtain the certificate.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "हर जन्म की सूचना अधिनियम द्वारा अनुमत अवधि के भीतर स्थानीय रजिस्ट्रार को दी जाती है, और माता-पिता को बताया जाता है कि प्रमाण पत्र कैसे प्राप्त किया जाए।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register current, notifications filed inside the statutory period, receipts kept."
+     "text": "Evidence: register current, notifications filed inside the statutory period, receipts kept.",
+     "text_hi": "साक्ष्य: रजिस्टर वर्तमान हो, वैधानिक अवधि के भीतर अधिसूचनाएं दायर की गई हों, रसीदें रखी गई हों।"
     }
    ]
   },
@@ -3806,7 +4014,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Summary"
+     "text": "1. Summary",
+     "text_hi": "1. सारांश"
     },
     {
      "type": "table",
@@ -3847,7 +4056,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Register"
+     "text": "2. Register",
+     "text_hi": "2. रजिस्टर"
     },
     {
      "type": "table",
@@ -3883,7 +4093,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: summaries signed by the treating practitioner, register reconciled to case records, medico-legal deaths flagged."
+     "text": "Evidence: summaries signed by the treating practitioner, register reconciled to case records, medico-legal deaths flagged.",
+     "text_hi": "साक्ष्य: इलाज करने वाले चिकित्सक द्वारा हस्ताक्षरित सारांश, केस रिकॉर्ड के साथ मेल खाता रजिस्टर, मेडिको-लीगल मौतों को चिह्नित किया गया हो।"
     }
    ]
   },
@@ -3897,7 +4108,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Decision"
+     "text": "1. Decision",
+     "text_hi": "1. निर्णय"
     },
     {
      "type": "table",
@@ -3934,7 +4146,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Monitoring"
+     "text": "2. Monitoring",
+     "text_hi": "2. निगरानी"
     },
     {
      "type": "table",
@@ -3964,16 +4177,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Release"
+     "text": "3. Release",
+     "text_hi": "3. रिहाई"
     },
     {
      "type": "p",
      "text": "Restraint is released at the earliest safe moment, the reason is recorded, and the episode is reviewed at the clinical audit.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "सबसे पहले सुरक्षित अवसर पर संयम को हटा दिया जाता है, कारण रिकॉर्ड किया जाता है, और नैदानिक ऑडिट में इस घटना की समीक्षा की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: restraint records with monitoring at the stated interval, review recorded, alternatives documented."
+     "text": "Evidence: restraint records with monitoring at the stated interval, review recorded, alternatives documented.",
+     "text_hi": "साक्ष्य: बताए गए अंतराल पर निगरानी के साथ संयम रिकॉर्ड, समीक्षा रिकॉर्ड की गई हो, विकल्पों का दस्तावेजीकरण किया गया हो।"
     }
    ]
   },
@@ -3987,7 +4203,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -4012,16 +4229,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Explanation"
+     "text": "2. Explanation",
+     "text_hi": "2. स्पष्टीकरण"
     },
     {
      "type": "p",
      "text": "The condition, the treatment proposed, the expected benefit, the alternatives and the risks were explained to the guardian in a language they understand.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "स्थिति, प्रस्तावित उपचार, अपेक्षित लाभ, विकल्प और जोखिमों को अभिभावक को उनकी समझ की भाषा में समझाया गया था।"
     },
     {
      "type": "h2",
-     "text": "3. Consent"
+     "text": "3. Consent",
+     "text_hi": "3. सहमति"
     },
     {
      "type": "table",
@@ -4044,7 +4264,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: guardian consent in the paediatric record, relation recorded, witness where the guardian cannot read."
+     "text": "Evidence: guardian consent in the paediatric record, relation recorded, witness where the guardian cannot read.",
+     "text_hi": "साक्ष्य: बाल चिकित्सा रिकॉर्ड में अभिभावक की सहमति, संबंध रिकॉर्ड किया गया हो, जहां अभिभावक पढ़ नहीं सकता वहां गवाह।"
     }
    ]
   },
@@ -4058,7 +4279,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -4094,16 +4316,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Review"
+     "text": "2. Review",
+     "text_hi": "2. समीक्षा"
     },
     {
      "type": "p",
      "text": "Every event is reviewed within the stated time, with the timeline reconstructed from the record and the crash cart log.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "हर घटना की समीक्षा बताए गए समय के भीतर की जाती है, जिसमें रिकॉर्ड और क्रैश कार्ट लॉग से समयरेखा का पुनर्निर्माण किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register complete, at least one event reviewed with a debrief note."
+     "text": "Evidence: register complete, at least one event reviewed with a debrief note.",
+     "text_hi": "साक्ष्य: रजिस्टर पूरा हो, कम से कम एक घटना की डिब्रीफ नोट के साथ समीक्षा की गई हो।"
     }
    ]
   },
@@ -4117,7 +4342,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Vehicle"
+     "text": "1. Vehicle",
+     "text_hi": "1. वाहन"
     },
     {
      "type": "table",
@@ -4150,7 +4376,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Trip register"
+     "text": "2. Trip register",
+     "text_hi": "2. ट्रिप रजिस्टर"
     },
     {
      "type": "table",
@@ -4189,7 +4416,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: equipment check current, trip register complete, crew trained in basic life support."
+     "text": "Evidence: equipment check current, trip register complete, crew trained in basic life support.",
+     "text_hi": "साक्ष्य: उपकरण की जांच वर्तमान हो, ट्रिप रजिस्टर पूरा हो, क्रू को बेसिक लाइफ सपोर्ट में प्रशिक्षित किया गया हो।"
     }
    ]
   },
@@ -4203,7 +4431,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Constitution"
+     "text": "1. Constitution",
+     "text_hi": "1. गठन"
     },
     {
      "type": "table",
@@ -4247,7 +4476,8 @@
     },
     {
      "type": "h2",
-     "text": "2. What the committee does"
+     "text": "2. What the committee does",
+     "text_hi": "2. समिति क्या करती है"
     },
     {
      "type": "list",
@@ -4257,11 +4487,18 @@
       "Maintains confidentiality.",
       "Submits the annual report to the employer and the district officer."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "परिसीमा अवधि के भीतर लिखित में शिकायतें प्राप्त करती है।",
+      "वैधानिक समयरेखा के भीतर जांच पूरी करती है।",
+      "गोपनीयता बनाए रखती है।",
+      "नियोक्ता और जिला अधिकारी को वार्षिक रिपोर्ट प्रस्तुत करती है।"
+     ]
     },
     {
      "type": "h2",
-     "text": "3. Case register"
+     "text": "3. Case register",
+     "text_hi": "3. केस रजिस्टर"
     },
     {
      "type": "table",
@@ -4286,7 +4523,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: committee constituted with an external member, annual report filed, register kept without identifying details."
+     "text": "Evidence: committee constituted with an external member, annual report filed, register kept without identifying details.",
+     "text_hi": "साक्ष्य: बाहरी सदस्य के साथ गठित समिति, वार्षिक रिपोर्ट दायर की गई हो, पहचान विवरण के बिना रजिस्टर रखा गया हो।"
     }
    ]
   },
@@ -4300,7 +4538,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Retention"
+     "text": "1. Retention",
+     "text_hi": "1. प्रतिधारण"
     },
     {
      "type": "table",
@@ -4335,7 +4574,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Destruction"
+     "text": "2. Destruction",
+     "text_hi": "2. विनाश"
     },
     {
      "type": "table",
@@ -4360,7 +4600,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: policy approved, destruction register signed by two persons, no medico-legal record destroyed."
+     "text": "Evidence: policy approved, destruction register signed by two persons, no medico-legal record destroyed.",
+     "text_hi": "साक्ष्य: नीति स्वीकृत हो, दो व्यक्तियों द्वारा विनाश रजिस्टर पर हस्ताक्षर हों, कोई मेडिको-लीगल रिकॉर्ड नष्ट न किया गया हो।"
     }
    ]
   },
@@ -4374,7 +4615,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Assembly order"
+     "text": "1. Assembly order",
+     "text_hi": "1. असेंबली आदेश"
     },
     {
      "type": "list",
@@ -4386,11 +4628,20 @@
       "Medication chart.",
       "Discharge summary."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "पहचान और सहमति।",
+      "भर्ती रिकॉर्ड और प्रारंभिक मूल्यांकन।",
+      "तारीख के क्रम में प्रगति नोट्स।",
+      "जांच।",
+      "दवा चार्ट।",
+      "डिस्चार्ज सारांश।"
+     ]
     },
     {
      "type": "h2",
-     "text": "2. Deficiency check"
+     "text": "2. Deficiency check",
+     "text_hi": "2. कमी की जांच"
     },
     {
      "type": "table",
@@ -4420,7 +4671,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: filing backlog inside target, deficiency list closed, sample record assembled in the stated order."
+     "text": "Evidence: filing backlog inside target, deficiency list closed, sample record assembled in the stated order.",
+     "text_hi": "साक्ष्य: लक्ष्य के भीतर फाइलिंग बैकलॉग, कमी सूची बंद, बताए गए क्रम में असेंबल किया गया नमूना रिकॉर्ड।"
     }
    ]
   },
@@ -4434,7 +4686,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Employee"
+     "text": "1. Employee",
+     "text_hi": "1. कर्मचारी"
     },
     {
      "type": "table",
@@ -4467,7 +4720,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Assessment"
+     "text": "2. Assessment",
+     "text_hi": "2. मूल्यांकन"
     },
     {
      "type": "table",
@@ -4501,7 +4755,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Development plan"
+     "text": "3. Development plan",
+     "text_hi": "3. विकास योजना"
     },
     {
      "type": "table",
@@ -4520,7 +4775,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: appraisal for every employee for the last year, signed by both."
+     "text": "Evidence: appraisal for every employee for the last year, signed by both.",
+     "text_hi": "साक्ष्य: पिछले वर्ष के लिए प्रत्येक कर्मचारी का मूल्यांकन, जिस पर दोनों के हस्ताक्षर हों।"
     }
    ]
   },
@@ -4534,7 +4790,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Calendar"
+     "text": "1. Calendar",
+     "text_hi": "1. कैलेंडर"
     },
     {
      "type": "table",
@@ -4583,7 +4840,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Mandatory topics"
+     "text": "2. Mandatory topics",
+     "text_hi": "2. अनिवार्य विषय"
     },
     {
      "type": "list",
@@ -4595,11 +4853,20 @@
       "Biomedical waste segregation.",
       "Code blue and basic life support."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "संक्रमण नियंत्रण और हाथ की स्वच्छता।",
+      "आग और निकासी।",
+      "रोगी के अधिकार और सहमति।",
+      "घटना की रिपोर्टिंग।",
+      "बायोमेडिकल कचरा पृथक्करण।",
+      "कोड ब्लू और बेसिक लाइफ सपोर्ट।"
+     ]
     },
     {
      "type": "evidence",
-     "text": "Evidence: calendar for the year, mandatory topics covered, attendance sheets on file."
+     "text": "Evidence: calendar for the year, mandatory topics covered, attendance sheets on file.",
+     "text_hi": "साक्ष्य: वर्ष का कैलेंडर, कवर किए गए अनिवार्य विषय, फ़ाइल में उपस्थिति शीट।"
     }
    ]
   },
@@ -4613,7 +4880,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Attendance"
+     "text": "1. Attendance",
+     "text_hi": "1. उपस्थिति"
     },
     {
      "type": "table",
@@ -4658,7 +4926,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Effectiveness"
+     "text": "2. Effectiveness",
+     "text_hi": "2. प्रभावशीलता"
     },
     {
      "type": "table",
@@ -4679,16 +4948,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Note"
+     "text": "3. Note",
+     "text_hi": "3. नोट"
     },
     {
      "type": "p",
      "text": "A pre and post score shows knowledge moved. It does not show practice moved; the effectiveness row is where that is recorded, by observation or audit.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "प्री और पोस्ट स्कोर यह दर्शाता है कि ज्ञान में सुधार हुआ है। यह अभ्यास में सुधार नहीं दिखाता; प्रभावशीलता पंक्ति वह है जहाँ इसे अवलोकन या ऑडिट द्वारा दर्ज किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: attendance sheets for the year, scores recorded, at least one effectiveness evaluation with an action."
+     "text": "Evidence: attendance sheets for the year, scores recorded, at least one effectiveness evaluation with an action.",
+     "text_hi": "साक्ष्य: वर्ष के लिए उपस्थिति शीट, दर्ज किए गए स्कोर, कार्रवाई के साथ कम से कम एक प्रभावशीलता मूल्यांकन।"
     }
    ]
   },
@@ -4702,7 +4974,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Details"
+     "text": "1. Details",
+     "text_hi": "1. विवरण"
     },
     {
      "type": "table",
@@ -4735,7 +5008,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Checklist"
+     "text": "2. Checklist",
+     "text_hi": "2. चेकलिस्ट"
     },
     {
      "type": "table",
@@ -4798,7 +5072,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: checklist complete and signed before independent practice, kept in the personal file."
+     "text": "Evidence: checklist complete and signed before independent practice, kept in the personal file.",
+     "text_hi": "साक्ष्य: स्वतंत्र अभ्यास से पहले चेकलिस्ट पूरी और हस्ताक्षरित, व्यक्तिगत फ़ाइल में रखी गई।"
     }
    ]
   },
@@ -4812,7 +5087,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Employee"
+     "text": "1. Employee",
+     "text_hi": "1. कर्मचारी"
     },
     {
      "type": "table",
@@ -4845,7 +5121,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Contents"
+     "text": "2. Contents",
+     "text_hi": "2. सामग्री"
     },
     {
      "type": "table",
@@ -4926,7 +5203,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: file complete for every employee, registration current, appraisal for the last year."
+     "text": "Evidence: file complete for every employee, registration current, appraisal for the last year.",
+     "text_hi": "साक्ष्य: प्रत्येक कर्मचारी के लिए फ़ाइल पूरी, पंजीकरण वर्तमान, पिछले वर्ष का मूल्यांकन।"
     }
    ]
   },
@@ -4940,7 +5218,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Request"
+     "text": "1. Request",
+     "text_hi": "1. अनुरोध"
     },
     {
      "type": "table",
@@ -4977,7 +5256,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Rules"
+     "text": "2. Rules",
+     "text_hi": "2. नियम"
     },
     {
      "type": "list",
@@ -4987,11 +5267,18 @@
       "Photocopies are made by MRD staff, not by the requester.",
       "Court and insurance requests are routed through the head of the institution."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "रिकॉर्ड केवल हस्ताक्षरित अनुरोध के आधार पर ही जारी किए जाते हैं।",
+      "रिकॉर्ड के बाहर जाने से पहले साइन-आउट रजिस्टर पूरा किया जाता है।",
+      "फोटोकॉपी MRD स्टाफ द्वारा बनाई जाती है, अनुरोधकर्ता द्वारा नहीं।",
+      "अदालत और बीमा अनुरोध संस्थान के प्रमुख के माध्यम से भेजे जाते हैं।"
+     ]
     },
     {
      "type": "evidence",
-     "text": "Evidence: signing-out register complete, no record out beyond the due date, copies accounted for."
+     "text": "Evidence: signing-out register complete, no record out beyond the due date, copies accounted for.",
+     "text_hi": "साक्ष्य: साइन-आउट रजिस्टर पूरा, नियत तिथि से अधिक कोई रिकॉर्ड बाहर नहीं, प्रतियों का हिसाब रखा गया।"
     }
    ]
   },
@@ -5005,7 +5292,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Record"
+     "text": "1. Record",
+     "text_hi": "1. रिकॉर्ड"
     },
     {
      "type": "table",
@@ -5047,16 +5335,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Quality"
+     "text": "2. Quality",
+     "text_hi": "2. गुणवत्ता"
     },
     {
      "type": "p",
      "text": "A sample is checked monthly against the case record; disagreements are resolved with the treating practitioner and recorded.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "केस रिकॉर्ड के साथ मासिक रूप से एक नमूने की जाँच की जाती है; मतभेदों को इलाज करने वाले चिकित्सक के साथ सुलझाया जाता है और दर्ज किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: coding complete for discharged patients, monthly check recorded, agreement rate tracked."
+     "text": "Evidence: coding complete for discharged patients, monthly check recorded, agreement rate tracked.",
+     "text_hi": "साक्ष्य: छुट्टी पाए मरीजों के लिए कोडिंग पूरी, मासिक जाँच दर्ज, समझौते की दर ट्रैक की गई।"
     }
    ]
   },
@@ -5070,7 +5361,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Indicators"
+     "text": "1. Indicators",
+     "text_hi": "1. संकेतक"
     },
     {
      "type": "table",
@@ -5143,16 +5435,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Analysis"
+     "text": "2. Analysis",
+     "text_hi": "2. विश्लेषण"
     },
     {
      "type": "p",
      "text": "Where a target is missed for two consecutive months, the reason and the action are recorded against the indicator and reported to the quality committee.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "जहाँ लगातार दो महीनों तक लक्ष्य चूक जाता है, वहाँ संकेतक के विरुद्ध कारण और कार्रवाई दर्ज की जाती है और गुणवत्ता समिति को रिपोर्ट की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: twelve months of data, variance explained, action recorded where missed."
+     "text": "Evidence: twelve months of data, variance explained, action recorded where missed.",
+     "text_hi": "साक्ष्य: बारह महीने का डेटा, भिन्नता समझाई गई, चूक होने पर कार्रवाई दर्ज की गई।"
     }
    ]
   },
@@ -5166,7 +5461,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Calendar"
+     "text": "1. Calendar",
+     "text_hi": "1. कैलेंडर"
     },
     {
      "type": "table",
@@ -5253,7 +5549,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: calendar approved and displayed, activities held at the stated frequency."
+     "text": "Evidence: calendar approved and displayed, activities held at the stated frequency.",
+     "text_hi": "साक्ष्य: कैलेंडर स्वीकृत और प्रदर्शित, बताई गई आवृत्ति पर गतिविधियाँ आयोजित की गईं।"
     }
    ]
   },
@@ -5267,7 +5564,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Authorisation"
+     "text": "1. Authorisation",
+     "text_hi": "1. प्राधिकरण"
     },
     {
      "type": "table",
@@ -5296,7 +5594,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Register"
+     "text": "2. Register",
+     "text_hi": "2. रजिस्टर"
     },
     {
      "type": "table",
@@ -5329,7 +5628,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: authorisation valid, register reconciled to the facility's receipts, staff trained this year."
+     "text": "Evidence: authorisation valid, register reconciled to the facility's receipts, staff trained this year.",
+     "text_hi": "साक्ष्य: प्राधिकरण वैध, सुविधा की प्राप्तियों के साथ रजिस्टर का मिलान, इस वर्ष स्टाफ को प्रशिक्षित किया गया।"
     }
    ]
   },
@@ -5343,7 +5643,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Monthly figures"
+     "text": "1. Monthly figures",
+     "text_hi": "1. मासिक आंकड़े"
     },
     {
      "type": "table",
@@ -5385,7 +5686,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Teaching load"
+     "text": "2. Teaching load",
+     "text_hi": "2. शिक्षण भार"
     },
     {
      "type": "table",
@@ -5415,16 +5717,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Reconciliation"
+     "text": "3. Reconciliation",
+     "text_hi": "3. मिलान"
     },
     {
      "type": "p",
      "text": "Figures are reconciled monthly to the admission register, the discharge register and the death register before submission.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "प्रस्तुतीकरण से पहले आंकड़ों का मासिक रूप से एडमिशन रजिस्टर, डिस्चार्ज रजिस्टर और मृत्यु रजिस्टर के साथ मिलान किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: monthly figures reconciled to the registers, signed by the medical superintendent, retained for the period the council asks for."
+     "text": "Evidence: monthly figures reconciled to the registers, signed by the medical superintendent, retained for the period the council asks for.",
+     "text_hi": "साक्ष्य: मासिक आंकड़ों का रजिस्टरों के साथ मिलान, चिकित्सा अधीक्षक द्वारा हस्ताक्षरित, परिषद द्वारा माँगे गए समय तक रखा गया।"
     }
    ]
   },
@@ -5438,7 +5743,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Shift"
+     "text": "1. Shift",
+     "text_hi": "1. शिफ्ट"
     },
     {
      "type": "table",
@@ -5471,7 +5777,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Patients of concern"
+     "text": "2. Patients of concern",
+     "text_hi": "2. चिंता के रोगी"
     },
     {
      "type": "table",
@@ -5508,7 +5815,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Ward status"
+     "text": "3. Ward status",
+     "text_hi": "3. वार्ड की स्थिति"
     },
     {
      "type": "table",
@@ -5547,7 +5855,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: handover recorded every shift and signed by both nurses."
+     "text": "Evidence: handover recorded every shift and signed by both nurses.",
+     "text_hi": "साक्ष्य: हर शिफ्ट में हैंडओवर दर्ज और दोनों नर्सों द्वारा हस्ताक्षरित।"
     }
    ]
   },
@@ -5561,7 +5870,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -5582,7 +5892,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Intake"
+     "text": "2. Intake",
+     "text_hi": "2. सेवन"
     },
     {
      "type": "table",
@@ -5618,7 +5929,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Output"
+     "text": "3. Output",
+     "text_hi": "3. आउटपुट"
     },
     {
      "type": "table",
@@ -5647,16 +5959,19 @@
     },
     {
      "type": "h2",
-     "text": "4. Daily total"
+     "text": "4. Daily total",
+     "text_hi": "4. दैनिक कुल"
     },
     {
      "type": "p",
      "text": "Record the 24-hour total and whether it was reported to the treating practitioner.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "24 घंटे का कुल रिकॉर्ड करें और यह भी कि क्या इसे इलाज करने वाले चिकित्सक को रिपोर्ट किया गया था।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: charts complete for patients on fluid monitoring, 24-hour totals reported."
+     "text": "Evidence: charts complete for patients on fluid monitoring, 24-hour totals reported.",
+     "text_hi": "साक्ष्य: द्रव निगरानी पर मरीजों के लिए चार्ट पूरे, 24 घंटे के कुल रिपोर्ट किए गए।"
     }
    ]
   },
@@ -5670,7 +5985,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Fall risk"
+     "text": "1. Fall risk",
+     "text_hi": "1. गिरने का जोखिम"
     },
     {
      "type": "table",
@@ -5709,7 +6025,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Pressure ulcer risk"
+     "text": "2. Pressure ulcer risk",
+     "text_hi": "2. प्रेशर अल्सर का जोखिम"
     },
     {
      "type": "table",
@@ -5748,7 +6065,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Prevention"
+     "text": "3. Prevention",
+     "text_hi": "3. रोकथाम"
     },
     {
      "type": "table",
@@ -5782,7 +6100,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: assessment within the stated time of admission, prevention recorded, reassessment at the stated frequency."
+     "text": "Evidence: assessment within the stated time of admission, prevention recorded, reassessment at the stated frequency.",
+     "text_hi": "साक्ष्य: भर्ती के बताए गए समय के भीतर मूल्यांकन, रोकथाम दर्ज, बताई गई आवृत्ति पर पुनर्मूल्यांकन।"
     }
    ]
   },
@@ -5796,7 +6115,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Schedule"
+     "text": "1. Schedule",
+     "text_hi": "1. कार्यक्रम"
     },
     {
      "type": "table",
@@ -5847,7 +6167,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Terminal cleaning"
+     "text": "2. Terminal cleaning",
+     "text_hi": "2. टर्मिनल सफाई"
     },
     {
      "type": "table",
@@ -5870,7 +6191,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: log current, terminal cleaning recorded after discharge or death."
+     "text": "Evidence: log current, terminal cleaning recorded after discharge or death.",
+     "text_hi": "साक्ष्य: लॉग वर्तमान, डिस्चार्ज या मृत्यु के बाद टर्मिनल सफाई दर्ज।"
     }
    ]
   },
@@ -5884,7 +6206,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -5933,16 +6256,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Reconciliation"
+     "text": "2. Reconciliation",
+     "text_hi": "2. मिलान"
     },
     {
      "type": "p",
      "text": "Physical stock is counted monthly and reconciled to the register; differences are investigated and recorded with the reason.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "भौतिक स्टॉक की मासिक रूप से गिनती की जाती है और रजिस्टर के साथ मिलान किया जाता है; अंतर की जाँच की जाती है और कारण के साथ दर्ज किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register current, monthly reconciliation signed, differences explained."
+     "text": "Evidence: register current, monthly reconciliation signed, differences explained.",
+     "text_hi": "साक्ष्य: रजिस्टर वर्तमान, मासिक मिलान हस्ताक्षरित, अंतर समझाए गए।"
     }
    ]
   },
@@ -5956,7 +6282,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -5985,16 +6312,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Explanation"
+     "text": "2. Explanation",
+     "text_hi": "2. स्पष्टीकरण"
     },
     {
      "type": "p",
      "text": "The reason for the procedure, what it involves, the expected benefit, the risks, the alternatives, and what happens if it is not done.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "प्रक्रिया का कारण, इसमें क्या शामिल है, अपेक्षित लाभ, जोखिम, विकल्प, और यदि यह नहीं किया जाता है तो क्या होता है।"
     },
     {
      "type": "h2",
-     "text": "3. Consent"
+     "text": "3. Consent",
+     "text_hi": "3. सहमति"
     },
     {
      "type": "table",
@@ -6017,7 +6347,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: procedure consent in the record before the procedure, in the language of explanation."
+     "text": "Evidence: procedure consent in the record before the procedure, in the language of explanation.",
+     "text_hi": "साक्ष्य: प्रक्रिया से पहले रिकॉर्ड में प्रक्रिया की सहमति, समझाने की भाषा में।"
     }
    ]
   },
@@ -6031,7 +6362,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -6073,16 +6405,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Identification"
+     "text": "2. Identification",
+     "text_hi": "2. पहचान"
     },
     {
      "type": "p",
      "text": "Identity is confirmed with two identifiers before handover, and the person receiving signs for it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "हैंडओवर से पहले दो पहचानकर्ताओं के साथ पहचान की पुष्टि की जाती है, और प्राप्त करने वाला व्यक्ति इसके लिए हस्ताक्षर करता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register complete, identity confirmed, handover signed, medico-legal cases released only to the authority."
+     "text": "Evidence: register complete, identity confirmed, handover signed, medico-legal cases released only to the authority.",
+     "text_hi": "साक्ष्य: रजिस्टर पूरा, पहचान की पुष्टि, हैंडओवर पर हस्ताक्षर, मेडिको-लीगल मामले केवल अधिकार को सौंपे गए।"
     }
    ]
   },
@@ -6096,7 +6431,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Posting"
+     "text": "1. Posting",
+     "text_hi": "1. पोस्टिंग"
     },
     {
      "type": "table",
@@ -6126,7 +6462,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Teaching sessions"
+     "text": "2. Teaching sessions",
+     "text_hi": "2. शिक्षण सत्र"
     },
     {
      "type": "table",
@@ -6156,7 +6493,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: log for the year, attendance signed, hours meet the curriculum requirement."
+     "text": "Evidence: log for the year, attendance signed, hours meet the curriculum requirement.",
+     "text_hi": "साक्ष्य: वर्ष का लॉग, उपस्थिति पर हस्ताक्षर, घंटे पाठ्यक्रम की आवश्यकता को पूरा करते हैं।"
     }
    ]
   },
@@ -6170,7 +6508,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. About your visit"
+     "text": "1. About your visit",
+     "text_hi": "1. आपकी यात्रा के बारे में"
     },
     {
      "type": "table",
@@ -6195,7 +6534,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Rate each"
+     "text": "2. Rate each",
+     "text_hi": "2. प्रत्येक को रेट करें"
     },
     {
      "type": "table",
@@ -6267,7 +6607,8 @@
     },
     {
      "type": "h2",
-     "text": "3. In your words"
+     "text": "3. In your words",
+     "text_hi": "3. आपके शब्दों में"
     },
     {
      "type": "table",
@@ -6288,7 +6629,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Would you recommend us?"
+     "text": "4. Would you recommend us?",
+     "text_hi": "4. क्या आप हमें अनुशंसित करेंगे?"
     },
     {
      "type": "table",
@@ -6307,7 +6649,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: surveys collected at the stated frequency, results summarised monthly and reported to the quality committee."
+     "text": "Evidence: surveys collected at the stated frequency, results summarised monthly and reported to the quality committee.",
+     "text_hi": "साक्ष्य: बताई गई आवृत्ति पर सर्वेक्षण एकत्र किए गए, परिणामों को मासिक रूप से संक्षेपित किया गया और गुणवत्ता समिति को रिपोर्ट किया गया।"
     }
    ]
   },
@@ -6321,7 +6664,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Reference"
+     "text": "1. Reference",
+     "text_hi": "1. संदर्भ"
     },
     {
      "type": "table",
@@ -6350,16 +6694,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Body"
+     "text": "2. Body",
+     "text_hi": "2. बॉडी"
     },
     {
      "type": "p",
      "text": "Dear Sir or Madam,\n\nThank you for writing to us on {issue_date}. We have looked into the matter you raised about the care received in our {department} department.\n\n[State what was found, without naming staff or breaching anyone's confidentiality.]\n\n[State what has been done, and what will change.]\n\nIf you would like to discuss this further, please contact the grievance officer at the number below.\n\nYours sincerely,\n{grievance_officer}\nGrievance Officer, {hospital_name}",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "प्रिय महोदय या महोदया, {issue_date} को हमसे संपर्क करने के लिए धन्यवाद। हमने अपने {department} विभाग में प्राप्त देखभाल के बारे में आपके द्वारा उठाए गए मामले को देखा है। [कर्मचारियों का नाम लिए बिना या किसी की गोपनीयता भंग किए बिना, जो पाया गया उसे बताएं।] [बताएं कि क्या किया गया है, और क्या बदलेगा।] यदि आप इस पर आगे चर्चा करना चाहते हैं, तो कृपया नीचे दिए गए नंबर पर शिकायत अधिकारी से संपर्क करें। सादर, {grievance_officer} शिकायत अधिकारी, {hospital_name}"
     },
     {
      "type": "h2",
-     "text": "3. Contact"
+     "text": "3. Contact",
+     "text_hi": "3. संपर्क"
     },
     {
      "type": "table",
@@ -6384,7 +6731,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: every complaint in the register has a dated written reply on file."
+     "text": "Evidence: every complaint in the register has a dated written reply on file.",
+     "text_hi": "साक्ष्य: रजिस्टर में दर्ज प्रत्येक शिकायत की फाइल में दिनांकित लिखित उत्तर है।"
     }
    ]
   },
@@ -6398,7 +6746,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -6437,16 +6786,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Reply to the referrer"
+     "text": "2. Reply to the referrer",
+     "text_hi": "2. रेफर करने वाले को उत्तर"
     },
     {
      "type": "p",
      "text": "Where the referring practitioner asked for an opinion, a written reply is sent and a copy kept with the record.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "जहां रेफर करने वाले चिकित्सक ने राय मांगी है, वहां लिखित उत्तर भेजा जाता है और एक प्रति रिकॉर्ड के साथ रखी जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register current, replies sent where requested, outcomes recorded."
+     "text": "Evidence: register current, replies sent where requested, outcomes recorded.",
+     "text_hi": "साक्ष्य: रजिस्टर वर्तमान, जहां अनुरोध किया गया वहां उत्तर भेजे गए, परिणाम दर्ज।"
     }
    ]
   },
@@ -6460,7 +6812,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Schedule"
+     "text": "1. Schedule",
+     "text_hi": "1. कार्यक्रम"
     },
     {
      "type": "table",
@@ -6514,16 +6867,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Verification"
+     "text": "2. Verification",
+     "text_hi": "2. सत्यापन"
     },
     {
      "type": "p",
      "text": "The schedule is displayed on the notice board and reconciled each month against the teaching log actually signed by faculty.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "कार्यक्रम नोटिस बोर्ड पर प्रदर्शित किया जाता है और संकाय द्वारा वास्तव में हस्ताक्षरित शिक्षण लॉग के खिलाफ प्रत्येक महीने मिलान किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: schedule published, teaching log signed for the same sessions, hours meet the curriculum requirement."
+     "text": "Evidence: schedule published, teaching log signed for the same sessions, hours meet the curriculum requirement.",
+     "text_hi": "साक्ष्य: कार्यक्रम प्रकाशित, उन्हीं सत्रों के लिए शिक्षण लॉग पर हस्ताक्षर, घंटे पाठ्यक्रम की आवश्यकता को पूरा करते हैं।"
     }
    ]
   },
@@ -6537,7 +6893,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -6579,16 +6936,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Shortfall"
+     "text": "2. Shortfall",
+     "text_hi": "2. कमी"
     },
     {
      "type": "p",
      "text": "Students below the required attendance are listed, informed in writing, and their remediation recorded.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "आवश्यक उपस्थिति से कम छात्रों को सूचीबद्ध किया जाता है, लिखित रूप में सूचित किया जाता है, और उनके सुधार को दर्ज किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register current, shortfall list issued, remediation recorded, percentages reconciled to the timetable."
+     "text": "Evidence: register current, shortfall list issued, remediation recorded, percentages reconciled to the timetable.",
+     "text_hi": "साक्ष्य: रजिस्टर वर्तमान, कमी सूची जारी, सुधार दर्ज, प्रतिशत टाइमटेबल से मिलान।"
     }
    ]
   },
@@ -6602,7 +6962,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Assessment"
+     "text": "1. Assessment",
+     "text_hi": "1. मूल्यांकन"
     },
     {
      "type": "table",
@@ -6639,7 +7000,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Marks"
+     "text": "2. Marks",
+     "text_hi": "2. अंक"
     },
     {
      "type": "table",
@@ -6676,16 +7038,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Moderation"
+     "text": "3. Moderation",
+     "text_hi": "3. मॉडरेशन"
     },
     {
      "type": "p",
      "text": "Marks are moderated against the paper's difficulty, and the reason for any change is recorded and signed.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "पेपर की कठिनाई के आधार पर अंकों का मॉडरेशन किया जाता है, और किसी भी बदलाव का कारण दर्ज और हस्ताक्षरित किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: marksheets signed by faculty and head of department, moderation recorded, marks carried into the university submission."
+     "text": "Evidence: marksheets signed by faculty and head of department, moderation recorded, marks carried into the university submission.",
+     "text_hi": "साक्ष्य: संकाय और विभागाध्यक्ष द्वारा मार्कशीट पर हस्ताक्षर, मॉडरेशन दर्ज, विश्वविद्यालय सबमिशन में अंक ले जाए गए।"
     }
    ]
   },
@@ -6699,7 +7064,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Monthly register"
+     "text": "1. Monthly register",
+     "text_hi": "1. मासिक रजिस्टर"
     },
     {
      "type": "table",
@@ -6738,16 +7104,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Approval"
+     "text": "2. Approval",
+     "text_hi": "2. अनुमोदन"
     },
     {
      "type": "p",
      "text": "Leave is approved in writing before it is taken, except in an emergency, and the approval is filed with this register.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "आपातकाल को छोड़कर, छुट्टी लेने से पहले लिखित रूप में स्वीकृत की जाती है, और अनुमोदन इस रजिस्टर के साथ फाइल किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register complete for the year, leave approvals on file, no unauthorised absence unrecorded."
+     "text": "Evidence: register complete for the year, leave approvals on file, no unauthorised absence unrecorded.",
+     "text_hi": "साक्ष्य: वर्ष के लिए रजिस्टर पूरा, छुट्टी के अनुमोदन फाइल में, कोई अनधिकृत अनुपस्थिति बिना दर्ज किए नहीं।"
     }
    ]
   },
@@ -6761,7 +7130,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Data"
+     "text": "1. Data",
+     "text_hi": "1. डेटा"
     },
     {
      "type": "table",
@@ -6800,7 +7170,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Action"
+     "text": "2. Action",
+     "text_hi": "2. कार्रवाई"
     },
     {
      "type": "table",
@@ -6830,7 +7201,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: data collected monthly, rates calculated against device days, action recorded where a rate rose."
+     "text": "Evidence: data collected monthly, rates calculated against device days, action recorded where a rate rose.",
+     "text_hi": "साक्ष्य: डेटा मासिक रूप से एकत्र किया गया, डिवाइस दिनों के आधार पर दरें गणना की गईं, जहां दर बढ़ी वहां कार्रवाई दर्ज की गई।"
     }
    ]
   },
@@ -6844,7 +7216,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Recall"
+     "text": "1. Recall",
+     "text_hi": "1. रिकॉल"
     },
     {
      "type": "table",
@@ -6881,7 +7254,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Tracing"
+     "text": "2. Tracing",
+     "text_hi": "2. ट्रेसिंग"
     },
     {
      "type": "table",
@@ -6911,7 +7285,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Disposal"
+     "text": "3. Disposal",
+     "text_hi": "3. निपटान"
     },
     {
      "type": "table",
@@ -6932,7 +7307,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: recall completed within the stated time, every patient traced from the dispensing log, disposal witnessed."
+     "text": "Evidence: recall completed within the stated time, every patient traced from the dispensing log, disposal witnessed.",
+     "text_hi": "साक्ष्य: बताए गए समय के भीतर रिकॉल पूरा हुआ, डिस्पेंसिंग लॉग से प्रत्येक रोगी का पता लगाया गया, निपटान की गवाही दी गई।"
     }
    ]
   },
@@ -6946,7 +7322,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -6971,7 +7348,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Purpose"
+     "text": "2. Purpose",
+     "text_hi": "2. उद्देश्य"
     },
     {
      "type": "table",
@@ -7005,16 +7383,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Terms"
+     "text": "3. Terms",
+     "text_hi": "3. शर्तें"
     },
     {
      "type": "p",
      "text": "Images are stored with the medical record, are not shared beyond what is ticked above, and consent can be withdrawn in writing at any time.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "छवियों को चिकित्सा रिकॉर्ड के साथ संग्रहीत किया जाता है, ऊपर टिक किए गए से आगे साझा नहीं किया जाता है, और किसी भी समय लिखित रूप में सहमति वापस ली जा सकती है।"
     },
     {
      "type": "h2",
-     "text": "4. Signature"
+     "text": "4. Signature",
+     "text_hi": "4. हस्ताक्षर"
     },
     {
      "type": "table",
@@ -7037,7 +7418,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: consent on file for every image kept, purpose recorded, withdrawal honoured and the image removed."
+     "text": "Evidence: consent on file for every image kept, purpose recorded, withdrawal honoured and the image removed.",
+     "text_hi": "साक्ष्य: रखी गई प्रत्येक छवि के लिए फाइल में सहमति, उद्देश्य दर्ज, वापसी का सम्मान और छवि हटा दी गई।"
     }
    ]
   },
@@ -7051,7 +7433,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Institution"
+     "text": "1. Institution",
+     "text_hi": "1. संस्थान"
     },
     {
      "type": "table",
@@ -7080,7 +7463,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Checklist"
+     "text": "2. Checklist",
+     "text_hi": "2. चेकलिस्ट"
     },
     {
      "type": "table",
@@ -7177,7 +7561,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Relaxations relied upon"
+     "text": "3. Relaxations relied upon",
+     "text_hi": "3. निर्भर छूट"
     },
     {
      "type": "table",
@@ -7198,7 +7583,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: checklist current, gaps with a dated plan, relaxation orders on file."
+     "text": "Evidence: checklist current, gaps with a dated plan, relaxation orders on file.",
+     "text_hi": "साक्ष्य: चेकलिस्ट वर्तमान, दिनांकित योजना के साथ अंतराल, छूट आदेश फाइल में।"
     }
    ]
   },
@@ -7212,7 +7598,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Staff"
+     "text": "1. Staff",
+     "text_hi": "1. कर्मचारी"
     },
     {
      "type": "table",
@@ -7249,7 +7636,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Equipment"
+     "text": "2. Equipment",
+     "text_hi": "2. उपकरण"
     },
     {
      "type": "table",
@@ -7290,7 +7678,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: inventory reconciled to the schedule, non-working equipment marked and replaced."
+     "text": "Evidence: inventory reconciled to the schedule, non-working equipment marked and replaced.",
+     "text_hi": "साक्ष्य: अनुसूची के साथ इन्वेंट्री मिलान, काम न करने वाले उपकरण चिह्नित और बदले गए।"
     }
    ]
   },
@@ -7304,7 +7693,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Index"
+     "text": "1. Index",
+     "text_hi": "1. अनुक्रमणिका"
     },
     {
      "type": "table",
@@ -7361,16 +7751,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Declarations"
+     "text": "2. Declarations",
+     "text_hi": "2. घोषणाएँ"
     },
     {
      "type": "p",
      "text": "The head of institution certifies that the information submitted is true, and that any change in staff or infrastructure will be reported within the period the regulation allows.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "संस्थान का प्रमुख प्रमाणित करता है कि प्रस्तुत की गई जानकारी सत्य है, और कर्मचारियों या बुनियादी ढांचे में कोई भी बदलाव उस अवधि के भीतर रिपोर्ट किया जाएगा जिसकी विनियमन अनुमति देता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: submission file complete and dated, acknowledgements kept, changes reported in time."
+     "text": "Evidence: submission file complete and dated, acknowledgements kept, changes reported in time.",
+     "text_hi": "साक्ष्य: सबमिशन फ़ाइल पूरी और दिनांकित, पावती रखी गई, बदलाव समय पर रिपोर्ट किए गए।"
     }
    ]
   },
@@ -7384,7 +7777,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -7423,16 +7817,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Ethics"
+     "text": "2. Ethics",
+     "text_hi": "2. नैतिकता"
     },
     {
      "type": "p",
      "text": "Every protocol goes to the ethics committee before data collection, and the approval number is recorded here.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "डेटा संग्रह से पहले प्रत्येक प्रोटोकॉल नैतिकता समिति के पास जाता है, और अनुमोदन संख्या यहां दर्ज की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register complete, ethics approval before collection, guides assigned and signed."
+     "text": "Evidence: register complete, ethics approval before collection, guides assigned and signed.",
+     "text_hi": "साक्ष्य: रजिस्टर पूरा, संग्रह से पहले नैतिकता अनुमोदन, गाइड सौंपे गए और हस्ताक्षरित।"
     }
    ]
   },
@@ -7446,7 +7843,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Record"
+     "text": "1. Record",
+     "text_hi": "1. रिकॉर्ड"
     },
     {
      "type": "table",
@@ -7485,7 +7883,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: record current, copies filed, affiliation naming the college verified."
+     "text": "Evidence: record current, copies filed, affiliation naming the college verified.",
+     "text_hi": "साक्ष्य: रिकॉर्ड वर्तमान, प्रतियां फाइल की गईं, कॉलेज का नाम बताने वाला संबद्धता सत्यापित।"
     }
    ]
   },
@@ -7499,7 +7898,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Stock"
+     "text": "1. Stock",
+     "text_hi": "1. स्टॉक"
     },
     {
      "type": "table",
@@ -7543,7 +7943,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Usage"
+     "text": "2. Usage",
+     "text_hi": "2. उपयोग"
     },
     {
      "type": "table",
@@ -7573,7 +7974,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: accession register, issue register, periodicals filed, required titles present."
+     "text": "Evidence: accession register, issue register, periodicals filed, required titles present.",
+     "text_hi": "साक्ष्य: एक्सेशन रजिस्टर, इश्यू रजिस्टर, फाइल किए गए पीरियडिकल्स, आवश्यक शीर्षक मौजूद हैं।"
     }
    ]
   },
@@ -7587,7 +7989,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Register"
+     "text": "1. Register",
+     "text_hi": "1. रजिस्टर"
     },
     {
      "type": "table",
@@ -7629,7 +8032,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: leave approved in writing, attendance recalculated, shortfall flagged."
+     "text": "Evidence: leave approved in writing, attendance recalculated, shortfall flagged.",
+     "text_hi": "साक्ष्य: छुट्टी लिखित रूप में स्वीकृत, उपस्थिति की पुनर्गणना की गई, कमी को चिह्नित किया गया।"
     }
    ]
   },
@@ -7643,7 +8047,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Patient"
+     "text": "1. Patient",
+     "text_hi": "1. मरीज़"
     },
     {
      "type": "table",
@@ -7672,7 +8077,8 @@
     },
     {
      "type": "h2",
-     "text": "2. History"
+     "text": "2. History",
+     "text_hi": "2. इतिहास"
     },
     {
      "type": "table",
@@ -7705,7 +8111,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Totality"
+     "text": "3. Totality",
+     "text_hi": "3. समग्रता"
     },
     {
      "type": "table",
@@ -7734,7 +8141,8 @@
     },
     {
      "type": "h2",
-     "text": "4. Analysis"
+     "text": "4. Analysis",
+     "text_hi": "4. विश्लेषण"
     },
     {
      "type": "table",
@@ -7767,7 +8175,8 @@
     },
     {
      "type": "h2",
-     "text": "5. Plan"
+     "text": "5. Plan",
+     "text_hi": "5. योजना"
     },
     {
      "type": "table",
@@ -7797,7 +8206,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: chronic records complete, totality recorded before the prescription, reviews documented."
+     "text": "Evidence: chronic records complete, totality recorded before the prescription, reviews documented.",
+     "text_hi": "साक्ष्य: पुराने रिकॉर्ड पूरे हैं, पर्चे से पहले समग्रता दर्ज की गई, समीक्षाओं का दस्तावेजीकरण किया गया।"
     }
    ]
   },
@@ -7929,7 +8339,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: leaflet given with the medicine, language of the patient, follow-up date filled in."
+     "text": "Evidence: leaflet given with the medicine, language of the patient, follow-up date filled in.",
+     "text_hi": "साक्ष्य: दवा के साथ पर्चा दिया गया, मरीज की भाषा, फॉलो-अप तिथि भरी गई।"
     }
    ]
   },
@@ -8043,7 +8454,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: instructions given in writing at discharge, patient able to repeat the schedule."
+     "text": "Evidence: instructions given in writing at discharge, patient able to repeat the schedule.",
+     "text_hi": "साक्ष्य: छुट्टी के समय लिखित निर्देश दिए गए, मरीज शेड्यूल को दोहराने में सक्षम है।"
     }
    ]
   },
@@ -8057,7 +8469,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Reference"
+     "text": "1. Reference",
+     "text_hi": "1. संदर्भ"
     },
     {
      "type": "table",
@@ -8086,16 +8499,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Opinion"
+     "text": "2. Opinion",
+     "text_hi": "2. राय"
     },
     {
      "type": "p",
      "text": "Dear Doctor,\n\nThank you for referring this patient, whom we saw on [date].\n\nFindings: [assessment].\n\nTreatment given: [remedy, potency, plan].\n\nOur advice to the patient: [follow-up, investigations].\n\nWe have asked them to return to you for continued care / we will continue to follow them up and will write again.\n\nWith regards,\n{treating_practitioner}",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "प्रिय डॉक्टर, इस मरीज को रेफर करने के लिए धन्यवाद, जिसे हमने [date] को देखा था। निष्कर्ष: [assessment]। दिया गया उपचार: [remedy, potency, plan]। मरीज को हमारी सलाह: [follow-up, investigations]। हमने उनसे निरंतर देखभाल के लिए आपके पास लौटने के लिए कहा है / हम उनका फॉलो-अप करना जारी रखेंगे और फिर से लिखेंगे। सादर, {treating_practitioner}"
     },
     {
      "type": "h2",
-     "text": "3. Enclosure"
+     "text": "3. Enclosure",
+     "text_hi": "3. संलग्नक"
     },
     {
      "type": "table",
@@ -8116,7 +8532,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: replies sent where an opinion was requested, copy filed with the record."
+     "text": "Evidence: replies sent where an opinion was requested, copy filed with the record.",
+     "text_hi": "साक्ष्य: जहां राय मांगी गई थी वहां उत्तर भेजे गए, रिकॉर्ड के साथ कॉपी फाइल की गई।"
     }
    ]
   },
@@ -8130,7 +8547,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Sample"
+     "text": "1. Sample",
+     "text_hi": "1. नमूना"
     },
     {
      "type": "table",
@@ -8149,7 +8567,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Criteria"
+     "text": "2. Criteria",
+     "text_hi": "2. मानदंड"
     },
     {
      "type": "table",
@@ -8207,16 +8626,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Action"
+     "text": "3. Action",
+     "text_hi": "3. कार्रवाई"
     },
     {
      "type": "p",
      "text": "Record the compliance percentage, the commonest failure and the feedback given to the prescribers.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "अनुपालन प्रतिशत, सबसे आम विफलता और प्रिस्क्राइबर्स को दिए गए फीडबैक को रिकॉर्ड करें।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: audits at the stated frequency, results shared with prescribers, compliance trending up."
+     "text": "Evidence: audits at the stated frequency, results shared with prescribers, compliance trending up.",
+     "text_hi": "साक्ष्य: बताई गई आवृत्ति पर ऑडिट, प्रिस्क्राइबर्स के साथ परिणाम साझा किए गए, अनुपालन बढ़ रहा है।"
     }
    ]
   },
@@ -8230,7 +8652,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Stock"
+     "text": "1. Stock",
+     "text_hi": "1. स्टॉक"
     },
     {
      "type": "table",
@@ -8269,7 +8692,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Issue"
+     "text": "2. Issue",
+     "text_hi": "2. मुद्दा"
     },
     {
      "type": "table",
@@ -8298,16 +8722,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Control"
+     "text": "3. Control",
+     "text_hi": "3. नियंत्रण"
     },
     {
      "type": "p",
      "text": "The cupboard is opened only in the presence of two authorised persons, and the balance is verified at every shift change.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "अलमारी केवल दो अधिकृत व्यक्तियों की उपस्थिति में खोली जाती है, और हर शिफ्ट बदलने पर बैलेंस की जांच की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: register balanced daily, two signatures on every entry, stock matches the register on inspection."
+     "text": "Evidence: register balanced daily, two signatures on every entry, stock matches the register on inspection.",
+     "text_hi": "साक्ष्य: रजिस्टर दैनिक रूप से संतुलित, हर प्रविष्टि पर दो हस्ताक्षर, निरीक्षण पर स्टॉक रजिस्टर से मेल खाता है।"
     }
    ]
   },
@@ -8321,7 +8748,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Log"
+     "text": "1. Log",
+     "text_hi": "1. लॉग"
     },
     {
      "type": "table",
@@ -8357,7 +8785,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Range"
+     "text": "2. Range",
+     "text_hi": "2. रेंज"
     },
     {
      "type": "table",
@@ -8384,7 +8813,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: log complete for the period, out-of-range readings with the action taken."
+     "text": "Evidence: log complete for the period, out-of-range readings with the action taken.",
+     "text_hi": "साक्ष्य: अवधि के लिए लॉग पूरा, की गई कार्रवाई के साथ रेंज से बाहर की रीडिंग।"
     }
    ]
   },
@@ -8398,7 +8828,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Wound"
+     "text": "1. Wound",
+     "text_hi": "1. घाव"
     },
     {
      "type": "table",
@@ -8439,7 +8870,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Care"
+     "text": "2. Care",
+     "text_hi": "2. देखभाल"
     },
     {
      "type": "table",
@@ -8469,16 +8901,19 @@
     },
     {
      "type": "h2",
-     "text": "3. Progress"
+     "text": "3. Progress",
+     "text_hi": "3. प्रगति"
     },
     {
      "type": "p",
      "text": "Record whether the wound is improving, static or deteriorating, with the measurement that shows it.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "रिकॉर्ड करें कि घाव में सुधार हो रहा है, स्थिर है या बिगड़ रहा है, साथ ही वह माप भी जो इसे दर्शाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: measurements recorded at each dressing, progress stated, deterioration escalated."
+     "text": "Evidence: measurements recorded at each dressing, progress stated, deterioration escalated.",
+     "text_hi": "साक्ष्य: हर ड्रेसिंग पर माप दर्ज, प्रगति बताई गई, गिरावट को बढ़ाया गया।"
     }
    ]
   },
@@ -8492,7 +8927,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Insertion"
+     "text": "1. Insertion",
+     "text_hi": "1. डालना"
     },
     {
      "type": "table",
@@ -8525,7 +8961,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Daily check"
+     "text": "2. Daily check",
+     "text_hi": "2. दैनिक जांच"
     },
     {
      "type": "table",
@@ -8558,7 +8995,8 @@
     },
     {
      "type": "h2",
-     "text": "3. Removal"
+     "text": "3. Removal",
+     "text_hi": "3. निकालना"
     },
     {
      "type": "table",
@@ -8579,7 +9017,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: indication recorded, daily checks signed, device removed as soon as it is not needed."
+     "text": "Evidence: indication recorded, daily checks signed, device removed as soon as it is not needed.",
+     "text_hi": "साक्ष्य: संकेत दर्ज, दैनिक जांच पर हस्ताक्षर, जरूरत न रहने पर डिवाइस को तुरंत निकाल दिया गया।"
     }
    ]
   },
@@ -8593,7 +9032,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Deaths reviewed"
+     "text": "1. Deaths reviewed",
+     "text_hi": "1. मौतों की समीक्षा"
     },
     {
      "type": "table",
@@ -8629,7 +9069,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Discussion"
+     "text": "2. Discussion",
+     "text_hi": "2. चर्चा"
     },
     {
      "type": "table",
@@ -8652,7 +9093,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: every death reviewed within the stated time, avoidability recorded, changes tracked."
+     "text": "Evidence: every death reviewed within the stated time, avoidability recorded, changes tracked.",
+     "text_hi": "साक्ष्य: हर मृत्यु की बताए गए समय के भीतर समीक्षा की गई, टाले जा सकने की स्थिति दर्ज, बदलावों को ट्रैक किया गया।"
     }
    ]
   },
@@ -8666,7 +9108,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Plan"
+     "text": "1. Plan",
+     "text_hi": "1. योजना"
     },
     {
      "type": "table",
@@ -8707,16 +9150,19 @@
     },
     {
      "type": "h2",
-     "text": "2. How topics are chosen"
+     "text": "2. How topics are chosen",
+     "text_hi": "2. विषय कैसे चुने जाते हैं"
     },
     {
      "type": "p",
      "text": "Topics come from the indicators that are missing target, from incidents, and from the standards the institution is assessed against.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "विषय उन संकेतकों से आते हैं जो लक्ष्य से चूक रहे हैं, घटनाओं से, और उन मानकों से जिनसे संस्थान का आकलन किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: plan approved, audits held as planned, at least one re-audit showing improvement."
+     "text": "Evidence: plan approved, audits held as planned, at least one re-audit showing improvement.",
+     "text_hi": "साक्ष्य: योजना स्वीकृत, योजना के अनुसार ऑडिट आयोजित, कम से कम एक पुन: ऑडिट में सुधार दिखा।"
     }
    ]
   },
@@ -8730,7 +9176,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Calendar"
+     "text": "1. Calendar",
+     "text_hi": "1. कैलेंडर"
     },
     {
      "type": "table",
@@ -8795,7 +9242,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: calendar current, every return filed on time with the acknowledgement kept."
+     "text": "Evidence: calendar current, every return filed on time with the acknowledgement kept.",
+     "text_hi": "साक्ष्य: कैलेंडर वर्तमान, हर रिटर्न समय पर फाइल किया गया और पावती रखी गई।"
     }
    ]
   },
@@ -8809,7 +9257,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Distribution"
+     "text": "1. Distribution",
+     "text_hi": "1. वितरण"
     },
     {
      "type": "table",
@@ -8845,16 +9294,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Withdrawal"
+     "text": "2. Withdrawal",
+     "text_hi": "2. वापसी"
     },
     {
      "type": "p",
      "text": "When a version is superseded, every copy on this list is collected and replaced, and the return is recorded.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "जब किसी संस्करण को प्रतिस्थापित किया जाता है, तो इस सूची पर मौजूद हर कॉपी को एकत्र किया जाता है और बदल दिया जाता है, और वापसी दर्ज की जाती है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: distribution list matches the copies in circulation, superseded copies collected."
+     "text": "Evidence: distribution list matches the copies in circulation, superseded copies collected.",
+     "text_hi": "साक्ष्य: वितरण सूची चलन में मौजूद प्रतियों से मेल खाती है, प्रतिस्थापित प्रतियों को एकत्र किया गया।"
     }
    ]
   },
@@ -8868,7 +9320,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Archive"
+     "text": "1. Archive",
+     "text_hi": "1. आर्काइव"
     },
     {
      "type": "table",
@@ -8904,7 +9357,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: archive register complete, superseded copies marked, destruction authorised and witnessed."
+     "text": "Evidence: archive register complete, superseded copies marked, destruction authorised and witnessed.",
+     "text_hi": "साक्ष्य: आर्काइव रजिस्टर पूरा, प्रतिस्थापित प्रतियों पर निशान, विनाश अधिकृत और गवाह।"
     }
    ]
   },
@@ -8918,7 +9372,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Sources"
+     "text": "1. Sources",
+     "text_hi": "1. स्रोत"
     },
     {
      "type": "list",
@@ -8929,11 +9384,19 @@
       "New staff and new equipment.",
       "Changes in the standards or the law."
      ],
-     "exemplar": true
+     "exemplar": true,
+     "items_hi": [
+      "घटनाएं और उनके मूल कारण।",
+      "ऑडिट निष्कर्ष।",
+      "मूल्यांकन परिणाम।",
+      "नया स्टाफ और नया उपकरण।",
+      "मानकों या कानून में बदलाव।"
+     ]
     },
     {
      "type": "h2",
-     "text": "2. Analysis"
+     "text": "2. Analysis",
+     "text_hi": "2. विश्लेषण"
     },
     {
      "type": "table",
@@ -8963,7 +9426,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: analysis recorded before the calendar, needs traced to sources, priority justified."
+     "text": "Evidence: analysis recorded before the calendar, needs traced to sources, priority justified.",
+     "text_hi": "साक्ष्य: कैलेंडर से पहले विश्लेषण दर्ज, जरूरतों को स्रोतों तक ट्रेस किया गया, प्राथमिकता उचित।"
     }
    ]
   },
@@ -8977,7 +9441,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Record"
+     "text": "1. Record",
+     "text_hi": "1. रिकॉर्ड"
     },
     {
      "type": "table",
@@ -9016,16 +9481,19 @@
     },
     {
      "type": "h2",
-     "text": "2. Post-exposure"
+     "text": "2. Post-exposure",
+     "text_hi": "2. एक्सपोज़र के बाद"
     },
     {
      "type": "p",
      "text": "A staff member exposed to blood or body fluid is offered post-exposure prophylaxis within the stated time and followed up until closed.",
-     "exemplar": true
+     "exemplar": true,
+     "text_hi": "रक्त या शरीर के तरल पदार्थ के संपर्क में आने वाले स्टाफ सदस्य को बताए गए समय के भीतर पोस्ट-एक्सपोज़र प्रोफिलैक्सिस की पेशकश की जाती है और बंद होने तक फॉलो-अप किया जाता है।"
     },
     {
      "type": "evidence",
-     "text": "Evidence: record complete for clinical staff, boosters current, post-exposure follow-up documented."
+     "text": "Evidence: record complete for clinical staff, boosters current, post-exposure follow-up documented.",
+     "text_hi": "साक्ष्य: क्लिनिकल स्टाफ के लिए रिकॉर्ड पूरा, बूस्टर वर्तमान, पोस्ट-एक्सपोज़र फॉलो-अप प्रलेखित।"
     }
    ]
   },
@@ -9039,7 +9507,8 @@
    "blocks": [
     {
      "type": "h2",
-     "text": "1. Inventory"
+     "text": "1. Inventory",
+     "text_hi": "1. इन्वेंट्री"
     },
     {
      "type": "table",
@@ -9088,7 +9557,8 @@
     },
     {
      "type": "h2",
-     "text": "2. Disposal"
+     "text": "2. Disposal",
+     "text_hi": "2. निपटान"
     },
     {
      "type": "table",
@@ -9111,7 +9581,8 @@
     },
     {
      "type": "evidence",
-     "text": "Evidence: inventory matches the ward round, nothing in use that is condemned, disposal authorised."
+     "text": "Evidence: inventory matches the ward round, nothing in use that is condemned, disposal authorised.",
+     "text_hi": "साक्ष्य: इन्वेंट्री वार्ड राउंड से मेल खाती है, उपयोग में ऐसा कुछ नहीं है जिसे निंदनीय माना गया हो, निपटान अधिकृत।"
     }
    ]
   }
