@@ -154,6 +154,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D142 | Language | **All six packs complete in Hindi, Marathi and Gujarati — 1,101 of 1,101 blocks each** | six PDF renders, 0 overflow |
 | D143 | Release | Tag `v0.13.0` built in CI — translations verified inside the binary, `REQUIRE_LICENCE` on | release assets |
 | D144 | Licence | `backup` command writes the key pair with instructions; `init` refuses to overwrite without `--force` | tested all three paths |
+| D145 | Release | Tag `v0.13.1` built in CI — translations verified inside the Windows binary, 1,101 blocks per language | release assets |
 
 ---
 
@@ -353,7 +354,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 144 |
+| Done | 145 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |
