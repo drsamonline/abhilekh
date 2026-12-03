@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.3 — 2026-12-03
+
+**The Homoeopathy pack is complete in all three languages.** 436 of 436 blocks in Hindi, Marathi and Gujarati.
+
+| Language | Blocks | of 436 |
+|---|---|---|
+| Hindi | 436 | 100% |
+| Marathi | 436 | 100% |
+| Gujarati | 436 | 100% |
+
+Gujarati was 372 source strings in five marker-verified batches, every string accounted for before anything was written into the pack.
+
+Rendered and checked: the quality manual holds three A4 pages in Gujarati with no overflow, "1. હેતુ" under "1. Purpose", and the Gujarati font is bundled so it prints on a machine with no network.
+
 ## 0.11.2 — 2026-12-03
 
 **The Homoeopathy pack is now complete in two languages.** 436 of 436 blocks in Hindi and 436 of 436 in Marathi, up from 17.
