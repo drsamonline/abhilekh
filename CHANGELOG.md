@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.9 — 2026-12-03
+
+**NABH AYUSH 1st Edition is complete in all three languages — 179 of 179 blocks in Hindi, Marathi and Gujarati.**
+
+| Language | Blocks | of 179 |
+|---|---|---|
+| Hindi | 179 | 100% |
+| Marathi | 179 | 100% |
+| Gujarati | 179 | 100% |
+
+160 source strings in two marker-verified batches. Rendered and checked: the scope document holds one A4 page in Gujarati with no overflow.
+
+**Three of the six packs are now fully trilingual:** Homoeopathy (436 each), NABH 6th Edition (223 each) and NABH AYUSH (179 each). That is 2,514 translated blocks across three languages.
+
 ## 0.11.8 — 2026-12-03
 
 **NABH AYUSH 1st Edition is now complete in Hindi and Marathi — 179 of 179 blocks in each.** Gujarati remains at 14.
