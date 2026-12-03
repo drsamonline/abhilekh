@@ -671,13 +671,6 @@ async function importAll(payload, mode) {
 
 const MM = 96 / 25.4;
 
-function fmtDate(v) {
-  if (!v) return '';
-  const d = new Date(v);
-  if (isNaN(d)) return v;
-  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-}
-
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -729,7 +722,13 @@ function buildDocNodes(doc, settings) {
   const second = (lang === 'mr' || lang === 'both-mr') ? 'mr'
     : (lang === 'gu' || lang === 'both-gu') ? 'gu'
     : 'hi';
-  const hi = (b, key) => b[key + '_' + second] || b[key + '_hi'] || '';
+  // a translation supplied through the sheet beats the one built into the pack
+  const overrides = (settings && settings.translations) || {};
+  const hi = (b, key) => {
+    const idx = (doc.blocks || []).indexOf(b);
+    const ov = overrides[doc.packId + '|' + doc.templateId + '|' + idx];
+    return (ov && ov[second]) || b[key + '_' + second] || b[key + '_hi'] || '';
+  };
   const missingHi = new Set();
 
   const tx = (s) => {
@@ -1391,7 +1390,7 @@ async function renderSettings(main) {
 
   const tabs = h('div', { class: 'filters' });
   const body = h('div');
-  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Licence', 'Templates', 'Data'];
+  const sections = ['Hospital', 'People', 'Departments', 'Committees', 'Licences', 'Users', 'Licence', 'Translations', 'Templates', 'Data'];
   let active = 'Hospital';
   const draw = () => {
     tabs.innerHTML = '';
@@ -1608,7 +1607,7 @@ const SECTION_DRAW = {
       })()));
 
     f.appendChild(h('h2', { style: 'margin-top:20px' }, 'Language'));
-    const langSel = h('select');
+    const langSel = h('select', { 'aria-label': 'Language' });
     [['en', 'English only'],
      ['both', 'Bilingual — English, then Hindi beneath'],
      ['hi', 'Hindi only'],
@@ -1663,7 +1662,7 @@ const SECTION_DRAW = {
       const box = h('div', { class: 'card tight' });
       box.appendChild(h('div', { class: 'small', style: 'margin-bottom:6px' }, label));
       if (s.hospital[k]) box.appendChild(h('img', { src: s.hospital[k], style: 'max-height:60px;max-width:100%;display:block;margin-bottom:8px' }));
-      const inp = h('input', { type: 'file', accept: 'image/*' });
+      const inp = h('input', { type: 'file', accept: 'image/*', 'aria-label': 'Choose a logo image' });
       inp.addEventListener('change', () => {
         const file = inp.files[0]; if (!file) return;
         const fr = new FileReader();
@@ -1691,7 +1690,7 @@ const SECTION_DRAW = {
         inp.addEventListener('input', () => { p[key] = inp.value; settingsSaver(); });
         return h('label', { class: 'field', style: 'margin:0' }, h('span', {}, label), inp);
       };
-      const roleSel = h('select');
+      const roleSel = h('select', { 'aria-label': 'Role' });
       [h('option', { value: '' }, '— no fixed role —')]
         .concat(ROLES.map(r => h('option', { value: r.id }, r.label)))
         .forEach(o => roleSel.appendChild(o));
@@ -1816,6 +1815,79 @@ const SECTION_DRAW = {
     });
     card.appendChild(list);
     card.appendChild(h('button', { class: 'btn primary', style: 'margin-top:10px', onclick: () => { s.licences.push({ id: uid(), type: '', number: '', authority: '', expiry: '', owner: '' }); settingsSaver(); renderSettings(document.getElementById('app')); } }, '+ Add licence'));
+    return card;
+  },
+
+  Translations(s) {
+    const card = h('div', { class: 'card' });
+    card.appendChild(h('h2', {}, 'Translations'));
+    card.appendChild(h('p', { class: 'small' }, 'Machine translation is good enough for a patient leaflet and not for a consent form. So the policy text is not machine translated: it goes out as a spreadsheet, your own staff or a translator fills it, and it comes back here.'));
+
+    const langSel = h('select');
+    [['hi', 'Hindi'], ['mr', 'Marathi'], ['gu', 'Gujarati']].forEach(([v, l]) => langSel.appendChild(h('option', { value: v }, l)));
+    card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Language'), langSel));
+
+    const packSel = h('select', { 'aria-label': 'Pack' });
+    card.appendChild(h('label', { class: 'field' }, h('span', {}, 'Pack'), packSel));
+
+    const stat = h('p', { class: 'small' }, '');
+    const refresh = async () => {
+      const packs = await loadPacks();
+      packSel.innerHTML = '';
+      packs.forEach(pk => packSel.appendChild(h('option', { value: pk.id }, pk.name)));
+      const pack = packs.find(x => x.id === packSel.value) || packs[0];
+      const csv = translationSheet([pack], s, langSel.value);
+      const lines = csv.split('\n').filter(Boolean);
+      const rows = lines.length - 1;
+      const lang = langSel.value;
+      const iCur = splitCsvLine(lines[0]).indexOf('current_' + lang);
+      const iTr = splitCsvLine(lines[0]).indexOf('translation_' + lang);
+      let done = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const c = splitCsvLine(lines[i]);
+        if ((c[iCur] || '').trim() || (c[iTr] || '').trim()) done++;
+      }
+      const pct = rows ? Math.round(done * 100 / rows) : 0;
+      stat.textContent = pack.templates.length + ' documents · ' + rows + ' blocks · ' + done + ' translated in this language (' + pct + '%).';
+    };
+    langSel.addEventListener('change', refresh);
+    packSel.addEventListener('change', refresh);
+    setTimeout(refresh, 0);
+    card.appendChild(stat);
+
+    card.appendChild(h('div', { class: 'row', style: 'margin-top:8px' },
+      h('button', { class: 'btn primary', onclick: async () => {
+        const packs = await loadPacks();
+        const pack = packs.find(x => x.id === packSel.value);
+        const csv = translationSheet([pack], s, langSel.value);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const a = h('a', { href: URL.createObjectURL(blob), download: pack.id + '-translation-' + langSel.value + '.csv' });
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('Sheet downloaded');
+      } }, 'Download the sheet')));
+
+    card.appendChild(h('h3', { style: 'margin-top:16px' }, 'Load the filled sheet'));
+    const file = h('input', { type: 'file', accept: '.csv,text/csv' });
+    card.appendChild(file);
+    card.appendChild(h('div', { class: 'row', style: 'margin-top:8px' },
+      h('button', { class: 'btn', onclick: async () => {
+        const f = file.files && file.files[0];
+        if (!f) { alert('Choose a filled sheet first.'); return; }
+        try {
+          const text = await f.text();
+          const res = parseTranslationSheet(text, langSel.value);
+          s.translations = Object.assign({}, s.translations || {});
+          Object.keys(res.overrides).forEach(k => {
+            s.translations[k] = Object.assign({}, s.translations[k] || {}, res.overrides[k]);
+          });
+          await saveSettings(s);
+          await audit('translations.import', langSel.value, res.added + ' blocks');
+          toast('Loaded ' + res.added + ', skipped ' + res.skipped);
+          refresh();
+        } catch (e) { alert(e.message); }
+      } }, 'Load translations')));
+
+    card.appendChild(h('p', { class: 'small', style: 'margin-top:10px' }, 'A loaded translation is used everywhere that block appears, and beats the one built into the pack. Keep the sheet — it is your record of who translated what.'));
     return card;
   },
 
@@ -2035,7 +2107,7 @@ async function renderLibrary(main) {
   main.appendChild(h('h1', {}, 'Library'));
 
   const packBar = h('div', { class: 'filters' });
-  const packSel = h('select', { style: 'min-width:260px' });
+  const packSel = h('select', { style: 'min-width:260px', 'aria-label': 'Standard' });
   packs.forEach(pk => packSel.appendChild(h('option', { value: pk.id }, `${pk.name} — ${pk.templates.length} documents`)));
   packBar.appendChild(packSel);
   const packNote = h('p', { class: 'small', style: 'flex:1;min-width:240px;margin:0;align-self:center' }, '');
@@ -2046,7 +2118,7 @@ async function renderLibrary(main) {
   const search = h('input', { type: 'text', placeholder: 'Search documents…', style: 'flex:1;min-width:180px' });
   const coreOnly = h('input', { type: 'checkbox', id: 'coreonly' });
   const coreWrap = h('label', { class: 'btn sm', style: 'display:flex;gap:7px;align-items:center;cursor:pointer' }, coreOnly, 'Core only');
-  const catSel = h('select');
+  const catSel = h('select', { 'aria-label': 'Category' });
   catSel.appendChild(h('option', { value: '' }, 'All categories'));
   [...new Set(pack.templates.map(t => t.category))].forEach(c => catSel.appendChild(h('option', { value: c }, c)));
   filters.appendChild(search);
@@ -2380,8 +2452,14 @@ async function renderCoverage(main) {
     location.hash = '#/';
   } }, 'Create the whole set');
 
+  const prov = h('p', { class: 'small', style: 'margin:0 0 10px' },
+    (pack.document || '') + (pack.publisher ? ' · published by ' + pack.publisher : '') +
+    (pack.effective ? ' · effective ' + pack.effective : '') +
+    '. Nothing here reproduces their text; work from the edition they publish, and check it is current.');
+  main.appendChild(prov);
+
   const bar = h('div', { class: 'filters' });
-  const sel = h('select', { style: 'min-width:280px' });
+  const sel = h('select', { style: 'min-width:280px', 'aria-label': 'Standard' });
   packs.forEach(pk => sel.appendChild(h('option', { value: pk.id }, pk.name + (pk.chapterStats ? '' : ' — no chapter counts'))));
   sel.value = pack.id;
   bar.appendChild(sel);
@@ -3370,6 +3448,76 @@ function compileActions(docs, templateId, packId) {
   };
 }
 
+/* ---------------------------------------------------------------- translations */
+// Machine translation is good enough for a patient leaflet and not good enough for a
+// consent form or a disciplinary policy. So the internal text is not machine
+// translated: it goes out as a spreadsheet a translator or the hospital's own staff
+// fill in, and comes back as overrides keyed by pack, template and block index.
+function translationKey(packId, templateId, index) { return packId + '|' + templateId + '|' + index; }
+
+function csvCell(v) {
+  const t = String(v == null ? '' : v);
+  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+function translationSheet(packs, settings, language) {
+  const lang = language || 'hi';
+  const overrides = (settings && settings.translations) || {};
+  const rows = [['pack', 'template_id', 'template_title', 'block', 'type', 'english', 'current_' + lang, 'translation_' + lang]];
+  packs.forEach(pack => {
+    (pack.templates || []).forEach(t => {
+      (t.blocks || []).forEach((b, i) => {
+        const english = b.text || (b.items ? b.items.join(' | ') : '');
+        if (!english) return;
+        const key = translationKey(pack.id, t.id, i);
+        const ov = (overrides[key] || {})[lang] || '';
+        const built = b['text_' + lang] || (b['items_' + lang] ? b['items_' + lang].join(' | ') : '');
+        rows.push([pack.id, t.id, t.title, i, b.type, english, built, ov]);
+      });
+    });
+  });
+  return rows.map(r => r.map(csvCell).join(',')).join('\n') + '\n';
+}
+
+// Reads back what a translator filled in. Accepts the sheet with or without the
+// extra columns, and ignores rows where the translation is empty.
+function parseTranslationSheet(csvText, language) {
+  const lang = language || 'hi';
+  const lines = String(csvText || '').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return { added: 0, skipped: 0, overrides: {} };
+  const header = splitCsvLine(lines[0]);
+  const col = name => header.indexOf(name);
+  const iPack = col('pack'), iTpl = col('template_id'), iBlk = col('block');
+  const iTr = col('translation_' + lang);
+  if (iPack < 0 || iTpl < 0 || iBlk < 0 || iTr < 0) throw new Error('That sheet is missing a column. Expected pack, template_id, block and translation_' + lang + '.');
+  const overrides = {};
+  let added = 0, skipped = 0;
+  for (let n = 1; n < lines.length; n++) {
+    const c = splitCsvLine(lines[n]);
+    const text = (c[iTr] || '').trim();
+    if (!text) { skipped++; continue; }
+    overrides[translationKey(c[iPack], c[iTpl], c[iBlk])] = { [lang]: text };
+    added++;
+  }
+  return { added, skipped, overrides };
+}
+
+function splitCsvLine(line) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out;
+}
+
 /* ---------------------------------------------------------------- licence */
 // Offline licence: an ECDSA P-256 signature over the licence JSON, checked with the
 // public key compiled into the app. No server, nothing phoned home. An Electron
@@ -3868,11 +4016,6 @@ function printMany(docs, settings) {
   setTimeout(() => { root.innerHTML = ''; }, 2000);
 }
 
-function csvCell(v) {
-  const t = String(v == null ? '' : v);
-  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
-}
-
 function setIndexCsv(docs) {
   const head = ['Document ID', 'Title', 'Category', 'Chapter', 'State', 'Owner', 'Issue date', 'Review date'];
   const rows = docs.map(d => [
@@ -4003,7 +4146,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.9.9';
+  const VERSION = '0.10.1';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -4100,6 +4243,7 @@ async function startApp(app) {
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
     isDemo, demoUnlockedIds, isLockedInDemo, isDemoMode: () => DEMO, setDemo: v => { DEMO = !!v; },
+    translationSheet, parseTranslationSheet, splitCsvLine, translationKey,
     loadLicence, parseLicenceFile, verifyLicenceSignature, licenceEdition, demoActive,
     getLicencePubKey: () => LICENCE_PUBKEY, setLicencePubKey: k => { LICENCE_PUBKEY = k || ''; },
     ROLE_PERMS, ROLE_LABEL, roleLabel, permsFor, can, canEditDoc, docLockReason, addUser, removeUser, signIn, signOut, currentUser, hashPin, renderSignIn,

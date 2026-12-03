@@ -131,6 +131,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 | D119 | Release | Tag `v0.9.9` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 | D120 | Language | Translation workbench: export a pack's blocks as a sheet, load it back, overrides win | 9 assertions + browser run |
 | D121 | Audit | Full audit with fixes: duplicate functions, 5 unlabelled controls, missing provenance, stale README numbers | `audit/AUDIT-2026-12-03.md` |
+| D122 | Release | Tag `v0.10.1` built in CI and attached — Windows 110 MB, Linux 102 MB | release assets |
 
 ---
 
@@ -330,7 +331,7 @@ Three tables: what is done, what is left, and every enhancement worth doing. Siz
 
 | Bucket | Items |
 |---|---|
-| Done | 121 |
+| Done | 122 |
 | Left | 7 |
 | Enhancements | 103 — 35 shipped, 5 partial, 63 open |
 | Enhancements at P0 | 10 — 3 shipped |

@@ -9,6 +9,8 @@ An audit pass over the whole application, with the fixes. The report is in [`aud
 - **Packs carried no provenance** — a hospital could not tell from the app which edition it was writing against. `publisher`, `document` and `checked` are now on all six packs and shown above the library, with the line that nothing here reproduces their text.
 - **README numbers were stale** — 387 assertions and 257 pages claimed; 420 and 260 actual.
 
+Released: tag `v0.10.1` carries both desktop builds — Windows 110 MB, Linux 102 MB, both reading 0.10.1 with the licence key inside and no key material.
+
 Checked and found sound: no XSS through document text, the audit chain detects an altered entry and a deleted one, backup and restore round-trip 19 documents, 19 documents created in 268 ms, every screen renders without a console error, no TODOs or leftover logging, no broken documentation links, no duplicate document codes or template ids in any pack.
 
 ## 0.10.0 — 2026-12-03

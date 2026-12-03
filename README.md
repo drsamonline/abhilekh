@@ -2,7 +2,7 @@
 
 Offline, print-ready accreditation documents for Indian hospitals. One classic script, no build step, no server, no account. Your data stays on the machine you type it on.
 
-**Demo:** https://drsamonline.github.io/abhilekh/ — one document per category, the rest locked. The desktop builds are the full app. · **Downloads:** [releases](https://github.com/drsamonline/abhilekh/releases/tag/v0.9.9) · **App:** `docs/play/index.html`
+**Demo:** https://drsamonline.github.io/abhilekh/ — one document per category, the rest locked. The desktop builds are the full app. · **Downloads:** [releases](https://github.com/drsamonline/abhilekh/releases/tag/v0.10.1) · **App:** `docs/play/index.html`
 
 ## What it does
 
