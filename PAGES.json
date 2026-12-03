@@ -5,7 +5,7 @@
   "app": "docs/play/index.html",
   "pages_source": { "branch": "main", "path": "/docs" },
   "demo": "https://drsamonline.github.io/abhilekh/",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "offline": true,
   "network_calls_at_runtime": 0,
   "licence": "PolyForm-Noncommercial-1.0.0"

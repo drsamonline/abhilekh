@@ -48,7 +48,7 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 431 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 260 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 438 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 260 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
 
 ## Layout
 
@@ -99,7 +99,7 @@ Offline-first; single file where possible; every must-not is a test assertion; t
 
 ## Legal
 
-[`LEGAL-INDEX.md`](LEGAL-INDEX.md) — licence, terms, privacy, security, disclaimer, and what a lawyer still has to settle.
+[`LEGAL-INDEX.md`](LEGAL-INDEX.md) — licence, terms, privacy, security, disclaimer, and what a lawyer still has to settle. [`docs/SELLING.md`](docs/SELLING.md) — the runbook for selling the first copy.
 
 ## Licence
 

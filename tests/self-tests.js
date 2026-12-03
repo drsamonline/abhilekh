@@ -563,6 +563,17 @@ async function main() {
   eq("removal takes all eight", removed.removed, 8);
   eq("and leaves the library empty", (await A.listDocs()).length, 0);
 
+  section("machine binding");
+  var env = { userAgent: "Mozilla/5.0 test", platform: "Win32", hardwareConcurrency: 8, language: "en-IN" };
+  var mid = A.machineId(env);
+  eq("the fingerprint is stable", A.machineId(env), mid);
+  ok("it looks like a code", /^[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(mid), mid);
+  ok("a different machine gives a different code", A.machineId(Object.assign({}, env, { hardwareConcurrency: 4 })) !== mid);
+  ok("a licence with no machine works anywhere", A.licenceMatchesMachine({ payload: {} }, env));
+  ok("a licence for this machine matches", A.licenceMatchesMachine({ payload: { machine: mid } }, env));
+  ok("a licence for another machine does not", !A.licenceMatchesMachine({ payload: { machine: "AAAA-BBBB-CCCC-DDDD" } }, env));
+  ok("the comparison ignores case", A.licenceMatchesMachine({ payload: { machine: mid.toLowerCase() } }, env));
+
   section("translation sheet");
   var sheet = A.translationSheet([AENTRY], { translations: {} }, "mr");
   var rows = sheet.split("\n").filter(Boolean);

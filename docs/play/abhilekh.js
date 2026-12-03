@@ -1909,6 +1909,11 @@ const SECTION_DRAW = {
           ...Object.keys(LICENCE.payload).filter(k => LICENCE.payload[k]).map(k =>
             h('tr', {}, h('td', {}, k), h('td', {}, String(LICENCE.payload[k])))))));
     }
+    const mid = machineId();
+    card.appendChild(h('p', { class: 'small' }, 'This machine: ' + mid + '. Give this code to whoever issues your licence if you want it tied to this computer. A licence without a machine code works on any machine.'));
+    if (LICENCE && LICENCE.payload.machine && !licenceMatchesMachine(LICENCE)) {
+      card.appendChild(h('p', { class: 'small', style: 'color:var(--warn)' }, 'This licence was issued for ' + LICENCE.payload.machine + ', not for this machine. It will not open the full app here.'));
+    }
     card.appendChild(h('p', { class: 'small' }, 'A licence is a small file you are sent when you buy. Paste it below; it is checked offline with a signature this build already carries, and nothing is sent anywhere.'));
     const ta = h('textarea', { placeholder: 'Paste the two lines of your licence file', style: 'min-height:90px;font-family:ui-monospace,monospace;font-size:.8rem' });
     card.appendChild(ta);
@@ -3215,6 +3220,46 @@ function scoreRepertorisation(rubrics) {
   return rows;
 }
 
+/* ---------------------------------------------------------------- machine id */
+// A stable-enough fingerprint of the machine, so a licence can be tied to one
+// computer. It is built from things that survive a reboot and change when the
+// machine changes. It is not a hardware serial — browsers do not expose one — and
+// a licence that carries no machine field is not tied to anything at all.
+function machineId(env) {
+  const e = env || (typeof navigator !== 'undefined' ? navigator : {});
+  const parts = [
+    String(e.userAgent || ''),
+    String(e.platform || e.platform_ || ''),
+    String(e.hardwareConcurrency || ''),
+    String(e.deviceMemory || ''),
+    String(typeof screen !== 'undefined' ? screen.width + 'x' + screen.height : ''),
+    String(typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : ''),
+    String(e.language || '')
+  ];
+  // FNV-1a over the joined parts, printed in hex in two blocks for legibility
+  let h = 0x811c9dc5;
+  const str = parts.join('|');
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  let h2 = 0x01000193;
+  for (let i = str.length - 1; i >= 0; i--) {
+    h2 ^= str.charCodeAt(i);
+    h2 = Math.imul(h2, 0x811c9dc5) >>> 0;
+  }
+  const hex = (h.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0')).toUpperCase();
+  return hex.slice(0, 4) + '-' + hex.slice(4, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16);
+}
+
+// A licence with a machine field only works on that machine.
+function licenceMatchesMachine(licence, env) {
+  if (!licence || !licence.payload) return true;
+  const want = String(licence.payload.machine || '').trim().toUpperCase();
+  if (!want) return true;
+  return want === machineId(env);
+}
+
 /* ---------------------------------------------------------------- translations */
 // What is translated and what is not, counted rather than estimated, so the
 // remaining work is a number somebody can plan against.
@@ -3600,7 +3645,7 @@ function licenceEdition() {
 // The demo rule: no licence means one document per category. A build that demands a
 // licence does the same on desktop; otherwise a copy opened from disk is the full app.
 function demoActive(hostname, search) {
-  if (LICENCE && LICENCE.status === 'valid') return false;   // a paid licence opens everything
+  if (LICENCE && LICENCE.status === 'valid' && licenceMatchesMachine(LICENCE)) return false;   // a paid licence, on the machine it was issued for
   if (REQUIRE_LICENCE) return true;
   return isDemo(hostname, search);
 }
@@ -4250,7 +4295,7 @@ async function boot() {
 async function startApp(app) {
   if (app.__started) return;
   app.__started = true;
-  const VERSION = '0.10.2';
+  const VERSION = '0.10.3';
   const verEl = document.getElementById('ver');
   if (verEl) verEl.textContent = VERSION + ' · ' + new Date().toISOString().slice(0, 10);
 
@@ -4347,6 +4392,7 @@ async function startApp(app) {
     UI, t, setUiLang, stateLabel,
     findIdCollisions, renumber, duplicateDoc, createPackDocuments, setupProgress, graceLeft, GRACE_DAYS, deriveKey,
     isDemo, demoUnlockedIds, isLockedInDemo, isDemoMode: () => DEMO, setDemo: v => { DEMO = !!v; },
+    machineId, licenceMatchesMachine,
     translationSheet, parseTranslationSheet, splitCsvLine, translationKey, loadSampleData, removeSampleData, SAMPLE_FLAG,
     loadLicence, parseLicenceFile, verifyLicenceSignature, licenceEdition, demoActive,
     getLicencePubKey: () => LICENCE_PUBKEY, setLicencePubKey: k => { LICENCE_PUBKEY = k || ''; },

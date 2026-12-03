@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.3 — 2026-12-03
+
+Machine binding for licences, and a runbook for selling.
+
+- **A licence can be tied to one computer.** Settings → Licence shows this machine's code; give it to the issuer and the licence only opens on that machine. Leave the field empty and the licence works anywhere, which is the better default — a hardware change then costs a support call rather than a sale.
+- **`docs/SELLING.md`** — the day-of runbook: what to settle before the first invoice, a price shape, the exact command to issue a licence, what to say and what not to say on a call, and the four things most likely to go wrong with the answer to each.
+
+The machine code is a fingerprint of user agent, platform, cores, memory, screen and timezone — not a hardware serial, which browsers do not expose. It survives a reboot and changes when the machine does.
+
 ## 0.10.2 — 2026-12-03
 
 An empty app is hard to judge, so there is now sample data.
