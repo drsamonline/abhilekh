@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.13.0 — 2026-12-03
+
+**All six packs are now complete in Hindi, Marathi and Gujarati. Every block, no gaps.**
+
+| Pack | Blocks | Hindi | Marathi | Gujarati |
+|---|---|---|---|---|
+| Homoeopathy — NCH MES | 436 | 436 | 436 | 436 |
+| NABH 6th Edition | 223 | 223 | 223 | 223 |
+| NABH AYUSH 1st Edition | 179 | 179 | 179 | 179 |
+| NABH SHCO 3rd Edition | 143 | 143 | 143 | 143 |
+| NABH Entry Level 2nd Edition | 70 | 70 | 70 | 70 |
+| AYUSH Entry Level 1st Edition | 50 | 50 | 50 | 50 |
+| **Total** | **1,101** | **1,101** | **1,101** | **1,101** |
+
+That is 3,303 translated blocks. The export gate's untranslated-block warning now has nothing to report in any pack.
+
+Every pack was rendered and checked in a second language: one document from each, no overflow, correct script.
+
+**How it was done:** every batch carried numbered markers, and each reply was matched back by number and verified sequential before a single line was written into a pack. 36 batches across six packs and three languages, with no alignment errors.
+
 ## 0.12.2 — 2026-12-03
 
 **NABH SHCO 3rd Edition is complete in all three languages — 143 of 143 blocks in Hindi, Marathi and Gujarati.**
