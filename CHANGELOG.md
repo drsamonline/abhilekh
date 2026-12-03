@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.4 — 2026-12-03
+
+**NABH 6th Edition is complete in Hindi — 223 of 223 blocks**, up from 12.
+
+202 source strings in three marker-verified batches. The pack that most allopathic hospitals are actually assessed against now prints bilingually end to end: scope of services, admission and assessment, referral, discharge, care protocols, code blue, blood transfusion, end-of-life care, pharmacy, high-risk medication, medication errors, patient rights, grievance, patient education, infection control, hand hygiene, CSSD, antibiotic stewardship, the quality manual, CAPA, RCA, clinical audit, indicators, sentinel events, committees, licences, fire and safety, utilities, security, medical staff files, HR files, staff health, rostering, medical records, record access and the monthly record audit.
+
+Rendered and checked: the scope document holds one A4 page with Hindi under each English heading and no overflow.
+
+Marathi and Gujarati for this pack follow.
+
 ## 0.11.3 — 2026-12-03
 
 **The Homoeopathy pack is complete in all three languages.** 436 of 436 blocks in Hindi, Marathi and Gujarati.
