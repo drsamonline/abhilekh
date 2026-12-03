@@ -419,7 +419,15 @@ async function main() {
   ok("bilingual mode adds nodes", rBoth.nodes.length > rEn.nodes.length,
     rEn.nodes.length + " -> " + rBoth.nodes.length);
   ok("bilingual mode carries Hindi nodes", rBoth.nodes.some(n => n.className === "hi"));
-  ok("bilingual mode lists what has no Hindi", rBoth.missingHi.length > 0);
+  // the charter is now fully translated, so the gap is exercised on a fixture:
+  // one block with Hindi, one without
+  var mixed = { id: "mixed", code: "MX", title: "Mixed", category: "Form", chapter: "C", blocks: [
+    { type: "p", text: "Translated line.", text_hi: "अनूदित पंक्ति।" },
+    { type: "p", text: "Untranslated line." }
+  ] };
+  var dMixed = A.shapeDoc(mixed, sBoth, 1, "shco-3rd");
+  var rMixed = A.buildDocNodes(dMixed, sBoth);
+  eq("bilingual mode lists what has no Hindi", rMixed.missingHi.length, 1);
   ok("Hindi mode is shorter than bilingual", rHi.nodes.length < rBoth.nodes.length);
 
   var allHi = rHi.nodes.filter(n => n.className === "hi");

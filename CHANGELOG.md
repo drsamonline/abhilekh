@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 — 2026-12-03
+
+**NABH SHCO 3rd Edition is complete in Hindi — 143 of 143 blocks**, up from 6.
+
+134 source strings in two marker-verified batches. SHCO is the standard for hospitals up to fifty sanctioned beds, which is most of small-town and rural India.
+
+Rendered and checked: the admission document holds two A4 pages with Hindi under each English heading and no overflow.
+
+A test that relied on the SHCO charter having untranslated blocks was rewritten against a fixture, because the gap it was testing no longer exists.
+
 ## 0.11.9 — 2026-12-03
 
 **NABH AYUSH 1st Edition is complete in all three languages — 179 of 179 blocks in Hindi, Marathi and Gujarati.**
