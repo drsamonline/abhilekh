@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.6 — 2026-12-03
+
+**NABH 6th Edition is complete in all three languages — 223 of 223 blocks in Hindi, Marathi and Gujarati.**
+
+| Language | Blocks | of 223 |
+|---|---|---|
+| Hindi | 223 | 100% |
+| Marathi | 223 | 100% |
+| Gujarati | 223 | 100% |
+
+202 source strings in three marker-verified batches. Rendered and checked: the scope document holds one A4 page in Gujarati with no overflow.
+
+**Two of the six packs are now fully trilingual:** Homoeopathy (436 blocks each) and NABH 6th Edition (223 each). That is 1,977 translated blocks across three languages.
+
 ## 0.11.5 — 2026-12-03
 
 **NABH 6th Edition is now complete in Hindi and Marathi — 223 of 223 blocks in each.** Gujarati remains at 12.
