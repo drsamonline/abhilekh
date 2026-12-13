@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased — 2026-12-13
+
+**A PDF without a browser, and the reason it is not a replacement for print.**
+
+print-kit (`drsamonline/Print-kit`) takes markdown and lays it out with typst; the plan
+said each consumer needs `Print.render(markdown, opts)` "in place of its own HTML-print
+path, and nothing else". **That is not what abhilekh needs.** Two facts, both checked
+before writing any code:
+
+| The claim | What the code says |
+|---|---|
+| "in place of its own HTML-print path" | The print path is the product: `buildDocNodes` stacks English over Hindi, the `.page` CSS carries the letterhead, the controlled-copy watermark and the seal block, and `print-css.js` exists so `print-all.html` keeps its styles on `file://`. A markdown dialect cannot carry any of that |
+| "nothing else" | The kit takes **markdown**; abhilekh holds blocks. Nothing in the repo is markdown, so a serialiser is the work |
+
+So the adoption is the second output, not a swap:
+
+- `tools/blocks-to-markdown.mjs` — all five block types (`h2`, `p`, `list`, `table`, `evidence`), tables padded and pipes escaped, evidence as a blockquote, `{{token}}` resolution injected rather than baked in, `lang=hi` falling back to English instead of printing a gap. **An unknown block type throws** rather than being dropped.
+- `tools/print-pdf.mjs` — one document or `--all`, `--typ` for the intermediate, `--check` for the binary, and a sentence instead of a stack trace when print-kit or typst is missing.
+- `tests/print-kit.test.mjs` — 23 assertions. All 246 templates across 6 packs serialise with **0 blocks lost**; the PDF cases render a real A4 through typst, twice, byte-identical, and skip with a reason when the binary is absent.
+
+Measured: pack `nabh-6`, `--all` → 50 PDFs, 1 page each, 22–29 KB, `%PDF-1.7`.
+
 ## 0.13.1 — 2026-12-03
 
 **The signing key can now be backed up, and cannot be replaced by accident.**

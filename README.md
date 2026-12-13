@@ -16,6 +16,7 @@ Offline, print-ready accreditation documents for Indian hospitals. One classic s
 2. **Library** — templates with their real structure, working table columns and exemplar text marked so it cannot be shipped by accident.
 3. **Author, view, edit, finalise** — block editor with merge fields, true A4 print preview, and a gate that blocks export until the document is complete.
 4. **Print or save PDF** — A4 with running header, footer, page X of Y, signature and seal block.
+5. **A PDF with no browser at all** — `tools/print-pdf.mjs` serialises the same pack to markdown and lays it out through [print-kit](https://github.com/drsamonline/Print-kit) with typst. The browser path stays the product; this is the deterministic one.
 
 ## Status
 
@@ -54,7 +55,18 @@ Full tables — done, left, and 103 enhancements with size and priority — in [
 | Hindi / bilingual output | **not built** |
 | Real eSign, email | **will not be built** — needs a server; see `docs/DECISIONS.md` |
 
-Tests: `node tests/self-tests.js` — 438 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 260 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. Both run on every push.
+Tests: `node tests/self-tests.js` — 438 assertions, mutation-tested three ways. `node tests/layout-tests.js` — 246 templates, 260 A4 pages. `node tests/templates.test.js` — all 246 taken to print-ready inspected in Chromium. `node tests/print-kit.test.mjs` — 23 assertions: the five block types to markdown, and all 246 templates across 6 packs serialised with 0 blocks lost (the PDF cases need print-kit and typst, and skip with a reason without them). All run on every push.
+
+### The PDF without a browser
+
+```sh
+node tools/print-pdf.mjs --check                       # is print-kit and typst there?
+node tools/print-pdf.mjs --pack nabh-6 --template aac-scope -o scope.pdf
+node tools/print-pdf.mjs --pack nabh-6 --all --outdir out/   # 50 documents, one command
+node tools/print-pdf.mjs --pack nabh-6 --template aac-scope --typ   # the .typ source
+```
+
+Needs `drsamonline/Print-kit` cloned beside this repo (or `PRINT_KIT=/path/to/print-kit.js`) and a typst binary (`PRINT_KIT_TYPST=/path/to/typst`). It is not a replacement for `window.print()`: the letterhead, the controlled-copy watermark, the seal block and the Hindi-under-English stacking are HTML the markdown dialect does not carry. What it gives you is the same document as a byte-identical PDF, made on a machine with no browser — for handing over, archiving, or a build.
 
 ## Layout
 

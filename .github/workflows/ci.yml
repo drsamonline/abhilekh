@@ -19,6 +19,9 @@ jobs:
       - name: every template to print-ready
         run: node tests/templates.test.js
 
+      - name: the markdown path out (print-kit)
+        run: node tests/print-kit.test.mjs
+
       - name: pack lint
         run: |
           node -e "
