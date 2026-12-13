@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="abhilekh — Offline, print-ready accreditation documents for Indian hospitals — NABH 6th Edition, SHCO, AYUSH and NCH MES. Runs in the browser. No server." width="100%">
+  <img src="assets/readme/card.svg" alt="abhilekh: Offline, print-ready accreditation documents for Indian hospitals - NABH 6th Edition, SHCO, AYUSH and NCH MES. Runs in the browser. No server." width="100%">
 </p>
 <!-- visual:end -->
 
