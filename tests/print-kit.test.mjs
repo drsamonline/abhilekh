@@ -107,7 +107,7 @@ eq(
 eq(
   "a document carries its title, code and body",
   documentToMarkdown({ title: "Policy", code: "AAC-01", category: "Policy", chapter: "AAC", blocks: [{ type: "p", text: "x" }] }),
-  "# Policy\n\n_AAC-01 · Policy · Chapter AAC_\n\nx\n"
+  "# Policy\n\n*AAC-01 · Policy · Chapter AAC*\n\nx\n"
 );
 
 /* ------------------------------------------------------- every pack, every template */

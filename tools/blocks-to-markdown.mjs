@@ -119,7 +119,9 @@ export function documentToMarkdown(doc, opts = {}) {
   if (doc && doc.code) meta.push(inline(doc.code));
   if (doc && doc.category) meta.push(inline(doc.category));
   if (doc && doc.chapter) meta.push("Chapter " + inline(doc.chapter));
-  if (meta.length) head.push("_" + meta.join(" · ") + "_");
+  // print-kit's emphasis is *…*; an underscore is literal there, and it printed
+  // as one until this was checked in a rendered PDF.
+  if (meta.length) head.push("*" + meta.join(" · ") + "*");
   if (doc && doc.summary) head.push(inline(doc.summary));
   const body = blocksToMarkdown(doc && doc.blocks, opts);
   return head.join("\n\n") + (body ? "\n\n" + body : "\n");
