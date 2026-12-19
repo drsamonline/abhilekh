@@ -1,0 +1,145 @@
+{
+  "$comment": "Every binary asset needs an entry. See drsamonline/gate-kit's assets gate.",
+  "assets": [
+    {
+      "path": "assets/readme/card.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/app/fonts/noto-devanagari-bold.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/app/fonts/noto-devanagari-regular.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/app/icons/icon-192.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/app/icons/icon-512.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/app/icons/icon.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/fonts/noto-devanagari-bold.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/fonts/noto-devanagari-regular.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/fonts/noto-gujarati-bold.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/fonts/noto-gujarati-regular.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/icons/icon-192.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/icons/icon-512.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "desktop/stage/app/icons/icon.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/fonts/noto-devanagari-bold.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/fonts/noto-devanagari-regular.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/fonts/noto-gujarati-bold.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/fonts/noto-gujarati-regular.woff2",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/icons/icon-192.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/icons/icon-512.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    },
+    {
+      "path": "docs/play/icons/icon.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, font, badge or screenshot drawn for this app"
+    }
+  ]
+}
