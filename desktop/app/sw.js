@@ -1,6 +1,10 @@
 /* Service worker — cache the app so it opens with no network. */
 const CACHE = 'abhilekh-v8';
 const ASSETS = [
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./repertory-kit.js",
+  "./packs/repertory-boericke.pack.js",
   './', 'index.html', 'manifest.webmanifest', 'app.css',
   'web-kit.js', 'export-kit.js', 'print-css.js', 'abhilekh.js',
   'packs/homoeopathy-nch.pack.js', 'packs/shco-3rd.pack.js', 'packs/nabh-6.pack.js', 'packs/ayush-1.pack.js', 'packs/nabh-entry-2.pack.js', 'packs/ayush-entry-1.pack.js', 'icons/icon.svg', 'fonts/noto-devanagari-regular.woff2', 'fonts/noto-devanagari-bold.woff2'
